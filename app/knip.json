@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "index.ts",
+    "App.tsx",
+    "tests/*.test.mjs",
+    "tests/registrar-hooks.mjs",
+    "tests/resolucao-ts.mjs"
+  ],
+  "project": ["index.ts", "App.tsx", "src/**/*.{ts,tsx}", "tests/**/*.mjs"],
+  "ignore": ["tests/apoio/**"],
+  "ignoreDependencies": ["expo-updates"]
+}
