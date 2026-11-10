@@ -8,6 +8,7 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
+import Svg, { Path } from "react-native-svg";
 import {
   Aviso,
   Botao,
@@ -15,6 +16,7 @@ import {
   Carregando,
   TituloSecao,
 } from "../components/base";
+import { LINHA_S } from "../components/FundoMarca";
 import type { ResumoEstoque } from "../domain/tipos";
 import type { FiltroProdutos, TelaAba } from "../navigation/rotas";
 import { sessaoAtual } from "../services/authService";
@@ -28,7 +30,7 @@ import {
   estadoDaSincronizacao,
   type AvisoDeTela,
 } from "../services/sincronizacaoService";
-import { cores, espaco, fonte, raio } from "../theme/tema";
+import { ALVO_TOQUE, cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 export default function PainelScreen({ navigation }: TelaAba<"Início">) {
   const [resumo, setResumo] = useState<ResumoEstoque | null>(null);
@@ -82,7 +84,6 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
     );
   }
 
-  const maior = ranking.length > 0 ? ranking[0].total : 1;
 
   const primeiroNome = usuario?.nome.split(" ")[0] ?? "usuário";
   const perfil =
@@ -133,6 +134,10 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
             : `${resumo.totalProdutos} produtos ativos.`
         }
       >
+        {/* a linha em S do logo, só o traço, como marca ao fundo */}
+        <Svg viewBox="0 0 100 100" style={e.destaqueMarca} pointerEvents="none">
+          <Path d={LINHA_S} fill="none" stroke={cores.marcaTraco} strokeWidth={9} />
+        </Svg>
         {valor !== null ? (
           <>
             <Text style={e.destaqueRotulo}>Valor total do estoque</Text>
@@ -154,13 +159,13 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
         <Indicador
           valor={resumo.produtosCriticos}
           rotulo="No mínimo ou abaixo"
-          cor={resumo.produtosCriticos > 0 ? cores.saida : cores.texto}
+          cor={resumo.produtosCriticos > 0 ? cores.critico : cores.borda}
           onPress={() => abrirProdutos("CRITICO")}
         />
         <Indicador
           valor={resumo.produtosVencendo}
           rotulo={`Vencendo em ${prazo} dias`}
-          cor={resumo.produtosVencendo > 0 ? cores.baixo : cores.texto}
+          cor={resumo.produtosVencendo > 0 ? cores.baixo : cores.borda}
           onPress={() => abrirProdutos("VENCENDO")}
         />
       </View>
@@ -169,39 +174,35 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
         <Aviso tipo={avisoSincronizacao.tipo} texto={avisoSincronizacao.texto} />
       )}
 
-      <Cartao>
+      <View style={e.secao}>
         <TituloSecao texto="Mais vendidos" />
-        {ranking.length === 0 ? (
+      </View>
+      {ranking.length === 0 ? (
+        <Cartao>
           <Text style={e.vazio}>
             Nenhuma venda registrada ainda. Registre uma saída do tipo Venda
             para o ranking aparecer.
           </Text>
-        ) : (
-          ranking.map((item) => (
-            <View
-              key={item.produtoId}
-              style={e.barraLinha}
-              accessible
-              accessibilityLabel={`${item.nome}: ${item.total} unidades vendidas`}
-            >
-              <View style={e.barraCabecalho}>
-                <Text style={e.barraRotulo} numberOfLines={1}>
-                  {item.nome}
-                </Text>
-                <Text style={e.barraValor}>{item.total} un</Text>
-              </View>
-              <View style={e.barraTrilha}>
-                <View
-                  style={[
-                    e.barra,
-                    { width: `${Math.max(6, (item.total / maior) * 100)}%` },
-                  ]}
-                />
-              </View>
+        </Cartao>
+      ) : (
+        ranking.map((item, posicao) => (
+          <View
+            key={item.produtoId}
+            style={e.vendido}
+            accessible
+            accessibilityLabel={`${item.nome}: ${item.total} unidades vendidas`}
+          >
+            <Text style={e.vendidoPosicao}>{posicao + 1}</Text>
+            <Text style={e.vendidoNome} numberOfLines={2}>
+              {item.nome}
+            </Text>
+            <View style={e.vendidoQuantidade}>
+              <Text style={e.vendidoNumero}>{item.total}</Text>
+              <Text style={e.vendidoUnidade}>un.</Text>
             </View>
-          ))
-        )}
-      </Cartao>
+          </View>
+        ))
+      )}
     </ScrollView>
   );
 }
@@ -225,8 +226,12 @@ function Indicador({
       accessibilityLabel={`${valor} produtos: ${rotulo}`}
       accessibilityHint="Abre a lista de produtos com este filtro"
     >
-      <Text style={[e.indicadorValor, { color: cor }]}>{valor}</Text>
-      <Text style={e.indicadorRotulo}>{rotulo}</Text>
+      {/* a cor da situação fica na barra lateral; o número fica no texto */}
+      <View style={[e.indicadorBarra, { backgroundColor: cor }]} />
+      <View style={e.indicadorTexto}>
+        <Text style={e.indicadorValor}>{valor}</Text>
+        <Text style={e.indicadorRotulo}>{rotulo}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -239,58 +244,63 @@ const e = StyleSheet.create({
     color: cores.textoSuave,
     marginBottom: espaco.md,
   },
+  // resumo em destaque: Azul-noite, com sombra e a marca ao fundo
   destaque: {
-    backgroundColor: cores.azulProfundo,
-    borderRadius: raio.padrao,
+    backgroundColor: cores.azulNoite,
+    borderRadius: raio.grande,
     padding: espaco.lg,
     marginBottom: espaco.sm,
+    overflow: "hidden",
+    elevation: 6,
+    shadowColor: cores.azulNoite,
+    shadowOpacity: 0.24,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
   },
-  destaqueRotulo: { color: cores.whiteLilac, fontSize: fonte.legenda },
+  destaqueMarca: { position: "absolute", right: -130, top: -45, width: 260, height: 260 },
+  destaqueRotulo: { color: cores.azulBruma, fontSize: fonte.legenda },
   destaqueValor: {
     color: cores.whiteLilac,
     fontSize: fonte.destaque,
-    fontWeight: "800",
+    fontFamily: familia.titulo,
     marginVertical: 2,
   },
-  destaqueRodape: { color: cores.whiteLilac, fontSize: fonte.legenda - 1 },
+  destaqueRodape: { color: cores.azulBruma, fontSize: fonte.legenda - 1 },
   grade: { flexDirection: "row", gap: espaco.sm, marginBottom: espaco.sm },
   indicador: {
     flex: 1,
+    flexDirection: "row",
+    gap: 10,
     backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
-    padding: espaco.md,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    minHeight: ALVO_TOQUE,
   },
-  indicadorValor: { fontSize: fonte.kpi, fontWeight: "700" },
+  indicadorBarra: { width: 4, borderRadius: 2 },
+  indicadorTexto: { flex: 1 },
+  indicadorValor: { fontSize: fonte.kpi, fontFamily: familia.titulo, color: cores.texto },
   indicadorRotulo: {
     fontSize: fonte.legenda,
     color: cores.textoSuave,
     marginTop: 2,
   },
+  secao: { marginTop: espaco.sm },
   vazio: { fontSize: fonte.corpo, color: cores.textoSuave },
-  barraLinha: { marginBottom: espaco.md },
-  barraCabecalho: {
+  vendido: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 6,
+    alignItems: "center",
+    gap: espaco.md,
+    backgroundColor: cores.whiteLilac,
+    borderRadius: raio.padrao,
+    paddingVertical: 12,
+    paddingHorizontal: espaco.md,
+    marginBottom: espaco.sm,
+    minHeight: 56,
   },
-  barraRotulo: { flex: 1, fontSize: fonte.legenda, color: cores.texto },
-  barraValor: {
-    fontSize: fonte.legenda,
-    color: cores.textoSuave,
-    fontWeight: "700",
-    marginLeft: espaco.sm,
-  },
-  barraTrilha: {
-    height: 8,
-    backgroundColor: cores.fundo,
-    borderRadius: raio.completo,
-    overflow: "hidden",
-  },
-  barra: {
-    height: 8,
-    backgroundColor: cores.azulProfundo,
-    borderRadius: raio.completo,
-  },
+  vendidoPosicao: { width: 20, fontFamily: familia.numero, fontSize: 18, color: cores.textoSuave },
+  vendidoNome: { flex: 1, fontSize: fonte.corpo, fontWeight: "600", color: cores.texto },
+  vendidoQuantidade: { flexDirection: "row", alignItems: "baseline", gap: 3 },
+  vendidoNumero: { fontFamily: familia.numero, fontSize: fonte.quantidade, color: cores.texto },
+  vendidoUnidade: { fontSize: fonte.badge, color: cores.textoSuave },
 });

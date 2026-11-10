@@ -34,6 +34,7 @@ export const cores = {
   // Cores do logo: fixas, não seguem a paleta da interface.
   marcaAzul: "#2450D6", // metade de cima do ícone
   marcaNoite: "#0E1E4A", // metade de baixo do ícone
+  marcaTraco: "#0C3560", // linha em S ao fundo do resumo em destaque
 } as const;
 
 export const espaco = {
