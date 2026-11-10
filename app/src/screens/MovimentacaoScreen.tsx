@@ -395,7 +395,7 @@ export default function MovimentacaoScreen({
                 ? cores.critico
                 : previsao.aviso
                   ? cores.baixo
-                  : cores.borda,
+                  : cores.whiteLilac,
             },
           ]}
         >

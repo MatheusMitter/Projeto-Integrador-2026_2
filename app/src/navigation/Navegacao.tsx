@@ -110,10 +110,11 @@ function abaIcone(nome: string) {
 
 function abaRotulo(texto: string) {
   return ({ color, focused }: { color: string; focused: boolean }) => (
-    // a barra tem largura fixa para cinco nomes: com a fonte do aparelho
-    // no máximo eles ficavam cortados, então o aumento para em 1,3 vez
+    // A barra divide a largura em cinco: com a fonte do aparelho no máximo
+    // "Movimentar" não cabe. O aumento para em 1,15 vez, numa linha só.
     <Text
-      maxFontSizeMultiplier={1.3}
+      numberOfLines={1}
+      maxFontSizeMultiplier={1.15}
       style={{
         color,
         fontSize: fonte.aba,

@@ -135,7 +135,9 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
         }
       >
         {/* a linha em S do logo, só o traço, como marca ao fundo */}
-        <Svg viewBox="0 0 100 100" style={e.destaqueMarca} pointerEvents="none">
+        {/* o viewBox mostra só a curva de cima: se o card crescer com a
+            fonte do aparelho, o resto do traço não passa por trás do texto */}
+        <Svg viewBox="0 17 50 50" style={e.destaqueMarca} pointerEvents="none">
           <Path d={LINHA_S} fill="none" stroke={cores.marcaTraco} strokeWidth={9} />
         </Svg>
         {valor !== null ? (
@@ -257,7 +259,7 @@ const e = StyleSheet.create({
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },
   },
-  destaqueMarca: { position: "absolute", right: -130, top: -45, width: 260, height: 260 },
+  destaqueMarca: { position: "absolute", right: 0, top: 0, width: 130, height: 130 },
   destaqueRotulo: { color: cores.azulBruma, fontSize: fonte.legenda },
   destaqueValor: {
     color: cores.whiteLilac,
