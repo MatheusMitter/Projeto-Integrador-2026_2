@@ -9,6 +9,7 @@ import {
   EtiquetaSituacao,
   TituloSecao,
   ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import { type Movimentacao, type ProdutoVisivel, ROTULO_TIPO } from "../domain/tipos";
 import type { TelaProdutos } from "../navigation/rotas";
@@ -276,8 +277,8 @@ function Bloco({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   cabecalho: { flexDirection: "row", alignItems: "flex-start", gap: espaco.sm },
   nome: { fontSize: fonte.tituloVoltar, fontWeight: "800", color: cores.texto },
   meta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },

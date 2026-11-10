@@ -7,7 +7,14 @@ import { useCallback, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
-import { Aviso, Botao, Cartao, Segmentado, type NomeIcone } from "../components/base";
+import {
+  Aviso,
+  Botao,
+  Cartao,
+  estiloTela,
+  type NomeIcone,
+  Segmentado,
+} from "../components/base";
 import type { TelaAjustes } from "../navigation/rotas";
 import { useSessao } from "../navigation/sessao";
 import { sessaoAtual } from "../services/authService";
@@ -324,8 +331,8 @@ function Linha({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   perfil: { flexDirection: "row", alignItems: "center", gap: espaco.md - 2 },
   avatar: {
     width: 48,

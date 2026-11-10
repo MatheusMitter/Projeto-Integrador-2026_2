@@ -15,6 +15,7 @@ import {
   Selo,
   TituloSecao,
   ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import { ROTULO_TIPO } from "../domain/tipos";
 import {
@@ -284,8 +285,8 @@ function Grafico({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   periodos: { flexDirection: "row", gap: espaco.sm, marginBottom: espaco.md },
   item: { flexDirection: "row", alignItems: "center", gap: espaco.md - 4 },
   itemNome: { fontSize: fonte.corpo, fontWeight: "700", color: cores.texto },

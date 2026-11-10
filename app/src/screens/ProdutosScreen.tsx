@@ -10,6 +10,7 @@ import {
   ListaVazia,
   NivelEstoque,
   ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import { ROTULO_SITUACAO, type ProdutoVisivel } from "../domain/tipos";
 import type { FiltroProdutos, TelaProdutos } from "../navigation/rotas";
@@ -197,7 +198,7 @@ export default function ProdutosScreen({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
+  tela: estiloTela.tela,
   topo: { paddingHorizontal: espaco.md, paddingBottom: espaco.xs },
   total: { fontSize: fonte.legenda, color: cores.textoSuave, marginBottom: espaco.sm },
   filtros: { gap: espaco.sm, paddingVertical: espaco.sm },

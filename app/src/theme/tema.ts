@@ -72,12 +72,14 @@ export const raio = {
   pequeno: 12, // filtros, base da aba ativa, peças pequenas
   padrao: 16, // cards, campos, botões, avisos
   grande: 22, // resumo em destaque
-  completo: 999,
 } as const;
 
 // Área mínima tocável: a diretriz do Android pede 48dp, e o polegar do
 // comerciante agradece.
 export const ALVO_TOQUE = 48;
+
+// Em tela grande o conteúdo não passa desta largura e fica centralizado.
+export const LARGURA_MAXIMA = 480;
 
 // `desenho` colore barrinha e barra lateral; `texto` colore a palavra.
 export const CORES_SITUACAO = {

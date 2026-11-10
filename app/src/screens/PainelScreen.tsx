@@ -15,6 +15,7 @@ import {
   Carregando,
   TituloSecao,
   ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import { LINHA_S } from "../components/FundoMarca";
 import type { ResumoEstoque } from "../domain/tipos";
@@ -234,7 +235,7 @@ function Indicador({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
+  tela: estiloTela.tela,
   conteudo: { padding: espaco.md, paddingTop: 0 },
   saudacao: {
     fontSize: fonte.legenda,

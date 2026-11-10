@@ -13,10 +13,11 @@ import {
   Link,
   Miniatura,
   RolagemDeFormulario,
+  estiloTela,
 } from "../components/base";
 import { CabecalhoVoltar } from "../components/CabecalhoVoltar";
 import { emailValido } from "../services/regras";
-import { cores, espaco, fonte } from "../theme/tema";
+import { cores, espaco, fonte, LARGURA_MAXIMA } from "../theme/tema";
 
 export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void }) {
   const [email, setEmail] = useState("");
@@ -81,12 +82,12 @@ export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void })
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
+  tela: estiloTela.tela,
   conteudo: {
     padding: espaco.lg,
     paddingTop: espaco.sm,
     width: "100%",
-    maxWidth: 480,
+    maxWidth: LARGURA_MAXIMA,
     alignSelf: "center",
   },
   explicacao: {

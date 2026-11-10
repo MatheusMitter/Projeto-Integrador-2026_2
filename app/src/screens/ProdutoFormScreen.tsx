@@ -9,6 +9,7 @@ import {
   Carregando,
   Chip,
   RolagemDeFormulario,
+  estiloTela,
 } from "../components/base";
 import type { Categoria, Fornecedor } from "../domain/tipos";
 import type { TelaProdutos } from "../navigation/rotas";
@@ -363,8 +364,8 @@ export default function ProdutoFormScreen({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   linha: { flexDirection: "row", gap: espaco.sm },
   coluna: { flex: 1 },
   ajuda: {

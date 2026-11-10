@@ -15,7 +15,7 @@ import {
 } from "../components/base";
 import { FundoMarca } from "../components/FundoMarca";
 import { entrar } from "../services/authService";
-import { cores, espaco, fonte } from "../theme/tema";
+import { cores, espaco, fonte, LARGURA_MAXIMA } from "../theme/tema";
 
 interface Props {
   onEntrou: () => void;
@@ -138,7 +138,7 @@ const e = StyleSheet.create({
   conteudo: {
     paddingHorizontal: espaco.md,
     width: "100%",
-    maxWidth: 480,
+    maxWidth: LARGURA_MAXIMA,
     alignSelf: "center",
   },
   marca: { paddingHorizontal: espaco.sm, paddingTop: espaco.xl, height: ALTURA_MARCA - espaco.xl },

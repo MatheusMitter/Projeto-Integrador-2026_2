@@ -621,6 +621,12 @@ export function Carregando({ texto = "Carregando..." }: { texto?: string }) {
   );
 }
 
+// Fundo e margens padrão das telas (docs/07, seção Telas).
+export const estiloTela = StyleSheet.create({
+  tela: { flex: 1, backgroundColor: cores.fundo },
+  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+});
+
 const e = StyleSheet.create({
   botao: {
     minHeight: 52,

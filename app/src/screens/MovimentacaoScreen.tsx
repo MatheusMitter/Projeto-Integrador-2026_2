@@ -25,6 +25,7 @@ import {
   RolagemDeFormulario,
   Segmentado,
   ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import { LeitorCodigo } from "../components/LeitorCodigo";
 import {
@@ -439,8 +440,8 @@ export default function MovimentacaoScreen({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   rotulo: {
     fontSize: fonte.rotulo,
     fontWeight: "700",
