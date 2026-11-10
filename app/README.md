@@ -60,7 +60,7 @@ As credenciais não são exibidas na interface nem pré-preenchidas no formulár
 ```bash
 npm run verificar          # tipos e testes, em sequência
 npm run verificar-tipos    # compilação TypeScript em modo estrito
-npm test                   # 151 testes: 81 das regras, 31 do banco, 33 da sincronização e do serviço externo, 6 das notificações
+npm test                   # 156 testes: 86 das regras, 31 do banco, 33 da sincronização e do serviço externo, 6 das notificações
 ```
 
 Os testes rodam em Node 22.18 ou superior, sem emulador.
@@ -83,7 +83,7 @@ O hook em `tests/resolucao-ts.mjs` faz as duas coisas: completa a extensão `.ts
 | Pilha de Produtos    | Novo/Editar produto, Detalhes do produto                                  |
 | Pilha de Ajustes     | Fornecedores                                                              |
 
-O fluxo e as funções vêm do protótipo navegável (`prototipo/`). A identidade visual (paleta, raios, espaçamentos e desenho dos componentes) segue o Figma da equipe e está concentrada em `src/theme/tema.ts`. Três desvios do Figma, todos por acessibilidade: a escala de fonte foi ampliada (o corpo do Figma tem 12px); verde, âmbar e vermelho ganharam um tom escuro para texto e badge, porque os originais não chegam a 4,5:1; e a borda dos campos de texto é mais escura que a dos cards, para atingir 3:1.
+O fluxo e as funções vêm do protótipo navegável (`prototipo/`), que fica como registro da N1. A identidade visual (cores, letras, cantos, componentes e regras de tela) segue o [`docs/07-identidade-visual.md`](../docs/07-identidade-visual.md) e está concentrada em `src/theme/tema.ts` e `src/components/base.tsx`. Títulos e números usam a Sora, a letra do logo, carregada de `assets/fonts/` (licença em `assets/fonts/OFL.txt`).
 
 Recuperar senha valida o e-mail e responde de forma neutra, mas o envio do link ainda não existe, porque a retaguarda não envia e-mail. A tela diz isso em vez de simular um envio.
 
