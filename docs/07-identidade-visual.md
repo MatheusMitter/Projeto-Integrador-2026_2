@@ -1,6 +1,6 @@
 # StockEasy — Identidade Visual
 
-> **Situação:** definida em 19/10/2026 e **em aplicação**. O aplicativo e o protótipo ainda mostram a identidade anterior (logotipo "SE" e azul `#2450D6`) até a troca ser feita nas telas.
+> **Situação:** identidade definida em 19/10/2026 e linguagem das telas definida em 10/11/2026; **em aplicação**. O ícone, a abertura e as telas de acesso já usam a marca; as demais telas e o protótipo ainda mostram o visual anterior até a troca.
 
 ## Visão geral
 
@@ -10,7 +10,7 @@ O StockEasy é o controle de estoque do pequeno comércio de qualquer ramo, incl
 - **Controle**: o comerciante sabe o que tem e o que falta.
 - **Facilidade**: quem nunca usou um sistema entende na primeira vez.
 
-O azul é a identidade da marca, mas aparece **em detalhes e nas ações principais**, nunca em excesso. A base da interface é clara e neutra; o azul muda de tom conforme a função.
+O azul é a identidade da marca, mas aparece **em detalhes e nas ações principais**, nunca em excesso. A base da interface é clara e neutra, com o fundo um tom abaixo dos cards; o azul muda de tom conforme a função.
 
 ---
 
@@ -46,28 +46,27 @@ Cada tom tem uma função fixa. Variar o tom dá estilo; variar sem regra deixa 
 
 | Nome | HEX | RGB | Uso |
 |---|---|---|---|
-| **Azul-noite** | `#002242` | 0, 34, 66 | Cabeçalho escuro, cartão de resumo |
-| **Azul-profundo** | `#144774` | 20, 71, 116 | Botões de acesso: Entrar, Criar conta, Recuperar senha |
-| **Azul-aço** | `#336FA5` | 51, 111, 165 | Links, aba ativa, ícones ativos, selo Excesso |
-| **Azul-médio** | `#4E8BB8` | 78, 139, 184 | Contorno de foco, ícones grandes |
-| **Azul-ciano** | `#37A5C8` | 55, 165, 200 | Registrar entrada e saída, botão flutuante (+) |
-| **Azul-lagoa** | `#4EB1D1` | 78, 177, 209 | Gráficos, destaque sobre fundo escuro |
+| **Azul-noite** | `#002242` | 0, 34, 66 | Resumo em destaque, seletor de Entrada e Saída, aba ativa, filtro escolhido |
+| **Azul-profundo** | `#144774` | 20, 71, 116 | Botão principal, botão flutuante (+), links |
+| **Azul-aço** | `#336FA5` | 51, 111, 165 | Aviso de informação, situação Excesso |
+| **Azul-médio** | `#4E8BB8` | 78, 139, 184 | Contorno de foco |
+| **Azul-ciano** | `#37A5C8` | 55, 165, 200 | Gráficos |
+| **Azul-lagoa** | `#4EB1D1` | 78, 177, 209 | Gráficos |
 | **Azul-céu** | `#61BBD8` | 97, 187, 216 | Gráficos |
 | **Azul-névoa** | `#6FADD2` | 111, 173, 210 | Gráficos |
-| **Azul-gelo** | `#8BC9DD` | 139, 201, 221 | Selos suaves, gráficos |
+| **Azul-gelo** | `#8BC9DD` | 139, 201, 221 | Gráficos |
 | **Azul-bruma** | `#9ECAE3` | 158, 202, 227 | Legenda sobre Azul-noite |
-| **Azul-claro** | `#ADD8E6` | 173, 216, 230 | Chip ativo, linha selecionada |
+| **Azul-claro** | `#ADD8E6` | 173, 216, 230 | Gráficos, destaque sobre Azul-noite |
 
 ### Neutros — a base
 
 | Nome | HEX | RGB | Uso |
 |---|---|---|---|
-| **White Lilac** | `#F7F9FB` | 247, 249, 251 | Fundo das telas, campos, texto sobre botão escuro |
-| **Card** | `#EAF1F7` | 234, 241, 247 | Cards, itens de lista, barra de abas |
-| **Borda** | `#D3DEE9` | 211, 222, 233 | Contorno dos cards (decorativo) |
-| **Borda de campo** | `#7D8AA3` | 125, 138, 163 | Contorno de campo de texto e busca |
-| **Preto suave** | `#111A2E` | 17, 26, 46 | Texto principal, botões comuns |
-| **Texto suave** | `#5E6B85` | 94, 107, 133 | Legendas, placeholder, aba inativa |
+| **Fundo** | `#D3DEE9` | 211, 222, 233 | Fundo das telas; divisória dentro do card; trilho da barrinha de nível |
+| **White Lilac** | `#F7F9FB` | 247, 249, 251 | Cards, itens de lista, campos, barra de abas, texto sobre fundo escuro |
+| **Borda de campo** | `#7D8AA3` | 125, 138, 163 | Contorno de campo, busca, filtro e botão secundário; risco do mínimo na barrinha |
+| **Preto suave** | `#111A2E` | 17, 26, 46 | Texto principal, botão comum, círculo do ícone dos avisos |
+| **Texto suave** | `#4A5670` | 74, 86, 112 | Legendas, placeholder, aba inativa |
 | **Fundo escuro** | `#080E1B` | 8, 14, 27 | Reservado para um futuro modo escuro |
 
 Branco puro (`#FFFFFF`) e preto puro (`#000000`) não são usados na interface.
@@ -76,29 +75,31 @@ Branco puro (`#FFFFFF`) e preto puro (`#000000`) não são usados na interface.
 
 | Nome | HEX | Uso |
 |---|---|---|
-| **Crítico** | `#CF3A3A` | Selo Crítico |
-| **Baixo** | `#9F6500` | Selos Baixo e Vence |
-| **OK** | `#12804F` | Selo OK |
-| **Excesso** | `#336FA5` | Selo Excesso (Azul-aço) |
-| **Entrada** | `#0D6B41` | Texto de entrada sobre card |
-| **Saída / perigo** | `#A12A2A` | Texto de saída, erro, botões de excluir, desativar e sair |
+| **Crítico** | `#CF3A3A` | Barrinha e barra lateral de Crítico, aro do aviso de erro |
+| **Baixo** | `#9F6500` | Barrinha e barra lateral de Baixo e de validade, aro do aviso de atenção |
+| **OK** | `#12804F` | Barrinha de OK, aro do aviso de sucesso |
+| **Excesso** | `#336FA5` | Barrinha de Excesso (Azul-aço) |
+| **Texto de Baixo** | `#7A4D00` | Palavra "Baixo" e texto de validade ("Vence em 5 dias") |
+| **Entrada** | `#0D6B41` | Texto de entrada e de OK, quando escritos em cor |
+| **Saída / perigo** | `#A12A2A` | Palavra "Crítico", texto de saída e de erro, botões de excluir, desativar e sair |
 
-Situação e movimentação sempre levam a palavra ou a seta junto da cor.
+Os quatro primeiros tons são para desenho (barrinha, aro, barra lateral). Para escrever, valem os três últimos, que passam no contraste tanto no card quanto no fundo. Situação e movimentação sempre levam a palavra ou a seta junto da cor.
 
 ---
 
 ## Hierarquia
 
 ```text
-Tela: White Lilac (#F7F9FB)
-└── Card: #EAF1F7, contorno #D3DEE9
-    ├── Texto: Preto suave (#111A2E) · legenda: Texto suave (#5E6B85)
-    ├── Link e ícone ativo: Azul-aço (#336FA5)
-    └── Campo: White Lilac, contorno #7D8AA3 (foco: Azul-médio)
-Cabeçalho ou resumo em destaque: Azul-noite (#002242), texto White Lilac
+Tela: Fundo (#D3DEE9)
+└── Card: White Lilac (#F7F9FB), sem contorno e sem sombra
+    ├── Texto: Preto suave (#111A2E) · legenda: Texto suave (#4A5670)
+    ├── Link: Azul-profundo (#144774)
+    └── Divisória e trilho: #D3DEE9
+Campo, busca e filtro: White Lilac, contorno #7D8AA3 (foco: Azul-médio)
+Resumo em destaque, seletor e aba ativa: Azul-noite (#002242), texto White Lilac
 ```
 
-O card nunca tem a mesma cor do fundo.
+O card é sempre mais claro que o fundo: o que é mais claro parece mais perto.
 
 ---
 
@@ -106,62 +107,104 @@ O card nunca tem a mesma cor do fundo.
 
 | Tipo | Fundo | Texto | Onde |
 |---|---|---|---|
+| **Principal** | Azul-profundo `#144774` | White Lilac | Entrar, Criar conta, Recuperar senha, Registrar entrada, Registrar saída, botão flutuante (+) |
 | **Comum** | Preto suave `#111A2E` | White Lilac | Salvar, Compartilhar relatório, Ir para produtos |
-| **Secundário** | Transparente, contorno `#7D8AA3` | Preto suave | Cancelar, Voltar, Trocar |
-| **Acesso** | Azul-profundo `#144774` | White Lilac | Entrar, Criar conta, Recuperar senha |
-| **Destaque** | Azul-ciano `#37A5C8` | Preto suave | Registrar entrada, Registrar saída, botão flutuante (+) de cadastro |
-| **Texto** | Transparente | Azul-aço | Esqueci a senha, Já tenho conta, Editar produto |
+| **Secundário** | White Lilac, contorno `#7D8AA3` | Preto suave | Cancelar, Voltar, Trocar |
+| **Texto** | Transparente | Azul-profundo | Esqueci a senha, Já tenho conta, Editar produto |
 | **Perigo** | Transparente, contorno `#A12A2A` | `#A12A2A` | Excluir fornecedor, Desativar produto, Sair |
 
-Uma ação principal por tela. Altura mínima de 48 px, cantos de 8 px.
+Uma ação principal por tela. Altura mínima de 48 px, cantos de 16 px. O botão de registrar leva o ícone da seta num quadrado White Lilac à direita.
+
+---
+
+## Componentes
+
+- **Resumo em destaque:** Azul-noite, cantos de 22 px, com a linha em S do logo ao fundo, só o traço, em `#0C3560`. É o único lugar das telas internas em que a marca aparece sem texto; nas telas de acesso, ela é o fundo.
+- **Cartões de resumo (Críticos, Vencendo):** White Lilac, com uma barra de 4 px na lateral, na cor da situação, e o número grande.
+- **Filtros da lista:** White Lilac com contorno `#7D8AA3`, cantos de 12 px, com a quantidade ao lado do nome. O escolhido fica em Azul-noite, com texto White Lilac em negrito e a quantidade em Azul-bruma.
+- **Seletor de Entrada e Saída:** trilho em Azul-noite. A opção escolhida fica em White Lilac com texto Azul-noite em negrito; a outra, em Azul-bruma. Muda o fundo, a cor e o peso, não só a cor.
+- **Item da lista de produtos:** card White Lilac, sem miniatura. Nome em cima, barrinha de nível com a palavra da situação embaixo, quantidade grande à direita.
+- **Barrinha de nível:** trilho de 4 px em `#D3DEE9`, preenchido na cor da situação. A barra cheia vale três vezes o estoque mínimo, e um risco em `#7D8AA3` marca o mínimo, a um terço. Até o risco é Crítico; até a metade, Baixo; daí até o fim, OK; passou do fim, Excesso. É a mesma regra que classifica o estoque. Ao lado vai a palavra em maiúsculas pequenas: "Crítico" em `#A12A2A`, "Baixo" em `#7A4D00`, "OK" e "Excesso" em Texto suave. A validade ("Vence em 5 dias") fica numa linha própria, em `#7A4D00`. Produto sem mínimo cadastrado mostra só a palavra.
+- **Avisos:** card White Lilac com título em negrito e uma frase. À esquerda, um círculo Preto suave de 34 px, com aro de 2 px na cor do tipo e um sinal White Lilac: "i" com aro Azul-aço para informação, "!" com aro Baixo para atenção, "✓" com aro OK para sucesso, "×" com aro Crítico para erro. O sinal muda de forma, então o tipo não depende da cor.
+- **Barra de abas:** White Lilac. A aba ativa tem o ícone em White Lilac sobre uma base Azul-noite e o rótulo em Azul-noite negrito; as outras ficam em Texto suave.
+
+---
+
+## Telas
+
+- **Cabeçalho:** nas telas das abas, o título fica à esquerda, direto sobre o fundo, com uma legenda opcional embaixo. Nas telas com voltar, a seta fica à esquerda, o título ao lado e a ação, quando houver, à direita. A altura é a mesma em todas: 56 px.
+- **Margens:** 14 px nas laterais; 8 px entre itens de lista; 14 px entre blocos; 20 px entre seções. Em tela grande, o conteúdo tem no máximo 480 px de largura e fica centralizado.
+- **Botão principal:** um por tela, preso no fim, acima da barra de abas, de margem a margem. Em listas, a ação de cadastrar é o botão flutuante (+), no canto de baixo à direita.
+- **Ordem do conteúdo:** resumo, depois ação ou filtro, depois a lista.
+- **Telas de acesso:** conteúdo centralizado, num card White Lilac sobre o fundo de marca.
+- **Carregando:** indicador no centro, com uma frase.
+- **Lista vazia:** ícone, uma frase e, quando fizer sentido, um botão para a primeira ação.
+- **Erro de tela:** aviso de erro com o botão "Tentar novamente".
+- **Erro de campo:** contorno do campo em `#A12A2A`, com 1,5 px, e a mensagem embaixo, na mesma cor.
 
 ---
 
 ## Contraste (WCAG 2.1 AA)
 
-### Aprovadas
+### Aprovadas para texto (mínimo 4,5:1)
 
 | Texto | Fundo | Contraste | Uso |
 |---|---|---|---|
-| Preto suave | White Lilac | 16,4:1 | Texto principal |
-| Preto suave | Card | 15,2:1 | Texto em cards |
-| Texto suave | Card | 4,7:1 | Legendas |
-| White Lilac | Preto suave | 16,4:1 | Botão comum |
-| White Lilac | Azul-profundo | 9,1:1 | Botão de acesso |
-| Preto suave | Azul-ciano | 6,1:1 | Botão de destaque |
-| Azul-aço | White Lilac | 5,0:1 | Links, aba ativa |
-| Azul-noite | Azul-claro | 10,6:1 | Chip ativo |
-| White Lilac | Azul-noite | 15,2:1 | Cabeçalho escuro |
+| Preto suave | White Lilac | 16,4:1 | Texto em cards |
+| Preto suave | Fundo | 12,7:1 | Título sobre o fundo |
+| Texto suave | White Lilac | 7,0:1 | Legendas em cards, aba inativa |
+| Texto suave | Fundo | 5,4:1 | Legendas sobre o fundo |
+| White Lilac | Preto suave | 16,4:1 | Botão comum, sinal dos avisos |
+| White Lilac | Azul-profundo | 9,1:1 | Botão principal |
+| Azul-profundo | White Lilac | 9,1:1 | Links em cards |
+| Azul-profundo | Fundo | 7,0:1 | Links sobre o fundo |
+| White Lilac | Azul-noite | 15,2:1 | Resumo, seletor, aba ativa, filtro escolhido |
+| Azul-bruma | Azul-noite | 9,2:1 | Legenda sobre Azul-noite |
+| `#A12A2A` | White Lilac | 6,9:1 | Crítico, erro, saída, perigo |
+| `#A12A2A` | Fundo | 5,3:1 | Erro e perigo sobre o fundo |
+| `#7A4D00` | White Lilac | 6,9:1 | Baixo, validade |
+| `#7A4D00` | Fundo | 5,3:1 | Baixo sobre o fundo |
+| `#0D6B41` | White Lilac | 6,2:1 | Entrada |
+| `#0D6B41` | Fundo | 4,8:1 | Entrada sobre o fundo |
 
-### Com restrição (só ícone, contorno ou texto de 24 px ou mais)
+### Só para desenho: ícone, contorno, barrinha e aro (mínimo 3:1)
 
 | Cor | Fundo | Contraste |
 |---|---|---|
+| Borda de campo | White Lilac | 3,3:1 |
 | Azul-médio | White Lilac | 3,5:1 |
-| Borda de campo | Card | 3,1:1 |
+| Crítico `#CF3A3A` | White Lilac | 4,6:1 |
+| Baixo `#9F6500` | White Lilac | 4,6:1 |
+| OK `#12804F` | White Lilac | 4,7:1 |
+| Azul-aço | White Lilac | 5,0:1 |
+| Aro dos avisos | Círculo Preto suave | 3,3 a 3,6:1 |
 
 ### Proibidas
 
 | Texto | Fundo | Contraste | Motivo |
 |---|---|---|---|
+| Azul-aço | Fundo | 3,9:1 | Por isso os links usam Azul-profundo |
+| Crítico `#CF3A3A` ou OK `#12804F` | Fundo | 3,6:1 | Para escrever, use `#A12A2A` e `#0D6B41` |
 | White Lilac | Azul-ciano, Azul-lagoa, Azul-céu, Azul-névoa, Azul-gelo, Azul-bruma, Azul-claro | 1,4 a 2,7:1 | Texto claro sobre azul claro não se lê; use Preto suave |
-| Qualquer azul claro | White Lilac ou Card | abaixo de 3:1 | Azul claro não vira texto sobre fundo claro |
+| Qualquer azul claro | White Lilac ou Fundo | abaixo de 3:1 | Azul claro não vira texto sobre fundo claro |
 
 ---
 
 ## Letras
 
-A interface usa a fonte do sistema (Roboto no Android). A Sora aparece só no logo.
+Títulos e números usam a Sora, a letra do logo, nos pesos 600 e 700. O restante usa a fonte do sistema (Roboto no Android).
 
-| Estilo | Tamanho | Peso |
-|---|---|---|
-| Destaque | 28 px | 800 |
-| Número de resumo (KPI) | 24 px | 800 |
-| Título da tela | 22 px | 800 |
-| Título com voltar | 18 px | 800 |
-| Corpo e botão | 15 px | 400 / 800 |
-| Rótulo e legenda | 13 px | 700 / 400 |
-| Selo e aba | 11 px | 700 |
+| Estilo | Letra | Tamanho | Peso |
+|---|---|---|---|
+| Valor do resumo em destaque | Sora | 30 px | 700 |
+| Título da tela e número de resumo | Sora | 26 px | 700 |
+| Quantidade na lista | Sora | 20 px | 600 |
+| Título com voltar | Sora | 18 px | 700 |
+| Botão | Sora | 16 px | 600 |
+| Título de seção | Sora | 15 px | 600 |
+| Corpo e nome do item | Sistema | 15 px | 400 / 600 |
+| Rótulo e legenda | Sistema | 13 px | 700 / 400 |
+| Palavra de situação e aba | Sistema | 11 px | 700 |
 
 Nada abaixo de 11 px.
 
@@ -169,9 +212,8 @@ Nada abaixo de 11 px.
 
 ## Cantos, espaço e ícones
 
-- **Cantos:** 6 px na miniatura do produto; 8 px em botões, campos e cards; 12 px no botão flutuante e no ícone do login; arredondado total em chips e selos.
+- **Cantos:** 12 px nos filtros e na base da aba ativa; 16 px em cards, itens, campos, botões e avisos; 22 px no resumo em destaque.
 - **Espaço:** 4, 8, 14, 20 e 28 px. Margem lateral das telas: 14 px.
 - **Toque:** tudo que se toca tem pelo menos 48 px de altura.
-- **Sombra:** só no botão flutuante. Cards se separam pela cor e pelo contorno.
+- **Sombra:** só no resumo em destaque, no botão principal e no botão flutuante. Cards não têm sombra nem contorno: separam-se por serem mais claros que o fundo.
 - **Ícones:** Ionicons, de 18 a 24 px, na cor do texto ao lado.
-- **Barra de abas:** a aba ativa ganha ícone em Azul-noite sobre pílula Azul-claro e rótulo em Azul-aço negrito, para a diferença não ficar só na cor.
