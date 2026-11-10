@@ -23,6 +23,7 @@ import {
   RolagemDeFormulario,
   Selo,
   TituloSecao,
+  ErroDeTela,
 } from "../components/base";
 import type { Fornecedor } from "../domain/tipos";
 import { sessaoAtual } from "../services/authService";
@@ -144,12 +145,7 @@ export default function FornecedoresScreen() {
 
   if (!lista) {
     if (!erroLista) return <Carregando texto="Carregando fornecedores..." />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erroLista} />
-        <Botao titulo="Tentar novamente" onPress={carregar} />
-      </View>
-    );
+    return <ErroDeTela texto={erroLista} onTentar={carregar} />;
   }
 
   if (formAberto) {

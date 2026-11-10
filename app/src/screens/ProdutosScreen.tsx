@@ -3,13 +3,13 @@ import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from "react-n
 import { useFocusEffect } from "@react-navigation/native";
 import {
   Aviso,
-  Botao,
   BotaoFlutuante,
   CampoBusca,
   Carregando,
   Chip,
   ListaVazia,
   NivelEstoque,
+  ErroDeTela,
 } from "../components/base";
 import { ROTULO_SITUACAO, type ProdutoVisivel } from "../domain/tipos";
 import type { FiltroProdutos, TelaProdutos } from "../navigation/rotas";
@@ -94,12 +94,7 @@ export default function ProdutosScreen({
 
   if (!produtos) {
     if (!erro) return <Carregando texto="Carregando produtos..." />;
-    return (
-      <View style={[e.tela, { padding: espaco.md }]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={tentarDeNovo} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={tentarDeNovo} />;
   }
 
   const novo = () => navigation.navigate("ProdutoForm");

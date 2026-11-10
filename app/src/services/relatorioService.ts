@@ -11,7 +11,7 @@ import type {
 import { sessaoAtual } from "./authService";
 import { podeVerFinanceiro } from "./regras";
 
-export type { ItemBaixoGiro, ItemRanking };
+export type { ItemRanking };
 
 export interface PontoRelatorio {
   diasAtras: number;

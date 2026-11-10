@@ -68,8 +68,8 @@ export const TIPOS_SAIDA = [
   "AJUSTE_SAIDA",
 ] as const;
 
-export type TipoEntrada = (typeof TIPOS_ENTRADA)[number];
-export type TipoSaida = (typeof TIPOS_SAIDA)[number];
+type TipoEntrada = (typeof TIPOS_ENTRADA)[number];
+type TipoSaida = (typeof TIPOS_SAIDA)[number];
 export type TipoMovimentacao = TipoEntrada | TipoSaida;
 
 export interface Movimentacao {

@@ -19,7 +19,7 @@ import { apagarToken, lerToken } from "./sessaoRemota";
 // o plano gratuito da hospedagem dorme e leva perto de 1 minuto para acordar
 const TEMPO_LIMITE_MS = 75000;
 
-export type Situacao = "ok" | "sem-conta" | "sem-rede" | "sessao-expirada" | "recusado" | "falha";
+type Situacao = "ok" | "sem-conta" | "sem-rede" | "sessao-expirada" | "recusado" | "falha";
 
 export interface ResultadoSincronizacao extends ResultadoGuardado {
   situacao: Situacao;

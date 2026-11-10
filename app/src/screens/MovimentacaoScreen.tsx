@@ -24,6 +24,7 @@ import {
   Miniatura,
   RolagemDeFormulario,
   Segmentado,
+  ErroDeTela,
 } from "../components/base";
 import { LeitorCodigo } from "../components/LeitorCodigo";
 import {
@@ -198,12 +199,7 @@ export default function MovimentacaoScreen({
 
   if (!produtos) {
     if (!erro) return <Carregando texto="Carregando produtos..." />;
-    return (
-      <View style={[e.tela, { padding: espaco.md }]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={carregar} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={carregar} />;
   }
 
   if (produtos.length === 0) {

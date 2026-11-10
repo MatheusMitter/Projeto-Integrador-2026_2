@@ -8,6 +8,7 @@ import {
   Carregando,
   EtiquetaSituacao,
   TituloSecao,
+  ErroDeTela,
 } from "../components/base";
 import { type Movimentacao, type ProdutoVisivel, ROTULO_TIPO } from "../domain/tipos";
 import type { TelaProdutos } from "../navigation/rotas";
@@ -62,12 +63,7 @@ export default function ProdutoDetalhesScreen({
 
   if (produto === undefined) {
     if (!erro) return <Carregando />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={carregar} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={carregar} />;
   }
 
   if (produto === null) {

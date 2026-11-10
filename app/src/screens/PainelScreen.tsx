@@ -11,10 +11,10 @@ import { useFocusEffect } from "@react-navigation/native";
 import Svg, { Path } from "react-native-svg";
 import {
   Aviso,
-  Botao,
   Cartao,
   Carregando,
   TituloSecao,
+  ErroDeTela,
 } from "../components/base";
 import { LINHA_S } from "../components/FundoMarca";
 import type { ResumoEstoque } from "../domain/tipos";
@@ -76,12 +76,7 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
 
   if (!resumo) {
     if (!erro) return <Carregando texto="Carregando o resumo do estoque..." />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={carregar} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={carregar} />;
   }
 
 

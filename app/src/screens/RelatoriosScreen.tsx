@@ -14,6 +14,7 @@ import {
   Segmentado,
   Selo,
   TituloSecao,
+  ErroDeTela,
 } from "../components/base";
 import { ROTULO_TIPO } from "../domain/tipos";
 import {
@@ -55,12 +56,7 @@ export default function RelatoriosScreen() {
 
   if (!dados) {
     if (!erro) return <Carregando texto="Montando o relatório..." />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={() => carregar(dias)} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={() => carregar(dias)} />;
   }
 
   // RN01: para o operador o valor em reais já chega nulo do serviço, e a

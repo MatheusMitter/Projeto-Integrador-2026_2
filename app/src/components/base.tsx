@@ -592,6 +592,22 @@ export function ListaVazia({
   );
 }
 
+// Tela inteira de erro ao carregar, com o caminho para tentar de novo.
+export function ErroDeTela({
+  texto,
+  onTentar,
+}: {
+  texto: string;
+  onTentar: () => void;
+}) {
+  return (
+    <View style={e.erroDeTela}>
+      <Aviso tipo="erro" texto={texto} />
+      <Botao titulo="Tentar novamente" onPress={onTentar} />
+    </View>
+  );
+}
+
 export function Carregando({ texto = "Carregando..." }: { texto?: string }) {
   return (
     <View style={[e.vazio, { flex: 1, justifyContent: "center", backgroundColor: cores.fundo }]}>
@@ -805,6 +821,7 @@ const e = StyleSheet.create({
     justifyContent: "center",
   },
   avisoTexto: { flex: 1, color: cores.texto, fontSize: fonte.legenda, lineHeight: 19 },
+  erroDeTela: { flex: 1, backgroundColor: cores.fundo, padding: espaco.md },
   vazio: { padding: espaco.xl, alignItems: "center" },
   vazioTexto: {
     fontSize: fonte.corpo,
