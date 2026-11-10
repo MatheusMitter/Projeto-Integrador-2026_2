@@ -1,6 +1,6 @@
-// Recuperação de senha. O envio do e-mail depende do servidor, que ainda
-// não existe; a tela já valida o endereço e diz isso com clareza, em vez de
-// fingir que mandou um link.
+// Recuperação de senha. O envio do e-mail depende de um serviço de e-mail
+// na retaguarda, que ainda não existe (US03); a tela já valida o endereço e
+// diz isso com clareza, em vez de fingir que mandou um link.
 
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
