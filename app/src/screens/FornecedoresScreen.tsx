@@ -21,7 +21,6 @@ import {
   ListaVazia,
   Miniatura,
   RolagemDeFormulario,
-  Selo,
   TituloSecao,
   ErroDeTela,
   estiloTela,
@@ -253,7 +252,6 @@ export default function FornecedoresScreen() {
                   {vinculados} produto{vinculados === 1 ? "" : "s"}
                 </Text>
               </View>
-              <Selo texto={String(vinculados)} cor={cores.entrada} />
             </Pressable>
           );
         })}

@@ -108,8 +108,8 @@ O card é sempre mais claro que o fundo: o que é mais claro parece mais perto.
 | Tipo | Fundo | Texto | Onde |
 |---|---|---|---|
 | **Principal** | Azul-profundo `#144774` | White Lilac | Entrar, Criar conta, Recuperar senha, Registrar entrada, Registrar saída, botão flutuante (+) |
-| **Comum** | Preto suave `#111A2E` | White Lilac | Salvar, Compartilhar relatório, Ir para produtos |
-| **Secundário** | White Lilac, contorno `#7D8AA3` | Preto suave | Cancelar, Voltar, Trocar |
+| **Comum** | Preto suave `#111A2E` | White Lilac | Salvar, Ir para produtos, Saída no detalhe do produto |
+| **Secundário** | White Lilac, contorno `#7D8AA3` | Preto suave | Cancelar, Voltar, Trocar, Compartilhar relatório, Entrada no detalhe do produto |
 | **Texto** | Transparente | Azul-profundo | Esqueci a senha, Já tenho conta, Editar produto |
 | **Perigo** | Transparente, contorno `#A12A2A` | `#A12A2A` | Excluir fornecedor, Desativar produto, Sair |
 

@@ -691,12 +691,18 @@ const e = StyleSheet.create({
   campoErro: { borderColor: cores.saida, borderWidth: 1.5 },
   campoTexto: {
     flex: 1,
-    minHeight: ALVO_TOQUE - 2,
+    minHeight: ALVO_TOQUE,
     fontSize: fonte.corpo,
     color: cores.texto,
   },
   // área de toque do ícone-botão dentro do campo
-  campoBotaoIcone: { minWidth: 36, minHeight: 36, alignItems: "center", justifyContent: "center" },
+  campoBotaoIcone: {
+    minWidth: ALVO_TOQUE,
+    minHeight: ALVO_TOQUE,
+    marginRight: -espaco.sm,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   campoAjuda: {
     fontSize: fonte.legenda - 1,
     color: cores.textoSuave,
@@ -719,7 +725,7 @@ const e = StyleSheet.create({
     paddingHorizontal: espaco.md,
     backgroundColor: cores.whiteLilac,
   },
-  buscaTexto: { flex: 1, fontSize: fonte.corpo, color: cores.texto, minHeight: ALVO_TOQUE - 2 },
+  buscaTexto: { flex: 1, fontSize: fonte.corpo, color: cores.texto, minHeight: ALVO_TOQUE },
   // sem contorno e sem sombra: o card aparece por ser mais claro que o fundo
   cartao: {
     backgroundColor: cores.whiteLilac,
