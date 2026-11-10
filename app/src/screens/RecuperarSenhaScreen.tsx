@@ -65,8 +65,8 @@ export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void })
           <Aviso
             tipo="info"
             texto={
-              "O envio do link depende do servidor, que ainda não está ligado " +
-              "a esta versão do aplicativo. Nenhum e-mail foi enviado."
+              "O envio do link por e-mail ainda não existe nesta versão do " +
+              "aplicativo. Nenhum e-mail foi enviado."
             }
           />
         )}
