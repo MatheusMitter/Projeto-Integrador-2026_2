@@ -119,13 +119,14 @@ Uma ação principal por tela. Altura mínima de 48 px, cantos de 16 px. O botã
 
 ## Componentes
 
-- **Resumo em destaque:** Azul-noite, cantos de 22 px, com a linha em S do logo ao fundo, só o traço, em `#0C3560`. É o único lugar das telas internas em que a marca aparece sem texto; nas telas de acesso, ela é o fundo.
+- **Resumo em destaque:** Azul-noite, cantos de 22 px, legenda em Azul-bruma e valor em Sora. No Início leva a linha em S do logo ao fundo, só o traço, em `#0C3560`: é o único lugar das telas internas em que a marca aparece sem texto (no login, ela é o fundo). Em Relatórios, o mesmo resumo aparece sem a marca.
 - **Cartões de resumo (Críticos, Vencendo):** White Lilac, com uma barra de 4 px na lateral, na cor da situação, e o número grande.
 - **Filtros da lista:** White Lilac com contorno `#7D8AA3`, cantos de 12 px, com a quantidade ao lado do nome. O escolhido fica em Azul-noite, com texto White Lilac em negrito e a quantidade em Azul-bruma.
 - **Seletor de Entrada e Saída:** trilho em Azul-noite. A opção escolhida fica em White Lilac com texto Azul-noite em negrito; a outra, em Azul-bruma. Muda o fundo, a cor e o peso, não só a cor.
 - **Item da lista de produtos:** card White Lilac, sem miniatura. Nome em cima, barrinha de nível com a palavra da situação embaixo, quantidade grande à direita.
 - **Barrinha de nível:** trilho de 4 px em `#D3DEE9`, preenchido na cor da situação. A barra cheia vale três vezes o estoque mínimo, e um risco em `#7D8AA3` marca o mínimo, a um terço. Até o risco é Crítico; até a metade, Baixo; daí até o fim, OK; passou do fim, Excesso. É a mesma regra que classifica o estoque. Ao lado vai a palavra em maiúsculas pequenas: "Crítico" em `#A12A2A`, "Baixo" em `#7A4D00`, "OK" e "Excesso" em Texto suave. A validade ("Vence em 5 dias") fica numa linha própria, em `#7A4D00`. Produto sem mínimo cadastrado mostra só a palavra.
 - **Avisos:** card White Lilac com título em negrito e uma frase. À esquerda, um círculo Preto suave de 34 px, com aro de 2 px na cor do tipo e um sinal White Lilac: "i" com aro Azul-aço para informação, "!" com aro Baixo para atenção, "✓" com aro OK para sucesso, "×" com aro Crítico para erro. O sinal muda de forma, então o tipo não depende da cor.
+- **Leitor de código:** fora da moldura, um véu de Preto suave a 60% (`rgba(17, 26, 46, 0.6)`) sobre a câmera.
 - **Barra de abas:** White Lilac. A aba ativa tem o ícone em White Lilac sobre uma base Azul-noite e o rótulo em Azul-noite negrito; as outras ficam em Texto suave.
 
 ---
@@ -136,7 +137,7 @@ Uma ação principal por tela. Altura mínima de 48 px, cantos de 16 px. O botã
 - **Margens:** 14 px nas laterais; 8 px entre itens de lista; 14 px entre blocos; 20 px entre seções. Em tela grande, o conteúdo tem no máximo 480 px de largura e fica centralizado.
 - **Botão principal:** um por tela, preso no fim, acima da barra de abas, de margem a margem. Em listas, a ação de cadastrar é o botão flutuante (+), no canto de baixo à direita.
 - **Ordem do conteúdo:** resumo, depois ação ou filtro, depois a lista.
-- **Telas de acesso:** conteúdo centralizado, num card White Lilac sobre o fundo de marca.
+- **Telas de acesso:** o login fica num card White Lilac sobre o fundo de marca; Criar conta e Recuperar senha usam o cabeçalho com voltar, sobre o fundo. Em tela grande, o conteúdo das três fica centralizado, com no máximo 480 px.
 - **Carregando:** indicador no centro, com uma frase.
 - **Lista vazia:** ícone, uma frase e, quando fizer sentido, um botão para a primeira ação.
 - **Erro de tela:** aviso de erro com o botão "Tentar novamente".
@@ -212,8 +213,8 @@ Nada abaixo de 11 px.
 
 ## Cantos, espaço e ícones
 
-- **Cantos:** 12 px nos filtros e na base da aba ativa; 16 px em cards, itens, campos, botões e avisos; 22 px no resumo em destaque.
+- **Cantos:** 12 px nos filtros, na miniatura, na moldura do leitor de código e na base da aba ativa; 16 px em cards, itens, campos, botões e avisos; 22 px no resumo em destaque e no card do login.
 - **Espaço:** 4, 8, 14, 20 e 28 px. Margem lateral das telas: 14 px.
 - **Toque:** tudo que se toca tem pelo menos 48 px de altura.
-- **Sombra:** só no resumo em destaque, no botão principal e no botão flutuante. Cards não têm sombra nem contorno: separam-se por serem mais claros que o fundo.
-- **Ícones:** Ionicons, de 18 a 24 px, na cor do texto ao lado.
+- **Sombra:** só no resumo em destaque, no botão principal, no botão flutuante e no card do login. Cards não têm sombra nem contorno: separam-se por serem mais claros que o fundo.
+- **Ícones:** Ionicons, de 18 a 24 px, na cor do texto ao lado; 28 px no botão flutuante e 40 px no estado de lista vazia.
