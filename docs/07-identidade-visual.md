@@ -1,6 +1,6 @@
 # StockEasy — Identidade Visual
 
-> **Situação:** identidade definida em 19/10/2026 e linguagem das telas definida em 10/11/2026; **em aplicação**. O ícone, a abertura e as telas de acesso já usam a marca; as demais telas e o protótipo ainda mostram o visual anterior até a troca.
+> **Situação:** identidade definida em 19/10/2026 e linguagem das telas definida em 10/11/2026; **aplicada no aplicativo**. O protótipo navegável ainda mostra o visual anterior.
 
 ## Visão geral
 
