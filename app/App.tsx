@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
+import { useFonts } from "expo-font";
 import { AppState, BackHandler, Platform, ScrollView, Text, View } from "react-native";
 
 import LoginScreen from "./src/screens/LoginScreen";
@@ -38,6 +39,12 @@ export default function App() {
   const [erro, setErro] = useState<string | null>(null);
   const [tentativa, setTentativa] = useState(0);
   const [abrirLista, setAbrirLista] = useState<PedidoDeLista | null>(null);
+  // Sora: a letra dos títulos e dos números (docs/07). Se o arquivo falhar,
+  // o app segue com a fonte do sistema em vez de ficar preso na abertura.
+  const [fontesProntas, erroFontes] = useFonts({
+    Sora_600SemiBold: require("./assets/fonts/Sora_600SemiBold.ttf"),
+    Sora_700Bold: require("./assets/fonts/Sora_700Bold.ttf"),
+  });
 
   // notificação tocada, inclusive a que abriu o app: o pedido fica guardado
   // e é atendido assim que a área autenticada estiver na tela
@@ -108,6 +115,15 @@ export default function App() {
   function sair() {
     encerrarSessao();
     setTela("login");
+  }
+
+  if (!fontesProntas && !erroFontes) {
+    return (
+      <SafeAreaProvider>
+        <StatusBar style="dark" />
+        <Carregando texto="Preparando o aplicativo..." />
+      </SafeAreaProvider>
+    );
   }
 
   return (

@@ -118,7 +118,7 @@ export default function LoginScreen({
             />
             <Botao
               titulo="Entrar"
-              variante="acesso"
+              variante="principal"
               onPress={autenticar}
               carregando={carregando}
             />

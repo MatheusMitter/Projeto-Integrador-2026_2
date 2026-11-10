@@ -183,7 +183,7 @@ export default function ProdutosScreen({
               </View>
               <View style={e.itemSelos}>
                 <EtiquetaSituacao situacao={situacao} />
-                {vencendo && <Selo texto="Vence" fundo={cores.avisoTexto} />}
+                {vencendo && <Selo texto="Vence" cor={cores.textoBaixo} />}
               </View>
             </Pressable>
           );
@@ -204,7 +204,7 @@ const e = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: espaco.md - 4,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     padding: espaco.md - 4,
     marginBottom: 6,
@@ -217,7 +217,7 @@ const e = StyleSheet.create({
   itemMeta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   itemValidade: {
     fontSize: fonte.legenda,
-    color: cores.avisoTexto,
+    color: cores.textoBaixo,
     fontWeight: "600",
     marginTop: 2,
   },

@@ -289,7 +289,7 @@ export default function MovimentacaoScreen({
               />
               <Botao
                 titulo="Cadastrar produto"
-                variante="contorno"
+                variante="secundario"
                 onPress={() =>
                   navigation.navigate("Produtos", {
                     screen: "ProdutoForm",
@@ -316,7 +316,7 @@ export default function MovimentacaoScreen({
                   accessibilityLabel={`${p.nome}, ${p.estoqueAtual} unidades em estoque`}
                   style={({ pressed }) => [
                     e.resultado,
-                    pressed && { backgroundColor: cores.primariaSuave },
+                    pressed && { backgroundColor: cores.fundo },
                   ]}
                 >
                   <Text style={e.resultadoNome} numberOfLines={1}>
@@ -341,7 +341,7 @@ export default function MovimentacaoScreen({
             accessibilityLabel="Diminuir quantidade"
             style={({ pressed }) => [e.botaoContador, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="remove" size={22} color={cores.primaria} />
+            <Ionicons name="remove" size={22} color={cores.azulProfundo} />
           </Pressable>
           <TextInput
             value={quantidade}
@@ -357,7 +357,7 @@ export default function MovimentacaoScreen({
             accessibilityLabel="Aumentar quantidade"
             style={({ pressed }) => [e.botaoContador, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="add" size={22} color={cores.primaria} />
+            <Ionicons name="add" size={22} color={cores.azulProfundo} />
           </Pressable>
         </View>
       </Cartao>
@@ -391,10 +391,10 @@ export default function MovimentacaoScreen({
           style={[
             e.previsao,
             !previsao.valido
-              ? { backgroundColor: cores.perigoSuave, borderLeftColor: cores.perigo }
+              ? { backgroundColor: cores.whiteLilac, borderLeftColor: cores.saida }
               : previsao.aviso
-                ? { backgroundColor: cores.avisoSuave, borderLeftColor: cores.aviso }
-                : { backgroundColor: cores.primariaSuave, borderLeftColor: cores.primaria },
+                ? { backgroundColor: cores.whiteLilac, borderLeftColor: cores.baixo }
+                : { backgroundColor: cores.fundo, borderLeftColor: cores.azulProfundo },
           ]}
         >
           <Text style={e.previsaoTitulo}>Previsão após a movimentação</Text>
@@ -424,6 +424,8 @@ export default function MovimentacaoScreen({
       <Botao
         titulo={entrada ? "Registrar entrada" : "Registrar saída"}
         onPress={confirmar}
+        variante="principal"
+        icone={entrada ? "arrow-down" : "arrow-up"}
         carregando={salvando}
         desabilitado={!produto || !previsao?.valido || trocandoProduto}
       />
@@ -451,7 +453,7 @@ const e = StyleSheet.create({
   produtoMeta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   resultados: {
     marginTop: espaco.sm,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     borderWidth: 1,
     borderColor: cores.borda,
@@ -481,7 +483,7 @@ const e = StyleSheet.create({
     borderRadius: ALVO_TOQUE / 2,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.fundo,
   },
   contadorNumero: {
     minWidth: 56,
@@ -501,13 +503,13 @@ const e = StyleSheet.create({
   previsaoLinha: { fontSize: fonte.legenda, color: cores.texto, marginTop: espaco.xs },
   previsaoErro: {
     fontSize: fonte.legenda,
-    color: cores.perigoTexto,
+    color: cores.saida,
     marginTop: espaco.sm,
     fontWeight: "600",
   },
   previsaoAviso: {
     fontSize: fonte.legenda,
-    color: cores.sobreAvisoSuave,
+    color: cores.textoBaixo,
     marginTop: espaco.sm,
     fontWeight: "600",
   },

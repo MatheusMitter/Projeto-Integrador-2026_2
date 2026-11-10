@@ -88,7 +88,12 @@ export default function CadastroScreen({ onCadastrou, voltar }: Props) {
         />
 
         {!!erro && <Aviso texto={erro} tipo="erro" />}
-        <Botao titulo="Criar conta" onPress={criar} carregando={carregando} />
+        <Botao
+          titulo="Criar conta"
+          onPress={criar}
+          variante="principal"
+          carregando={carregando}
+        />
         <Link titulo="Já tenho conta" onPress={voltar} />
       </RolagemDeFormulario>
     </SafeAreaView>

@@ -136,7 +136,7 @@ export default function RelatoriosScreen() {
               </View>
               <Selo
                 texto={`#${i + 1}`}
-                fundo={cores.sucessoTexto}
+                cor={cores.entrada}
                 rotuloAcessivel={`${i + 1}º lugar`}
               />
             </Cartao>
@@ -212,7 +212,7 @@ export default function RelatoriosScreen() {
                     <Text
                       style={[
                         e.movQtd,
-                        { color: entrada ? cores.sucessoTexto : cores.perigo },
+                        { color: entrada ? cores.entrada : cores.saida },
                       ]}
                     >
                       {entrada ? "+" : "−"}
@@ -228,7 +228,7 @@ export default function RelatoriosScreen() {
 
       <Botao
         titulo="Compartilhar relatório"
-        variante="contorno"
+        variante="secundario"
         icone="share-social-outline"
         onPress={compartilhar}
         estilo={{ marginTop: espaco.sm }}
@@ -296,20 +296,20 @@ const e = StyleSheet.create({
   itemMeta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   parado: {
     fontSize: fonte.legenda,
-    color: cores.perigoTexto,
+    color: cores.saida,
     fontWeight: "700",
     textAlign: "right",
   },
   dica: { fontSize: fonte.legenda, color: cores.textoSuave, marginVertical: espaco.sm },
   destaque: {
-    backgroundColor: cores.primaria,
+    backgroundColor: cores.azulProfundo,
     borderRadius: raio.padrao,
     padding: espaco.lg,
     marginBottom: espaco.sm,
   },
-  destaqueRotulo: { color: cores.sobrePrimaria, fontSize: fonte.legenda },
+  destaqueRotulo: { color: cores.whiteLilac, fontSize: fonte.legenda },
   destaqueValor: {
-    color: cores.sobrePrimaria,
+    color: cores.whiteLilac,
     fontSize: fonte.destaque,
     fontWeight: "800",
     marginVertical: 2,
@@ -319,13 +319,13 @@ const e = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-end",
     gap: 6,
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.fundo,
     borderRadius: raio.padrao,
     padding: espaco.sm,
   },
   colunaGrafico: { flex: 1, height: "100%", justifyContent: "flex-end" },
   barraGrafico: {
-    backgroundColor: cores.primaria,
+    backgroundColor: cores.azulProfundo,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
   },

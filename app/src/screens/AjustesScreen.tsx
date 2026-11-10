@@ -201,7 +201,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
           <Botao
             titulo="Sincronizar agora"
             textoCarregando="Sincronizando..."
-            variante="suave"
+            variante="texto"
             icone="sync-outline"
             carregando={sincronizando}
             onPress={sincronizarAgora}
@@ -228,7 +228,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
           <Ionicons
             name={notificacoes ? "notifications-outline" : "notifications-off-outline"}
             size={22}
-            color={cores.primaria}
+            color={cores.azulProfundo}
           />
           <View style={{ flex: 1 }}>
             <Text style={e.linhaTitulo}>Notificações</Text>
@@ -241,7 +241,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
             value={notificacoes === true}
             onValueChange={alternarNotificacoes}
             disabled={notificacoes === null || mudandoNotificacoes}
-            trackColor={{ false: cores.bordaCampo, true: cores.primaria }}
+            trackColor={{ false: cores.bordaCampo, true: cores.azulProfundo }}
             thumbColor={cores.fundo}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
@@ -268,7 +268,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       {/* sozinho no fim, com espaço, para ninguém sair da conta sem querer */}
       <Botao
         titulo="Sair"
-        variante="perigoContorno"
+        variante="perigo"
         icone="log-out-outline"
         onPress={confirmarSaida}
         estilo={{ marginTop: espaco.xl }}
@@ -292,7 +292,7 @@ function Linha({
 }) {
   const conteudo = (
     <>
-      <Ionicons name={icone} size={22} color={cores.primaria} />
+      <Ionicons name={icone} size={22} color={cores.azulProfundo} />
       <View style={{ flex: 1 }}>
         <Text style={e.linhaTitulo}>{titulo}</Text>
         {!!descricao && <Text style={e.meta}>{descricao}</Text>}
@@ -331,11 +331,11 @@ const e = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.fundo,
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarTexto: { color: cores.primaria, fontWeight: "800", fontSize: 16 },
+  avatarTexto: { color: cores.azulProfundo, fontWeight: "800", fontSize: 16 },
   nome: { fontSize: fonte.corpo + 1, fontWeight: "700", color: cores.texto },
   meta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   ajuda: {

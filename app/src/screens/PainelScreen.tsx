@@ -111,7 +111,7 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
       refreshControl={
         <RefreshControl
           refreshing={atualizando}
-          colors={[cores.primaria]}
+          colors={[cores.azulProfundo]}
           onRefresh={async () => {
             setAtualizando(true);
             await carregar();
@@ -154,13 +154,13 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
         <Indicador
           valor={resumo.produtosCriticos}
           rotulo="No mínimo ou abaixo"
-          cor={resumo.produtosCriticos > 0 ? cores.perigo : cores.texto}
+          cor={resumo.produtosCriticos > 0 ? cores.saida : cores.texto}
           onPress={() => abrirProdutos("CRITICO")}
         />
         <Indicador
           valor={resumo.produtosVencendo}
           rotulo={`Vencendo em ${prazo} dias`}
-          cor={resumo.produtosVencendo > 0 ? cores.aviso : cores.texto}
+          cor={resumo.produtosVencendo > 0 ? cores.baixo : cores.texto}
           onPress={() => abrirProdutos("VENCENDO")}
         />
       </View>
@@ -240,23 +240,23 @@ const e = StyleSheet.create({
     marginBottom: espaco.md,
   },
   destaque: {
-    backgroundColor: cores.primaria,
+    backgroundColor: cores.azulProfundo,
     borderRadius: raio.padrao,
     padding: espaco.lg,
     marginBottom: espaco.sm,
   },
-  destaqueRotulo: { color: cores.sobrePrimaria, fontSize: fonte.legenda },
+  destaqueRotulo: { color: cores.whiteLilac, fontSize: fonte.legenda },
   destaqueValor: {
-    color: cores.sobrePrimaria,
+    color: cores.whiteLilac,
     fontSize: fonte.destaque,
     fontWeight: "800",
     marginVertical: 2,
   },
-  destaqueRodape: { color: cores.sobrePrimaria, fontSize: fonte.legenda - 1 },
+  destaqueRodape: { color: cores.whiteLilac, fontSize: fonte.legenda - 1 },
   grade: { flexDirection: "row", gap: espaco.sm, marginBottom: espaco.sm },
   indicador: {
     flex: 1,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     padding: espaco.md,
     borderWidth: 1,
@@ -284,13 +284,13 @@ const e = StyleSheet.create({
   },
   barraTrilha: {
     height: 8,
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.fundo,
     borderRadius: raio.completo,
     overflow: "hidden",
   },
   barra: {
     height: 8,
-    backgroundColor: cores.primaria,
+    backgroundColor: cores.azulProfundo,
     borderRadius: raio.completo,
   },
 });

@@ -71,7 +71,7 @@ export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void })
           />
         )}
 
-        <Botao titulo="Enviar link" onPress={enviar} />
+        <Botao titulo="Enviar link" onPress={enviar} variante="principal" />
         <View style={{ alignItems: "center" }}>
           <Link titulo="Voltar ao login" onPress={voltar} />
         </View>

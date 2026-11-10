@@ -348,7 +348,7 @@ export default function ProdutoFormScreen({
       />
       <Botao
         titulo="Cancelar"
-        variante="contorno"
+        variante="secundario"
         onPress={() => navigation.goBack()}
       />
     </RolagemDeFormulario>

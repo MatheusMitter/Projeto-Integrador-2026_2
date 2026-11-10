@@ -5,7 +5,7 @@ import React from "react";
 import { NavigationContainer, useNavigationContainerRef } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -18,7 +18,7 @@ import RelatoriosScreen from "../screens/RelatoriosScreen";
 import AjustesScreen from "../screens/AjustesScreen";
 import FornecedoresScreen from "../screens/FornecedoresScreen";
 import type { NomeIcone } from "../components/base";
-import { cores, fonte } from "../theme/tema";
+import { cores, familia, fonte, raio } from "../theme/tema";
 import type { FiltroProdutos, RotasAbas, RotasAjustes, RotasProdutos } from "./rotas";
 
 /** Pedido para abrir a lista de produtos filtrada, vindo de uma notificação. */
@@ -33,7 +33,7 @@ const PilhaProdutosNav = createNativeStackNavigator<RotasProdutos>();
 const PilhaAjustesNav = createNativeStackNavigator<RotasAjustes>();
 const Abas = createBottomTabNavigator<RotasAbas>();
 
-// Cabeçalho no estilo do Figma: mesmo fundo da tela, sem sombra, título
+// Cabeçalho de docs/07: mesmo fundo da tela, sem sombra, título em Sora
 // alinhado à esquerda.
 const cabecalho = {
   headerStyle: { backgroundColor: cores.fundo },
@@ -42,7 +42,7 @@ const cabecalho = {
   headerTitleAlign: "left" as const,
   headerTitleStyle: {
     fontSize: fonte.tituloVoltar,
-    fontWeight: "800" as const,
+    fontFamily: familia.titulo,
     color: cores.texto,
   },
   contentStyle: { backgroundColor: cores.fundo },
@@ -94,21 +94,26 @@ function PilhaAjustes() {
   );
 }
 
-// ícone preenchido na aba ativa, contorno nas outras: a diferença não
-// fica só na cor
+// Na aba ativa o ícone fica preenchido, claro, sobre uma base Azul-noite;
+// nas outras, só o contorno: a diferença não fica só na cor.
 function abaIcone(nome: string) {
-  return ({ color, focused }: { color: string; focused: boolean }) => (
-    <Ionicons
-      name={(focused ? nome : `${nome}-outline`) as NomeIcone}
-      size={22}
-      color={color}
-    />
+  return ({ focused }: { focused: boolean }) => (
+    <View style={[e.abaBase, focused && e.abaBaseAtiva]}>
+      <Ionicons
+        name={(focused ? nome : `${nome}-outline`) as NomeIcone}
+        size={20}
+        color={focused ? cores.whiteLilac : cores.textoSuave}
+      />
+    </View>
   );
 }
 
 function abaRotulo(texto: string) {
   return ({ color, focused }: { color: string; focused: boolean }) => (
+    // a barra tem largura fixa para cinco nomes: com a fonte do aparelho
+    // no máximo eles ficavam cortados, então o aumento para em 1,3 vez
     <Text
+      maxFontSizeMultiplier={1.3}
       style={{
         color,
         fontSize: fonte.aba,
@@ -149,7 +154,7 @@ export default function Navegacao({
         <Abas.Navigator
           screenOptions={{
             ...cabecalhoRaiz,
-            tabBarActiveTintColor: cores.primaria,
+            tabBarActiveTintColor: cores.azulNoite,
             // com o teclado aberto a barra só tomaria espaço do formulário
             tabBarHideOnKeyboard: true,
             tabBarInactiveTintColor: cores.textoSuave,
@@ -159,7 +164,7 @@ export default function Navegacao({
               height: 64 + bottom,
               paddingBottom: 8 + bottom,
               paddingTop: 6,
-              backgroundColor: cores.superficie,
+              backgroundColor: cores.whiteLilac,
               borderTopColor: cores.borda,
             },
           }}
@@ -214,3 +219,14 @@ export default function Navegacao({
     </ContextoSessao.Provider>
   );
 }
+
+const e = StyleSheet.create({
+  abaBase: {
+    width: 44,
+    height: 30,
+    borderRadius: raio.pequeno,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  abaBaseAtiva: { backgroundColor: cores.azulNoite },
+});

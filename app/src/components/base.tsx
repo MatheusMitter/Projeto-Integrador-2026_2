@@ -19,6 +19,7 @@ import {
   cores,
   CORES_SITUACAO,
   espaco,
+  familia,
   fonte,
   raio,
 } from "../theme/tema";
@@ -32,13 +33,8 @@ export type NomeIcone = React.ComponentProps<typeof Ionicons>["name"];
 
 // ------------------------------------------------------------------ botão
 
-type VarianteBotao =
-  | "primario"
-  | "acesso"
-  | "contorno"
-  | "suave"
-  | "perigo"
-  | "perigoContorno";
+// Os cinco tipos de docs/07: uma ação principal por tela.
+type VarianteBotao = "principal" | "comum" | "secundario" | "texto" | "perigo";
 
 interface BotaoProps {
   titulo: string;
@@ -56,43 +52,29 @@ const ESTILO_BOTAO: Record<
   VarianteBotao,
   { fundo: string; texto: string; borda: string }
 > = {
-  primario: {
-    fundo: cores.primaria,
-    texto: cores.sobrePrimaria,
-    borda: cores.primaria,
-  },
-  // Entrar, Criar conta, Recuperar senha (docs/07, tabela de botões)
-  acesso: {
+  principal: {
     fundo: cores.azulProfundo,
     texto: cores.whiteLilac,
     borda: cores.azulProfundo,
   },
-  contorno: {
-    fundo: cores.superficie,
-    texto: cores.primaria,
-    borda: cores.primaria,
+  comum: { fundo: cores.texto, texto: cores.whiteLilac, borda: cores.texto },
+  secundario: {
+    fundo: cores.whiteLilac,
+    texto: cores.texto,
+    borda: cores.bordaCampo,
   },
-  suave: {
-    fundo: cores.primariaSuave,
-    texto: cores.primaria,
-    borda: cores.primariaSuave,
+  texto: {
+    fundo: "transparent",
+    texto: cores.azulProfundo,
+    borda: "transparent",
   },
-  perigo: {
-    fundo: cores.perigo,
-    texto: cores.sobrePrimaria,
-    borda: cores.perigo,
-  },
-  perigoContorno: {
-    fundo: cores.superficie,
-    texto: cores.perigo,
-    borda: cores.perigo,
-  },
+  perigo: { fundo: "transparent", texto: cores.saida, borda: cores.saida },
 };
 
 export function Botao({
   titulo,
   onPress,
-  variante = "primario",
+  variante = "comum",
   icone,
   carregando = false,
   textoCarregando,
@@ -101,6 +83,7 @@ export function Botao({
 }: BotaoProps) {
   const v = ESTILO_BOTAO[variante];
   const inativo = desabilitado || carregando;
+  const principal = variante === "principal";
 
   return (
     <Pressable
@@ -111,13 +94,11 @@ export function Botao({
       accessibilityState={{ disabled: inativo, busy: carregando }}
       style={({ pressed }) => [
         e.botao,
+        principal && e.botaoPrincipal,
         {
-          backgroundColor:
-            pressed && variante === "primario"
-              ? cores.primariaPressionada
-              : v.fundo,
+          backgroundColor: pressed && principal ? cores.azulNoite : v.fundo,
           borderColor: v.borda,
-          opacity: inativo ? 0.5 : pressed && variante !== "primario" ? 0.8 : 1,
+          opacity: inativo ? 0.5 : pressed && !principal ? 0.8 : 1,
         },
         estilo,
       ]}
@@ -129,6 +110,14 @@ export function Botao({
         </View>
       ) : carregando ? (
         <ActivityIndicator color={v.texto} />
+      ) : principal && icone ? (
+        // no botão principal o ícone vai num quadrado claro, à direita
+        <View style={e.botaoComQuadrado}>
+          <Text style={[e.botaoTexto, { color: v.texto }]}>{titulo}</Text>
+          <View style={e.botaoQuadrado}>
+            <Ionicons name={icone} size={20} color={cores.azulProfundo} />
+          </View>
+        </View>
       ) : (
         <View style={e.botaoConteudo}>
           {!!icone && <Ionicons name={icone} size={18} color={v.texto} />}
@@ -278,7 +267,7 @@ export function Campo({
             hitSlop={12}
             style={({ pressed }) => [e.campoBotaoIcone, pressed && { opacity: 0.6 }]}
           >
-            <Ionicons name={icone} size={22} color={cores.primaria} />
+            <Ionicons name={icone} size={22} color={cores.azulProfundo} />
           </Pressable>
         ) : (
           !!icone && (
@@ -336,7 +325,7 @@ export function CampoBusca({
           hitSlop={12}
           style={({ pressed }) => [e.campoBotaoIcone, pressed && { opacity: 0.6 }]}
         >
-          <Ionicons name={acao.icone} size={22} color={cores.primaria} />
+          <Ionicons name={acao.icone} size={22} color={cores.azulProfundo} />
         </Pressable>
       )}
     </View>
@@ -381,13 +370,11 @@ export function Chip({
       onPress={onPress}
       accessibilityRole={papel}
       accessibilityState={papel === "radio" ? { checked: ativo } : { selected: ativo }}
-      style={({ pressed }) => [
-        e.chip,
-        ativo && e.chipAtivo,
-        pressed && { opacity: 0.8 },
-      ]}
+      style={({ pressed }) => [e.chipToque, pressed && { opacity: 0.8 }]}
     >
-      <Text style={[e.chipTexto, ativo && e.chipTextoAtivo]}>{rotulo}</Text>
+      <View style={[e.chip, ativo && e.chipAtivo]}>
+        <Text style={[e.chipTexto, ativo && e.chipTextoAtivo]}>{rotulo}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -425,44 +412,38 @@ export function Segmentado<T extends string>({
   );
 }
 
-// ------------------------------------------------- badges e miniaturas
+// ------------------------------------------------- situação e miniaturas
 
-// mostra texto além da cor, para não depender só dela
+// a palavra vai junto da cor, para a situação não depender só dela
 export function EtiquetaSituacao({ situacao }: { situacao: SituacaoEstoque }) {
-  const c = CORES_SITUACAO[situacao];
   return (
     <Selo
       texto={ROTULO_SITUACAO_CURTO[situacao]}
-      fundo={c.fundo}
-      cor={c.texto}
+      cor={CORES_SITUACAO[situacao].texto}
       rotuloAcessivel={ROTULO_SITUACAO[situacao]}
     />
   );
 }
 
+// Palavra curta em maiúsculas pequenas, na cor pedida.
 export function Selo({
   texto,
-  fundo,
-  cor = cores.sobrePrimaria,
+  cor = cores.textoSuave,
   rotuloAcessivel,
 }: {
   texto: string;
-  fundo: string;
   cor?: string;
   rotuloAcessivel?: string;
 }) {
   return (
-    <View
-      style={[e.selo, { backgroundColor: fundo }]}
-      accessible
-      accessibilityLabel={rotuloAcessivel ?? texto}
-    >
+    <View accessible accessibilityLabel={rotuloAcessivel ?? texto}>
       <Text style={[e.seloTexto, { color: cor }]}>{texto}</Text>
     </View>
   );
 }
 
-// Quadrado com a inicial, no lugar da foto do produto.
+// Quadrado com a inicial ou com um ícone. Tem a cor do fundo da tela,
+// então só aparece dentro de um card.
 export function Miniatura({
   texto,
   icone,
@@ -479,7 +460,7 @@ export function Miniatura({
       importantForAccessibility="no-hide-descendants"
     >
       {icone ? (
-        <Ionicons name={icone} size={tamanho * 0.5} color={cores.primaria} />
+        <Ionicons name={icone} size={tamanho * 0.5} color={cores.azulProfundo} />
       ) : (
         <Text style={e.miniaturaTexto}>
           {(texto ?? "?").trim().charAt(0).toUpperCase()}
@@ -505,21 +486,23 @@ export function BotaoFlutuante({
       accessibilityLabel={rotulo}
       style={({ pressed }) => [
         e.fab,
-        pressed && { backgroundColor: cores.primariaPressionada },
+        pressed && { backgroundColor: cores.azulNoite },
       ]}
     >
-      <Ionicons name="add" size={28} color={cores.sobrePrimaria} />
+      <Ionicons name="add" size={28} color={cores.whiteLilac} />
     </Pressable>
   );
 }
 
 // ------------------------------------------------------------------ avisos
 
-const MAPA_AVISO = {
-  info: { fundo: cores.primariaSuave, borda: cores.primaria, texto: cores.primariaPressionada },
-  erro: { fundo: cores.perigoSuave, borda: cores.perigo, texto: cores.perigoTexto },
-  atencao: { fundo: cores.avisoSuave, borda: cores.aviso, texto: cores.sobreAvisoSuave },
-  sucesso: { fundo: cores.sucessoSuave, borda: cores.sucesso, texto: cores.sobreSucessoSuave },
+// O sinal muda de forma em cada tipo, e o leitor de tela diz o nome do
+// tipo: o aviso não depende só da cor do aro.
+const TIPO_AVISO = {
+  info: { nome: "Informação", aro: cores.azulAco, sinal: "information" },
+  atencao: { nome: "Atenção", aro: cores.baixo, sinal: "alert" },
+  sucesso: { nome: "Sucesso", aro: cores.ok, sinal: "checkmark" },
+  erro: { nome: "Erro", aro: cores.critico, sinal: "close" },
 } as const;
 
 export function Aviso({
@@ -527,20 +510,20 @@ export function Aviso({
   tipo = "info",
 }: {
   texto: string;
-  tipo?: keyof typeof MAPA_AVISO;
+  tipo?: keyof typeof TIPO_AVISO;
 }) {
-  const mapa = MAPA_AVISO[tipo];
+  const t = TIPO_AVISO[tipo];
   return (
     <View
+      accessible
       accessibilityRole="alert"
-      style={[
-        e.aviso,
-        { backgroundColor: mapa.fundo, borderLeftColor: mapa.borda },
-      ]}
+      accessibilityLabel={`${t.nome}: ${texto}`}
+      style={e.aviso}
     >
-      <Text style={{ color: mapa.texto, fontSize: fonte.legenda, lineHeight: 19 }}>
-        {texto}
-      </Text>
+      <View style={[e.avisoSinal, { borderColor: t.aro }]}>
+        <Ionicons name={t.sinal} size={18} color={cores.whiteLilac} />
+      </View>
+      <Text style={e.avisoTexto}>{texto}</Text>
     </View>
   );
 }
@@ -556,7 +539,13 @@ export function ListaVazia({
 }) {
   return (
     <View style={e.vazio}>
-      <Miniatura icone={icone} tamanho={56} />
+      <Ionicons
+        name={icone}
+        size={40}
+        color={cores.textoSuave}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      />
       <Text style={[e.vazioTexto, { marginTop: espaco.md }]}>{texto}</Text>
       {acao && <Botao titulo={acao.titulo} onPress={acao.onPress} />}
     </View>
@@ -566,7 +555,7 @@ export function ListaVazia({
 export function Carregando({ texto = "Carregando..." }: { texto?: string }) {
   return (
     <View style={[e.vazio, { flex: 1, justifyContent: "center", backgroundColor: cores.fundo }]}>
-      <ActivityIndicator size="large" color={cores.primaria} />
+      <ActivityIndicator size="large" color={cores.azulProfundo} />
       <Text style={[e.vazioTexto, { marginTop: espaco.md }]}>{texto}</Text>
     </View>
   );
@@ -574,7 +563,7 @@ export function Carregando({ texto = "Carregando..." }: { texto?: string }) {
 
 const e = StyleSheet.create({
   botao: {
-    minHeight: ALVO_TOQUE,
+    minHeight: 52,
     borderRadius: raio.padrao,
     borderWidth: 1.5,
     paddingHorizontal: espaco.lg,
@@ -582,14 +571,38 @@ const e = StyleSheet.create({
     justifyContent: "center",
     marginBottom: espaco.sm,
   },
+  // sombra só no botão principal (docs/07)
+  botaoPrincipal: {
+    elevation: 4,
+    shadowColor: cores.azulProfundo,
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+  },
   botaoConteudo: { flexDirection: "row", alignItems: "center", gap: espaco.sm },
-  botaoTexto: { fontSize: fonte.botao, fontWeight: "800" },
+  botaoComQuadrado: {
+    alignSelf: "stretch",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    // o quadrado encosta mais na borda que o texto
+    marginRight: -espaco.md + 2,
+  },
+  botaoQuadrado: {
+    width: 38,
+    height: 38,
+    borderRadius: raio.pequeno,
+    backgroundColor: cores.whiteLilac,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  botaoTexto: { fontSize: fonte.botao, fontFamily: familia.numero },
   link: {
     minHeight: ALVO_TOQUE,
     justifyContent: "center",
     paddingHorizontal: espaco.xs,
   },
-  linkTexto: { color: cores.primaria, fontSize: fonte.corpo - 1, fontWeight: "700" },
+  linkTexto: { color: cores.azulProfundo, fontSize: fonte.corpo - 1, fontWeight: "700" },
   campoGrupo: { marginBottom: espaco.md },
   campoRotulo: {
     fontSize: fonte.rotulo,
@@ -605,11 +618,11 @@ const e = StyleSheet.create({
     borderColor: cores.bordaCampo,
     borderRadius: raio.padrao,
     paddingHorizontal: espaco.md,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     gap: espaco.sm,
   },
-  campoFocado: { borderColor: cores.primaria, borderWidth: 1.5 },
-  campoErro: { borderColor: cores.perigo, borderWidth: 1.5 },
+  campoFocado: { borderColor: cores.azulMedio, borderWidth: 1.5 },
+  campoErro: { borderColor: cores.saida, borderWidth: 1.5 },
   campoTexto: {
     flex: 1,
     minHeight: ALVO_TOQUE - 2,
@@ -625,7 +638,7 @@ const e = StyleSheet.create({
   },
   campoErroTexto: {
     fontSize: fonte.legenda - 1,
-    color: cores.perigoTexto,
+    color: cores.saida,
     marginTop: espaco.xs,
     fontWeight: "600",
   },
@@ -638,38 +651,39 @@ const e = StyleSheet.create({
     borderColor: cores.bordaCampo,
     borderRadius: raio.padrao,
     paddingHorizontal: espaco.md,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
   },
   buscaTexto: { flex: 1, fontSize: fonte.corpo, color: cores.texto, minHeight: ALVO_TOQUE - 2 },
+  // sem contorno e sem sombra: o card aparece por ser mais claro que o fundo
   cartao: {
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     padding: espaco.md,
     marginBottom: espaco.sm,
-    borderWidth: 1,
-    borderColor: cores.borda,
   },
   tituloSecao: {
-    fontSize: fonte.corpo + 1,
-    fontWeight: "800",
+    fontSize: fonte.secao,
+    fontFamily: familia.numero,
     color: cores.texto,
     marginBottom: espaco.sm,
   },
+  // o toque tem 48 de altura; o desenho do filtro, 38
+  chipToque: { minHeight: ALVO_TOQUE, justifyContent: "center" },
   chip: {
-    minHeight: ALVO_TOQUE,
+    minHeight: 38,
     justifyContent: "center",
-    paddingHorizontal: espaco.md,
-    borderRadius: raio.completo,
-    backgroundColor: cores.superficie,
+    paddingHorizontal: 12,
+    borderRadius: raio.pequeno,
+    backgroundColor: cores.whiteLilac,
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaCampo,
   },
-  chipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
+  chipAtivo: { backgroundColor: cores.azulNoite, borderColor: cores.azulNoite },
   chipTexto: { fontSize: fonte.legenda, color: cores.texto, fontWeight: "500" },
-  chipTextoAtivo: { color: cores.sobrePrimaria, fontWeight: "700" },
+  chipTextoAtivo: { color: cores.whiteLilac, fontWeight: "700" },
   segmentado: {
     flexDirection: "row",
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.azulNoite,
     borderRadius: raio.padrao,
     padding: 4,
     marginBottom: espaco.md,
@@ -679,48 +693,62 @@ const e = StyleSheet.create({
     minHeight: ALVO_TOQUE,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: raio.padrao - 2,
+    borderRadius: raio.pequeno,
   },
-  segmentoAtivo: { backgroundColor: cores.primaria },
-  // texto suave sobre o fundo azul claro daria 4,46:1
-  segmentoTexto: { fontSize: fonte.corpo - 1, fontWeight: "600", color: cores.texto },
-  segmentoTextoAtivo: { color: cores.sobrePrimaria, fontWeight: "800" },
-  selo: {
-    alignSelf: "flex-start",
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: raio.completo,
+  segmentoAtivo: { backgroundColor: cores.whiteLilac },
+  // o escolhido muda o fundo, a cor e o peso, não só a cor
+  segmentoTexto: { fontSize: fonte.corpo - 1, fontWeight: "600", color: cores.azulBruma },
+  segmentoTextoAtivo: { color: cores.azulNoite, fontWeight: "800" },
+  seloTexto: {
+    fontSize: fonte.badge,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
   },
-  seloTexto: { fontSize: fonte.badge, fontWeight: "700" },
   miniatura: {
-    borderRadius: raio.miniatura,
-    backgroundColor: cores.primariaSuave,
+    borderRadius: raio.pequeno,
+    backgroundColor: cores.fundo,
     alignItems: "center",
     justifyContent: "center",
   },
-  miniaturaTexto: { color: cores.primaria, fontWeight: "800", fontSize: 16 },
+  miniaturaTexto: { color: cores.azulProfundo, fontWeight: "800", fontSize: 16 },
   fab: {
     position: "absolute",
     right: 16,
     bottom: 16,
     width: 56,
     height: 56,
-    borderRadius: raio.grande,
-    backgroundColor: cores.primaria,
+    borderRadius: raio.padrao,
+    backgroundColor: cores.azulProfundo,
     alignItems: "center",
     justifyContent: "center",
     elevation: 6,
-    shadowColor: cores.primaria,
+    shadowColor: cores.azulProfundo,
     shadowOpacity: 0.35,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
   },
   aviso: {
-    padding: espaco.md,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 11,
+    paddingHorizontal: espaco.md,
     borderRadius: raio.padrao,
-    borderLeftWidth: 4,
+    backgroundColor: cores.whiteLilac,
     marginBottom: espaco.md,
   },
+  // círculo Preto suave com aro na cor do tipo
+  avisoSinal: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 2,
+    backgroundColor: cores.texto,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avisoTexto: { flex: 1, color: cores.texto, fontSize: fonte.legenda, lineHeight: 19 },
   vazio: { padding: espaco.xl, alignItems: "center" },
   vazioTexto: {
     fontSize: fonte.corpo,

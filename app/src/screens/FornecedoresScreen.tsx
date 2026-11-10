@@ -180,14 +180,14 @@ export default function FornecedoresScreen() {
         <Botao titulo="Salvar" onPress={salvar} carregando={salvando} />
         <Botao
           titulo="Cancelar"
-          variante="contorno"
+          variante="secundario"
           onPress={() => setFormAberto(false)}
         />
         {editandoId !== null && (
           <>
             <Botao
               titulo="Excluir fornecedor"
-              variante="perigoContorno"
+              variante="perigo"
               onPress={confirmarExclusao}
             />
             {vinculados > 0 && (
@@ -256,7 +256,7 @@ export default function FornecedoresScreen() {
                   {vinculados} produto{vinculados === 1 ? "" : "s"}
                 </Text>
               </View>
-              <Selo texto={String(vinculados)} fundo={cores.sucessoTexto} />
+              <Selo texto={String(vinculados)} cor={cores.entrada} />
             </Pressable>
           );
         })}
@@ -281,7 +281,7 @@ const e = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: espaco.md - 4,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     borderWidth: 1,
     borderColor: cores.borda,

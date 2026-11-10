@@ -24,7 +24,7 @@ import {
   paraDataBr,
   podeGerenciarCadastros,
 } from "../services/regras";
-import { cores, CORES_SITUACAO, espaco, fonte, raio } from "../theme/tema";
+import { cores, espaco, fonte, raio } from "../theme/tema";
 
 export default function ProdutoDetalhesScreen({
   route,
@@ -118,8 +118,8 @@ export default function ProdutoDetalhesScreen({
     situacao === "NORMAL" || situacao === "EXCESSO"
       ? cores.texto
       : situacao === "BAIXO"
-        ? cores.aviso
-        : CORES_SITUACAO.CRITICO.fundo;
+        ? cores.textoBaixo
+        : cores.saida;
 
   function movimentar(entrada: boolean) {
     navigation.navigate("Movimentar", { produtoId: id, entrada });
@@ -216,7 +216,7 @@ export default function ProdutoDetalhesScreen({
                   <Text
                     style={[
                       e.movQtd,
-                      { color: entrada ? cores.sucessoTexto : cores.perigo },
+                      { color: entrada ? cores.entrada : cores.saida },
                     ]}
                   >
                     {entrada ? "+" : "−"}
@@ -233,7 +233,7 @@ export default function ProdutoDetalhesScreen({
       <View style={e.acoes}>
         <Botao
           titulo="Entrada"
-          variante="contorno"
+          variante="secundario"
           icone="arrow-down"
           onPress={() => movimentar(true)}
           estilo={{ flex: 1 }}
@@ -247,14 +247,14 @@ export default function ProdutoDetalhesScreen({
       </View>
       <Botao
         titulo="Editar produto"
-        variante="suave"
+        variante="texto"
         icone="create-outline"
         onPress={() => navigation.navigate("ProdutoForm", { id })}
       />
       {podeDesativar && (
         <Botao
           titulo="Desativar produto"
-          variante="perigoContorno"
+          variante="perigo"
           onPress={confirmarDesativacao}
         />
       )}
@@ -288,7 +288,7 @@ const e = StyleSheet.create({
   blocos: { flexDirection: "row", gap: 6, marginBottom: espaco.sm },
   bloco: {
     flex: 1,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     borderWidth: 1,
     borderColor: cores.borda,
@@ -311,7 +311,7 @@ const e = StyleSheet.create({
   chaveDestaque: {
     fontSize: fonte.corpo,
     fontWeight: "700",
-    color: cores.sucessoTexto,
+    color: cores.entrada,
   },
   valor: { fontSize: fonte.corpo, color: cores.texto, fontWeight: "600" },
   mov: {
