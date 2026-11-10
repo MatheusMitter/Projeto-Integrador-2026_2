@@ -15,7 +15,7 @@ npm install
 
 **No emulador ou no celular Android (recomendado).** `npm run android` (o mesmo que `npx expo run:android`) gera a build de desenvolvimento do próprio StockEasy, instala no emulador aberto ou no celular conectado e sobe o servidor do JavaScript. É o caminho que não depende da versão do Expo Go.
 
-**Pelo Expo Go.** `npx expo start` e leia o QR code. Só funciona enquanto o SDK 57 for o mais recente: o Expo Go das lojas acompanha apenas a última versão do Expo, e o projeto deixa de abrir nele quando sair a próxima.
+**Pelo Expo Go: não funciona mais.** O Expo Go das lojas acompanha apenas a última versão do Expo, que em 10/11/2026 já é a 58, e o projeto está no SDK 57. Use a build de desenvolvimento, acima.
 
 **No Android Studio (forma usada na apresentação).** A pasta `android/` é o projeto nativo gerado pelo `npx expo prebuild --platform android` e abre direto no Android Studio.
 

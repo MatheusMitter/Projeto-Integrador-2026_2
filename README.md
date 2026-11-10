@@ -147,7 +147,7 @@ npm install
 npm run android    # gera e instala a build de desenvolvimento no emulador ou celular Android
 ```
 
-A aplicação exige celular ou emulador: o módulo de banco local não tem implementação para navegador. O Expo Go das lojas também abre o projeto (`npx expo start`), mas só enquanto o SDK 57 for o mais recente; a build de desenvolvimento não depende disso. Detalhes, Android Studio e geração do APK em [`app/README.md`](app/README.md).
+A aplicação exige celular ou emulador: o módulo de banco local não tem implementação para navegador. O Expo Go das lojas não abre mais o projeto: ele acompanha só a versão mais recente do Expo, que em 10/11/2026 já é a 58, e o projeto está no SDK 57. A build de desenvolvimento não depende disso. Detalhes, Android Studio e geração do APK em [`app/README.md`](app/README.md).
 
 Credenciais de teste, criadas pela carga inicial:
 
