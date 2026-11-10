@@ -26,7 +26,7 @@ import {
   paraDataBr,
   podeGerenciarCadastros,
 } from "../services/regras";
-import { cores, espaco, fonte, raio } from "../theme/tema";
+import { cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 export default function ProdutoDetalhesScreen({
   route,
@@ -280,7 +280,7 @@ const e = StyleSheet.create({
   tela: estiloTela.tela,
   conteudo: estiloTela.conteudo,
   cabecalho: { flexDirection: "row", alignItems: "flex-start", gap: espaco.sm },
-  nome: { fontSize: fonte.tituloVoltar, fontWeight: "800", color: cores.texto },
+  nome: { fontSize: fonte.tituloVoltar, fontFamily: familia.titulo, color: cores.texto },
   meta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   blocos: { flexDirection: "row", gap: 6, marginBottom: espaco.sm },
   bloco: {
@@ -291,7 +291,7 @@ const e = StyleSheet.create({
     borderColor: cores.borda,
     padding: espaco.md - 2,
   },
-  blocoValor: { fontSize: fonte.kpi, fontWeight: "700" },
+  blocoValor: { fontSize: fonte.kpi, fontFamily: familia.titulo },
   linhaCartao: { flexDirection: "row", justifyContent: "space-between" },
   linha: {
     flexDirection: "row",
@@ -320,6 +320,6 @@ const e = StyleSheet.create({
     borderBottomColor: cores.borda,
   },
   movTipo: { fontSize: fonte.corpo - 1, fontWeight: "600", color: cores.texto },
-  movQtd: { fontSize: fonte.corpo, fontWeight: "800" },
+  movQtd: { fontSize: fonte.corpo, fontFamily: familia.numero },
   acoes: { flexDirection: "row", gap: espaco.sm, marginTop: espaco.sm },
 });

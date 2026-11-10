@@ -152,6 +152,12 @@ export default function FornecedoresScreen() {
     const vinculados = editandoId === null ? 0 : (contagens[editandoId] ?? 0);
     return (
       <RolagemDeFormulario
+        rodape={
+          <>
+            {!!erro && <Aviso texto={erro} tipo="erro" />}
+            <Botao titulo="Salvar" onPress={salvar} carregando={salvando} />
+          </>
+        }
         style={e.tela}
         contentContainerStyle={e.conteudo}
       >
@@ -172,8 +178,6 @@ export default function FornecedoresScreen() {
           tipoTeclado="email-address"
           placeholder="contato@fornecedor.com.br"
         />
-        {!!erro && <Aviso texto={erro} tipo="erro" />}
-        <Botao titulo="Salvar" onPress={salvar} carregando={salvando} />
         <Botao
           titulo="Cancelar"
           variante="secundario"

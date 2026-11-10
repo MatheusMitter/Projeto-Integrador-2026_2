@@ -17,7 +17,7 @@ import {
 } from "../components/base";
 import { CabecalhoVoltar } from "../components/CabecalhoVoltar";
 import { emailValido } from "../services/regras";
-import { cores, espaco, fonte, LARGURA_MAXIMA } from "../theme/tema";
+import { cores, espaco, familia, fonte, LARGURA_MAXIMA } from "../theme/tema";
 
 export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void }) {
   const [email, setEmail] = useState("");
@@ -97,7 +97,7 @@ const e = StyleSheet.create({
   },
   explicacaoTitulo: {
     fontSize: fonte.corpo + 1,
-    fontWeight: "800",
+    fontFamily: familia.numero,
     color: cores.texto,
     marginTop: espaco.md,
   },

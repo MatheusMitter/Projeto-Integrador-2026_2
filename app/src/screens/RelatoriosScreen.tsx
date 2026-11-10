@@ -29,7 +29,7 @@ import {
   formatarPercentual,
   formatarReais,
 } from "../services/regras";
-import { cores, espaco, fonte, raio } from "../theme/tema";
+import { cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 type Aba = "vendidos" | "giro" | "evolucao";
 const PERIODOS = [7, 30, 90] as const;
@@ -298,17 +298,18 @@ const e = StyleSheet.create({
     textAlign: "right",
   },
   dica: { fontSize: fonte.legenda, color: cores.textoSuave, marginVertical: espaco.sm },
+  // resumo em destaque, como o do Início, sem a marca ao fundo
   destaque: {
-    backgroundColor: cores.azulProfundo,
-    borderRadius: raio.padrao,
+    backgroundColor: cores.azulNoite,
+    borderRadius: raio.grande,
     padding: espaco.lg,
     marginBottom: espaco.sm,
   },
-  destaqueRotulo: { color: cores.whiteLilac, fontSize: fonte.legenda },
+  destaqueRotulo: { color: cores.azulBruma, fontSize: fonte.legenda },
   destaqueValor: {
     color: cores.whiteLilac,
     fontSize: fonte.destaque,
-    fontWeight: "800",
+    fontFamily: familia.titulo,
     marginVertical: 2,
   },
   grafico: {
@@ -341,5 +342,5 @@ const e = StyleSheet.create({
     borderBottomColor: cores.borda,
   },
   movTipo: { fontSize: fonte.corpo - 1, fontWeight: "600", color: cores.texto },
-  movQtd: { fontSize: fonte.corpo, fontWeight: "800", marginLeft: espaco.sm },
+  movQtd: { fontSize: fonte.corpo, fontFamily: familia.numero, marginLeft: espaco.sm },
 });
