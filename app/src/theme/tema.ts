@@ -35,6 +35,9 @@ export const cores = {
   marcaAzul: "#2450D6", // metade de cima do ícone
   marcaNoite: "#0E1E4A", // metade de baixo do ícone
   marcaTraco: "#0C3560", // linha em S ao fundo do resumo em destaque
+
+  // Preto suave a 60%: véu sobre a câmera, fora da moldura do leitor de código
+  veu: "rgba(17, 26, 46, 0.6)",
 } as const;
 
 export const espaco = {
