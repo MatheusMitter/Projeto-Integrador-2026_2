@@ -295,7 +295,9 @@ const e = StyleSheet.create({
   linhaCartao: { flexDirection: "row", justifyContent: "space-between" },
   linha: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "space-between",
+    columnGap: espaco.sm,
     marginBottom: espaco.xs,
   },
   linhaTotal: {
