@@ -166,13 +166,17 @@ export function Link({
 export function RolagemDeFormulario({
   ref,
   children,
+  rodape,
   ...props
-}: ScrollViewProps & { ref?: React.Ref<ScrollView> }) {
+}: ScrollViewProps & { ref?: React.Ref<ScrollView>; rodape?: React.ReactNode }) {
   return (
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
       <ScrollView ref={ref} keyboardShouldPersistTaps="handled" {...props}>
         {children}
       </ScrollView>
+      {/* botão principal preso no fim (docs/07): fica fora da rolagem, ao
+          alcance do polegar, e sobe junto com o teclado */}
+      {!!rodape && <View style={e.rodape}>{rodape}</View>}
     </KeyboardAvoidingView>
   );
 }
@@ -821,6 +825,7 @@ const e = StyleSheet.create({
     justifyContent: "center",
   },
   avisoTexto: { flex: 1, color: cores.texto, fontSize: fonte.legenda, lineHeight: 19 },
+  rodape: { paddingHorizontal: espaco.md, paddingTop: espaco.sm, backgroundColor: cores.fundo },
   erroDeTela: { flex: 1, backgroundColor: cores.fundo, padding: espaco.md },
   vazio: { padding: espaco.xl, alignItems: "center" },
   vazioTexto: {

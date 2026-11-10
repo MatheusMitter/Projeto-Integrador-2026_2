@@ -185,8 +185,24 @@ export default function ProdutoFormScreen({
     );
   }
 
+  // botão principal preso no fim; a mensagem de erro fica junto dele
+  const rodape = (
+    <>
+      {/* perto do botão, onde o olho está ao salvar; no topo de um
+          formulário longo a mensagem ficaria fora da tela */}
+      {!!erro && <Aviso texto={erro} tipo="erro" />}
+
+      <Botao
+        titulo={editando ? "Salvar alterações" : "Salvar produto"}
+        onPress={salvar}
+        carregando={salvando}
+      />
+    </>
+  );
+
   return (
     <RolagemDeFormulario
+      rodape={rodape}
       style={e.tela}
       contentContainerStyle={e.conteudo}
     >
@@ -337,15 +353,6 @@ export default function ProdutoFormScreen({
         ))}
       </View>
 
-      {/* perto do botão, onde o olho está ao salvar; no topo de um
-          formulário longo a mensagem ficaria fora da tela */}
-      {!!erro && <Aviso texto={erro} tipo="erro" />}
-
-      <Botao
-        titulo={editando ? "Salvar alterações" : "Salvar produto"}
-        onPress={salvar}
-        carregando={salvando}
-      />
       <Botao
         titulo="Cancelar"
         variante="secundario"

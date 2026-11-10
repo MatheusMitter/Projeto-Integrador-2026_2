@@ -228,8 +228,25 @@ export default function MovimentacaoScreen({
     )
     .slice(0, 6);
 
+  // botão principal preso no fim; a mensagem de erro fica junto dele
+  const rodape = (
+    <>
+      {!!erroGravacao && <Aviso tipo="erro" texto={erroGravacao} />}
+
+      <Botao
+        titulo={entrada ? "Registrar entrada" : "Registrar saída"}
+        onPress={confirmar}
+        variante="principal"
+        icone={entrada ? "arrow-down" : "arrow-up"}
+        carregando={salvando}
+        desabilitado={!produto || !previsao?.valido || trocandoProduto}
+      />
+    </>
+  );
+
   return (
     <RolagemDeFormulario
+      rodape={rodape}
       ref={rolagem}
       style={e.tela}
       contentContainerStyle={e.conteudo}
@@ -417,16 +434,6 @@ export default function MovimentacaoScreen({
         </View>
       )}
 
-      {!!erroGravacao && <Aviso tipo="erro" texto={erroGravacao} />}
-
-      <Botao
-        titulo={entrada ? "Registrar entrada" : "Registrar saída"}
-        onPress={confirmar}
-        variante="principal"
-        icone={entrada ? "arrow-down" : "arrow-up"}
-        carregando={salvando}
-        desabilitado={!produto || !previsao?.valido || trocandoProduto}
-      />
     </RolagemDeFormulario>
   );
 }
