@@ -38,7 +38,7 @@ import type { TelaAba } from "../navigation/rotas";
 import { registrarMovimentacao } from "../services/estoqueService";
 import { listarProdutos } from "../services/produtoService";
 import { classificarEstoque, validarMovimentacao } from "../services/regras";
-import { ALVO_TOQUE, cores, espaco, fonte, raio } from "../theme/tema";
+import { ALVO_TOQUE, cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 export default function MovimentacaoScreen({
   route,
@@ -332,8 +332,8 @@ export default function MovimentacaoScreen({
 
       {/* quantidade: campo editável com incrementadores de alvo grande,
           porque o registro acontece durante o atendimento */}
-      <Cartao estilo={e.quantidade}>
-        <Text style={e.quantidadeRotulo}>Quantidade</Text>
+      <View style={e.quantidade}>
+        <Text style={e.rotulo}>Quantidade</Text>
         <View style={e.contador}>
           <Pressable
             onPress={() => ajustar(-1)}
@@ -341,7 +341,7 @@ export default function MovimentacaoScreen({
             accessibilityLabel="Diminuir quantidade"
             style={({ pressed }) => [e.botaoContador, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="remove" size={22} color={cores.azulProfundo} />
+            <Ionicons name="remove" size={22} color={cores.texto} />
           </Pressable>
           <TextInput
             value={quantidade}
@@ -357,10 +357,10 @@ export default function MovimentacaoScreen({
             accessibilityLabel="Aumentar quantidade"
             style={({ pressed }) => [e.botaoContador, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="add" size={22} color={cores.azulProfundo} />
+            <Ionicons name="add" size={22} color={cores.texto} />
           </Pressable>
         </View>
-      </Cartao>
+      </View>
 
       <Text style={e.rotulo}>Motivo</Text>
       <View style={e.opcoes} accessibilityRole="radiogroup">
@@ -390,11 +390,13 @@ export default function MovimentacaoScreen({
           accessibilityLiveRegion="polite"
           style={[
             e.previsao,
-            !previsao.valido
-              ? { backgroundColor: cores.whiteLilac, borderLeftColor: cores.saida }
-              : previsao.aviso
-                ? { backgroundColor: cores.whiteLilac, borderLeftColor: cores.baixo }
-                : { backgroundColor: cores.fundo, borderLeftColor: cores.azulProfundo },
+            {
+              borderLeftColor: !previsao.valido
+                ? cores.critico
+                : previsao.aviso
+                  ? cores.baixo
+                  : cores.borda,
+            },
           ]}
         >
           <Text style={e.previsaoTitulo}>Previsão após a movimentação</Text>
@@ -469,34 +471,33 @@ const e = StyleSheet.create({
     borderBottomColor: cores.borda,
   },
   resultadoNome: { flex: 1, fontSize: fonte.corpo, color: cores.texto, marginRight: espaco.sm },
-  quantidade: {
+  quantidade: { marginBottom: espaco.md },
+  contador: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: espaco.md,
   },
-  quantidadeRotulo: { fontSize: fonte.corpo, fontWeight: "700", color: cores.texto },
-  contador: { flexDirection: "row", alignItems: "center", gap: espaco.sm },
   botaoContador: {
-    width: ALVO_TOQUE,
-    height: ALVO_TOQUE,
-    borderRadius: ALVO_TOQUE / 2,
+    width: 52,
+    height: 52,
+    borderRadius: raio.padrao,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: cores.fundo,
+    backgroundColor: cores.whiteLilac,
   },
   contadorNumero: {
-    minWidth: 56,
+    minWidth: 96,
     textAlign: "center",
-    fontSize: 22,
-    fontWeight: "800",
+    fontSize: 40,
+    fontFamily: familia.titulo,
     color: cores.texto,
-    paddingVertical: 4,
+    paddingVertical: 0,
   },
   previsao: {
     padding: espaco.md,
     borderRadius: raio.padrao,
     borderLeftWidth: 4,
+    backgroundColor: cores.whiteLilac,
     marginBottom: espaco.md,
   },
   previsaoTitulo: { fontSize: fonte.corpo, fontWeight: "700", color: cores.texto },
