@@ -13,6 +13,7 @@ import assert from "node:assert/strict";
 import {
   calcularMargem,
   classificarEstoque,
+  nivelDoEstoque,
   avisoPreco,
   descreverMomento,
   deveAvisarCritico,
@@ -78,6 +79,29 @@ describe("RN06 — a saída não pode exceder o estoque disponível", () => {
   test("saldo não muda quando a movimentação é recusada", () => {
     const r = validarMovimentacao("VENDA", 60, 50, 10);
     assert.equal(r.saldoResultante, 50);
+  });
+});
+
+describe("barrinha de nível do estoque", () => {
+  test("no mínimo, a barra fica a um terço", () => {
+    assert.equal(nivelDoEstoque(10, 10), 1 / 3);
+  });
+
+  test("em uma vez e meia o mínimo, a barra fica na metade", () => {
+    assert.equal(nivelDoEstoque(15, 10), 0.5);
+  });
+
+  test("em três vezes o mínimo ou mais, a barra fica cheia", () => {
+    assert.equal(nivelDoEstoque(30, 10), 1);
+    assert.equal(nivelDoEstoque(80, 10), 1);
+  });
+
+  test("sem saldo, a barra fica vazia", () => {
+    assert.equal(nivelDoEstoque(0, 10), 0);
+  });
+
+  test("sem mínimo definido, não há barra", () => {
+    assert.equal(nivelDoEstoque(5, 0), null);
   });
 });
 

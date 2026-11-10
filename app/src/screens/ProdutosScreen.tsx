@@ -8,12 +8,10 @@ import {
   CampoBusca,
   Carregando,
   Chip,
-  EtiquetaSituacao,
   ListaVazia,
-  Miniatura,
-  Selo,
+  NivelEstoque,
 } from "../components/base";
-import type { ProdutoVisivel } from "../domain/tipos";
+import { ROTULO_SITUACAO, type ProdutoVisivel } from "../domain/tipos";
 import type { FiltroProdutos, TelaProdutos } from "../navigation/rotas";
 import { prazoVencimento } from "../services/preferenciaService";
 import { listarProdutos } from "../services/produtoService";
@@ -22,13 +20,14 @@ import {
   DIAS_ALERTA_VENCIMENTO,
   diasParaVencer,
   estaVencendo,
+  nivelDoEstoque,
 } from "../services/regras";
-import { ALVO_TOQUE, cores, espaco, fonte, raio } from "../theme/tema";
+import { ALVO_TOQUE, cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 const FILTROS: { valor: FiltroProdutos; rotulo: string }[] = [
   { valor: "TODOS", rotulo: "Todos" },
-  { valor: "CRITICO", rotulo: "Crítico" },
-  { valor: "BAIXO", rotulo: "Baixo" },
+  { valor: "CRITICO", rotulo: "Críticos" },
+  { valor: "BAIXO", rotulo: "Baixos" },
   { valor: "VENCENDO", rotulo: "Vencendo" },
 ];
 
@@ -104,10 +103,16 @@ export default function ProdutosScreen({
   }
 
   const novo = () => navigation.navigate("ProdutoForm");
+  // quantidade de cada filtro, contada na lista que a busca já trouxe
+  const quantos = (f: FiltroProdutos) =>
+    produtos.filter((p) => passaNoFiltro(p, f, prazo)).length;
 
   return (
     <View style={e.tela}>
       <View style={e.topo}>
+        <Text style={e.total}>
+          {produtos.length} {produtos.length === 1 ? "item" : "itens"}
+        </Text>
         <CampoBusca
           valor={termo}
           onChangeText={setTermo}
@@ -125,6 +130,7 @@ export default function ProdutosScreen({
             <Chip
               key={f.valor}
               rotulo={f.rotulo}
+              contagem={quantos(f.valor)}
               ativo={filtro === f.valor}
               onPress={() => setFiltro(f.valor)}
             />
@@ -164,26 +170,26 @@ export default function ProdutosScreen({
               accessibilityRole="button"
               accessibilityLabel={
                 `${item.nome}. ${item.estoqueAtual} unidades, mínimo ` +
-                `${item.estoqueMinimo}.` +
+                `${item.estoqueMinimo}. ${ROTULO_SITUACAO[situacao]}.` +
                 (vencendo && dias !== null ? ` ${textoValidade(dias)}.` : "")
               }
               style={({ pressed }) => [e.item, pressed && { opacity: 0.7 }]}
             >
-              <Miniatura texto={item.nome} />
               <View style={e.itemInfo}>
-                <Text style={e.itemNome} numberOfLines={1}>
+                <Text style={e.itemNome} numberOfLines={2}>
                   {item.nome}
                 </Text>
-                <Text style={e.itemMeta}>
-                  Estoque {item.estoqueAtual} · mín. {item.estoqueMinimo}
-                </Text>
+                <NivelEstoque
+                  situacao={situacao}
+                  nivel={nivelDoEstoque(item.estoqueAtual, item.estoqueMinimo)}
+                />
                 {vencendo && dias !== null && (
                   <Text style={e.itemValidade}>{textoValidade(dias)}</Text>
                 )}
               </View>
-              <View style={e.itemSelos}>
-                <EtiquetaSituacao situacao={situacao} />
-                {vencendo && <Selo texto="Vence" cor={cores.textoBaixo} />}
+              <View style={e.itemQuantidade}>
+                <Text style={e.itemNumero}>{item.estoqueAtual}</Text>
+                <Text style={e.itemUnidade}>un.</Text>
               </View>
             </Pressable>
           );
@@ -198,28 +204,30 @@ export default function ProdutosScreen({
 const e = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   topo: { paddingHorizontal: espaco.md, paddingBottom: espaco.xs },
+  total: { fontSize: fonte.legenda, color: cores.textoSuave, marginBottom: espaco.sm },
   filtros: { gap: espaco.sm, paddingVertical: espaco.sm },
   lista: { paddingHorizontal: espaco.md, paddingBottom: 96 },
+  // card sem miniatura: nome e barrinha à esquerda, quantidade à direita
   item: {
     flexDirection: "row",
     alignItems: "center",
-    gap: espaco.md - 4,
+    gap: espaco.md,
     backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
-    padding: espaco.md - 4,
-    marginBottom: 6,
-    borderWidth: 1,
-    borderColor: cores.borda,
+    paddingVertical: 12,
+    paddingHorizontal: espaco.md,
+    marginBottom: espaco.sm,
     minHeight: ALVO_TOQUE + 16,
   },
   itemInfo: { flex: 1 },
-  itemNome: { fontSize: fonte.corpo, fontWeight: "700", color: cores.texto },
-  itemMeta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
+  itemNome: { fontSize: fonte.corpo, fontWeight: "600", color: cores.texto },
   itemValidade: {
-    fontSize: fonte.legenda,
+    fontSize: fonte.legenda - 1,
     color: cores.textoBaixo,
     fontWeight: "600",
-    marginTop: 2,
+    marginTop: 4,
   },
-  itemSelos: { alignItems: "flex-end", gap: 4 },
+  itemQuantidade: { flexDirection: "row", alignItems: "baseline", gap: 3 },
+  itemNumero: { fontFamily: familia.numero, fontSize: fonte.quantidade, color: cores.texto },
+  itemUnidade: { fontSize: fonte.badge, color: cores.textoSuave },
 });

@@ -32,6 +32,15 @@ export function classificarEstoque(
   return "EXCESSO";
 }
 
+// Quanto da barrinha de nível fica preenchido (docs/07). A barra cheia
+// vale três vezes o mínimo, que é o limite do normal na RN07; assim o
+// mínimo cai a um terço e o limite do baixo, na metade. Sem mínimo
+// definido não há escala, e a tela mostra só a palavra.
+export function nivelDoEstoque(saldo: number, minimo: number): number | null {
+  if (minimo <= 0) return null;
+  return Math.min(1, Math.max(0, saldo / (minimo * 3)));
+}
+
 export interface ResultadoValidacao {
   valido: boolean;
   mensagem?: string;

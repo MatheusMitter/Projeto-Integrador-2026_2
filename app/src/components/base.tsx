@@ -359,21 +359,30 @@ export function Chip({
   ativo,
   onPress,
   papel = "radio",
+  contagem,
 }: {
   rotulo: string;
   ativo: boolean;
   onPress: () => void;
   papel?: "radio" | "button";
+  // quantidade ao lado do nome, como nos filtros da lista de produtos
+  contagem?: number;
 }) {
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole={papel}
       accessibilityState={papel === "radio" ? { checked: ativo } : { selected: ativo }}
+      accessibilityLabel={contagem === undefined ? rotulo : `${rotulo}, ${contagem}`}
       style={({ pressed }) => [e.chipToque, pressed && { opacity: 0.8 }]}
     >
       <View style={[e.chip, ativo && e.chipAtivo]}>
         <Text style={[e.chipTexto, ativo && e.chipTextoAtivo]}>{rotulo}</Text>
+        {contagem !== undefined && (
+          <Text style={[e.chipContagem, ativo && e.chipContagemAtiva]}>
+            {contagem}
+          </Text>
+        )}
       </View>
     </Pressable>
   );
@@ -438,6 +447,37 @@ export function Selo({
   return (
     <View accessible accessibilityLabel={rotuloAcessivel ?? texto}>
       <Text style={[e.seloTexto, { color: cor }]}>{texto}</Text>
+    </View>
+  );
+}
+
+// Barrinha de nível com a palavra da situação. `nivel` vem de
+// nivelDoEstoque: de 0 a 1, com o mínimo a um terço; null quando o
+// produto não tem mínimo, e aí aparece só a palavra.
+export function NivelEstoque({
+  situacao,
+  nivel,
+}: {
+  situacao: SituacaoEstoque;
+  nivel: number | null;
+}) {
+  const c = CORES_SITUACAO[situacao];
+  return (
+    <View style={e.nivel}>
+      {nivel !== null && (
+        <View style={e.nivelTrilho} importantForAccessibility="no">
+          <View
+            style={[
+              e.nivelCheio,
+              { width: `${nivel * 100}%`, backgroundColor: c.desenho },
+            ]}
+          />
+          <View style={e.nivelMinimo} />
+        </View>
+      )}
+      <Text style={[e.seloTexto, { color: c.texto }]}>
+        {ROTULO_SITUACAO_CURTO[situacao]}
+      </Text>
     </View>
   );
 }
@@ -671,7 +711,9 @@ const e = StyleSheet.create({
   chipToque: { minHeight: ALVO_TOQUE, justifyContent: "center" },
   chip: {
     minHeight: 38,
-    justifyContent: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     paddingHorizontal: 12,
     borderRadius: raio.pequeno,
     backgroundColor: cores.whiteLilac,
@@ -681,6 +723,8 @@ const e = StyleSheet.create({
   chipAtivo: { backgroundColor: cores.azulNoite, borderColor: cores.azulNoite },
   chipTexto: { fontSize: fonte.legenda, color: cores.texto, fontWeight: "500" },
   chipTextoAtivo: { color: cores.whiteLilac, fontWeight: "700" },
+  chipContagem: { fontFamily: familia.numero, fontSize: 12, color: cores.textoSuave },
+  chipContagemAtiva: { color: cores.azulBruma },
   segmentado: {
     flexDirection: "row",
     backgroundColor: cores.azulNoite,
@@ -704,6 +748,18 @@ const e = StyleSheet.create({
     fontWeight: "700",
     letterSpacing: 0.8,
     textTransform: "uppercase",
+  },
+  nivel: { flexDirection: "row", alignItems: "center", gap: espaco.sm, marginTop: 6 },
+  nivelTrilho: { width: 96, height: 4, borderRadius: 2, backgroundColor: cores.borda },
+  nivelCheio: { height: 4, borderRadius: 2 },
+  // o risco do mínimo, a um terço do trilho
+  nivelMinimo: {
+    position: "absolute",
+    left: "33.33%",
+    top: -3,
+    bottom: -3,
+    width: 1.5,
+    backgroundColor: cores.bordaCampo,
   },
   miniatura: {
     borderRadius: raio.pequeno,

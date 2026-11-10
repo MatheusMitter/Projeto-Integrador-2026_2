@@ -57,6 +57,7 @@ export const fonte = {
   titulo: 26,
   tituloVoltar: 18,
   kpi: 26,
+  quantidade: 20,
   botao: 16,
   secao: 15,
   corpo: 15,
