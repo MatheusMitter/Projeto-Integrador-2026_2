@@ -3,8 +3,8 @@
 **Projeto:** StockEasy — Controle de Estoque Inteligente
 **Artefato do Checkpoint 1 (11/09/2026), revisado para a entrega N1 (29/09 a 02/10/2026)**
 **Formato:** Histórias de usuário priorizadas
-**Ferramenta:** GitHub Projects — https://github.com/MatheusMitter/Projeto-Integrador-2026_2/projects
-**Versão:** 2.2 — 14/10/2026
+**Ferramenta:** GitHub Projects — https://github.com/users/MatheusMitter/projects/1
+**Versão:** 2.4 — 10/11/2026
 
 ---
 
@@ -32,6 +32,8 @@ Prioridade · Estimativa · Ciclo · Responsável
 Critérios de aceite
 Regras de negócio aplicáveis · Dependências
 ```
+
+Nos critérios de aceite, a caixa marcada é critério conferido no aplicativo em 10/11/2026; a caixa vazia é critério previsto para o Ciclo 4. O que não entra até a entrega final fica na lista "Fora desta versão" da própria história. A situação de cada história é a mesma do quadro no GitHub Projects.
 
 ### Legenda de estimativas
 
@@ -71,19 +73,23 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Vitor
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Formulário com campos: nome completo, e-mail, senha, confirmação de senha, tipo de perfil (proprietário/operador)
-- [ ] Validação de e-mail (formato válido e não duplicado)
-- [ ] Senha com no mínimo 8 caracteres, incluindo letras e números
-- [ ] Indicador visual de força da senha
-- [ ] Confirmação de senha deve coincidir
-- [ ] Checkbox de aceite dos termos de uso
-- [ ] Mensagem de erro clara para cada tipo de validação
-- [ ] Criação bem-sucedida redireciona para o dashboard
+- [x] Formulário com nome completo, e-mail, senha e confirmação de senha. O primeiro usuário da loja é o proprietário; os seguintes entram como operador
+- [x] Validação de e-mail (formato válido e não duplicado)
+- [x] Senha com no mínimo 8 caracteres, incluindo letras e números
+- [x] Confirmação de senha deve coincidir
+- [x] Mensagem de erro clara para cada tipo de validação
+- [x] Criação bem-sucedida redireciona para o dashboard
+
+**Fora desta versão:**
+
+- Indicador visual de força da senha
+- Checkbox de aceite dos termos de uso
 
 **Regras de Negócio:**
 
@@ -100,18 +106,19 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** P  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Vitor
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Campos de e-mail e senha
-- [ ] Validação: credenciais corretas redirecionam ao dashboard
-- [ ] Validação: credenciais incorretas mostram mensagem de erro genérica ("E-mail ou senha inválidos")
+- [x] Campos de e-mail e senha
+- [x] Validação: credenciais corretas redirecionam ao dashboard
+- [x] Validação: credenciais incorretas mostram mensagem de erro genérica ("E-mail ou senha inválidos")
 - [ ] Botão de alternar visibilidade da senha (mostrar/ocultar)
-- [ ] Link para recuperação de senha
-- [ ] Link para cadastro de nova conta
-- [ ] Estado de carregamento durante autenticação
+- [x] Link para recuperação de senha
+- [x] Link para cadastro de nova conta
+- [x] Estado de carregamento durante autenticação
 
 **Dependências:** US01
 
@@ -125,17 +132,21 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** fora desta versão
 
 **Critérios de Aceite:**
 
-- [ ] Campo para inserir e-mail cadastrado
-- [ ] Validação: se e-mail existe, enviar link de recuperação
-- [ ] Link de recuperação válido por 24 horas
-- [ ] Tela de redefinição de senha com confirmação
-- [ ] Mensagem de confirmação de envio (mesmo se e-mail não existir, por segurança)
-- [ ] Após redefinição bem-sucedida, redirecionar para login
+- [x] Campo para inserir e-mail cadastrado
+
+**Fora desta versão:**
+
+- Validação: se e-mail existe, enviar link de recuperação
+- Link de recuperação válido por 24 horas
+- Tela de redefinição de senha com confirmação
+- Mensagem de confirmação de envio (mesmo se e-mail não existir, por segurança)
+- Após redefinição bem-sucedida, redirecionar para login
 
 ---
 
@@ -147,16 +158,20 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Matheus
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Proprietário pode criar, editar e desativar contas de operadores
-- [ ] Operadores vinculados à mesma "loja" (identificador comum)
-- [ ] Operadores não veem: valor de custo, valor total do estoque, relatórios financeiros
-- [ ] Operadores podem: registrar entradas/saídas, consultar produtos, ver alertas
+- [x] Operadores vinculados à mesma "loja" (identificador comum)
+- [x] Operadores não veem: valor de custo, valor total do estoque, relatórios financeiros
+- [x] Operadores podem: registrar entradas/saídas, consultar produtos, ver alertas
 - [ ] Histórico de movimentações registra qual usuário fez cada ação
+
+**Fora desta versão:**
+
+- Proprietário pode criar, editar e desativar contas de operadores
 
 **Regras de Negócio:**
 
@@ -174,22 +189,26 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** G  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Vitor
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Formulário com campos obrigatórios: nome, categoria, preço de custo (só proprietário), preço de venda, quantidade inicial, estoque mínimo
-- [ ] Campos opcionais: código de barras, fornecedor, data de validade, foto
-- [ ] Validação: nome não vazio, preços numéricos positivos, estoque mínimo ≥ 0
-- [ ] Botão de scanner de código de barras (ativa câmera)
-- [ ] Após leitura de código de barras, tentar buscar dados via API externa (nome, categoria, foto)
-- [ ] Opção de capturar foto do produto via câmera ou galeria
-- [ ] Cálculo automático de margem de lucro (preço venda - custo)
-- [ ] Dropdown de categorias pré-definidas + opção de criar nova
-- [ ] Dropdown de fornecedores cadastrados + opção de criar novo
-- [ ] Salvamento persiste no banco local e sincroniza com servidor
+- [x] Formulário com campos obrigatórios: nome, categoria, preço de custo (só proprietário), preço de venda, quantidade inicial, estoque mínimo
+- [x] Campos opcionais: código de barras, fornecedor e data de validade
+- [x] Validação: nome não vazio, preços numéricos positivos, estoque mínimo ≥ 0
+- [x] Botão de scanner de código de barras (ativa câmera)
+- [x] Após a leitura do código de barras, buscar nome e categoria numa base pública
+- [x] Cálculo automático de margem de lucro (preço venda - custo)
+- [x] Escolha entre as categorias da loja
+- [x] Escolha entre os fornecedores cadastrados
+- [x] Salvamento persiste no banco local e sincroniza com servidor
 - [ ] Mensagem de confirmação após salvamento
+
+**Fora desta versão:**
+
+- Opção de capturar foto do produto via câmera ou galeria
 
 **Regras de Negócio:**
 
@@ -210,21 +229,25 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Vitor
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Lista exibe: foto (ou placeholder), nome, quantidade em estoque, status visual (crítico/baixo/normal/excesso)
-- [ ] Status visual baseado no estoque mínimo: crítico (≤ estoque mínimo), baixo (≤ 1.5x estoque mínimo), normal, excesso (> 3x estoque mínimo)
-- [ ] Busca por nome ou código de barras (filtro em tempo real)
-- [ ] Filtros: categoria, fornecedor, status de estoque
-- [ ] Ordenação: nome (A-Z, Z-A), quantidade (menor→maior, maior→menor)
-- [ ] Toque no item abre tela de detalhes
-- [ ] Ícone de edição rápida em cada item
-- [ ] Estado vazio: mensagem "Nenhum produto cadastrado" com botão para cadastrar
-- [ ] Estado de carregamento: skeleton screens
-- [ ] Paginação ou scroll infinito se houver muitos produtos
+- [x] Lista exibe nome, quantidade em estoque e situação, com a palavra e a barrinha de nível
+- [x] Status visual baseado no estoque mínimo: crítico (≤ estoque mínimo), baixo (≤ 1.5x estoque mínimo), normal, excesso (> 3x estoque mínimo)
+- [x] Busca por nome ou código de barras (filtro em tempo real)
+- [x] Toque no item abre tela de detalhes
+- [x] Estado vazio: mensagem "Nenhum produto cadastrado" com botão para cadastrar
+- [x] Estado de carregamento com indicador e frase
+- [x] A lista rola sem travar com muitos produtos
+
+**Fora desta versão:**
+
+- Filtros: categoria, fornecedor, status de estoque
+- Ordenação: nome (A-Z, Z-A), quantidade (menor→maior, maior→menor)
+- Ícone de edição rápida em cada item
 
 **Dependências:** US05
 
@@ -238,17 +261,18 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Vitor
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Exibe: foto, nome, código de barras, categoria, fornecedor, estoque atual, estoque mínimo, preços (custo só para proprietário, venda), margem de lucro, data de validade
-- [ ] Status visual destacado (crítico/baixo/normal/excesso)
-- [ ] Histórico das últimas 10 movimentações deste produto (data, tipo, quantidade, saldo, usuário)
-- [ ] Botões de ação: "Registrar Entrada", "Registrar Saída", "Editar", "Desativar"
-- [ ] Confirmação ao desativar explica o efeito: o produto sai das listagens e o histórico é preservado
-- [ ] A desativação não remove o histórico de movimentações (RN12)
+- [x] Exibe nome, código de barras, categoria, fornecedor, estoque atual, estoque mínimo, preços e validade
+- [x] Status visual destacado (crítico/baixo/normal/excesso)
+- [x] Histórico das últimas 10 movimentações deste produto (data, tipo, quantidade, saldo, usuário)
+- [x] Botões de ação: "Registrar Entrada", "Registrar Saída", "Editar", "Desativar"
+- [x] Confirmação ao desativar explica o efeito: o produto sai das listagens e o histórico é preservado
+- [x] A desativação não remove o histórico de movimentações (RN12)
 
 **Regras de Negócio:**
 
@@ -268,15 +292,16 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Formulário idêntico ao de cadastro, pré-preenchido com dados atuais
-- [ ] Todas as validações do cadastro aplicam-se
-- [ ] Alteração de quantidade não é permitida por aqui (deve usar movimentação)
-- [ ] Salvamento atualiza no banco local e sincroniza com servidor
+- [x] Formulário idêntico ao de cadastro, pré-preenchido com dados atuais
+- [x] Todas as validações do cadastro aplicam-se
+- [x] Alteração de quantidade não é permitida por aqui (deve usar movimentação)
+- [x] Salvamento atualiza no banco local e sincroniza com servidor
 - [ ] Mensagem de confirmação após salvamento
 
 **Dependências:** US05, US07
@@ -291,22 +316,26 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA
 **Estimativa:** P
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 > **Reescrita na versão 2.0.** A redação anterior era contraditória: prometia excluir "o produto e todo o histórico", oferecia desativação como alternativa e ainda afirmava que a exclusão era "permanente (soft delete)" — três comportamentos incompatíveis. A decisão está registrada em RN12: existe apenas desativação. Também era contraditória com a US07, que dizia que a exclusão remove o histórico.
 
 **Critérios de Aceite:**
 
-- [ ] Apenas o perfil Proprietário pode desativar produto
-- [ ] Modal de confirmação explica o efeito real: "O produto deixa de aparecer nas listagens e nos seletores. O histórico de movimentações é preservado para auditoria."
-- [ ] O produto desativado não aparece nas listagens, na busca nem nos seletores de movimentação
-- [ ] O produto desativado continua referenciável pelo histórico, que segue consultável
-- [ ] Alertas pendentes do produto são baixados na desativação
-- [ ] O produto desativado não entra no cálculo do valor total do estoque (RN08)
-- [ ] É possível reativar um produto desativado
+- [x] Apenas o perfil Proprietário pode desativar produto
+- [x] Modal de confirmação explica o efeito real: "O produto deixa de aparecer nas listagens e nos seletores. O histórico de movimentações é preservado para auditoria."
+- [x] O produto desativado não aparece nas listagens, na busca nem nos seletores de movimentação
+- [x] Alertas pendentes do produto são baixados na desativação
+- [x] O produto desativado não entra no cálculo do valor total do estoque (RN08)
 - [ ] Confirmação: "Produto desativado com sucesso"
-- [ ] Não existe operação de exclusão física na interface
+- [x] Não existe operação de exclusão física na interface
+
+**Fora desta versão:**
+
+- O produto desativado continua referenciável pelo histórico, que segue consultável
+- É possível reativar um produto desativado
 
 **Regras de Negócio:**
 
@@ -327,18 +356,19 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** G  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Felipe
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Seleção de produto via busca ou scanner de código de barras
-- [ ] Campos: quantidade (obrigatório), tipo de entrada (Compra, Devolução de cliente, Ajuste, Outros), data/hora (padrão: atual, editável), observações (opcional)
-- [ ] Previsão visual: "Estoque atual: X | Após entrada: Y"
-- [ ] Validação: quantidade > 0
-- [ ] Salvamento: atualiza estoque do produto, cria registro no histórico de movimentações, sincroniza
-- [ ] Se produto estava crítico e volta ao normal, limpar alerta
-- [ ] Mensagem de confirmação: "Entrada registrada com sucesso!"
+- [x] Seleção de produto via busca ou scanner de código de barras
+- [x] Campos: quantidade (obrigatório), tipo de entrada (Compra, Devolução de cliente, Ajuste) e observações; a data e a hora são as do registro
+- [x] Previsão visual: "Estoque atual: X | Após entrada: Y"
+- [x] Validação: quantidade > 0
+- [x] Salvamento: atualiza estoque do produto, cria registro no histórico de movimentações, sincroniza
+- [x] Se produto estava crítico e volta ao normal, limpar alerta
+- [x] Mensagem de confirmação: "Entrada registrada com sucesso!"
 
 **Regras de Negócio:**
 
@@ -358,19 +388,20 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** G  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Felipe
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Seleção de produto via busca ou scanner de código de barras
-- [ ] Campos: quantidade (obrigatório), tipo de saída (Venda, Perda, Vencimento, Devolução a fornecedor, Ajuste, Outros), data/hora (padrão: atual, editável), observações (opcional)
-- [ ] Previsão visual: "Estoque atual: X | Após saída: Y"
-- [ ] Validação: quantidade > 0 e ≤ estoque atual
-- [ ] Se saída resultar em estoque ≤ estoque mínimo, exibir alerta: "Atenção: produto ficará crítico!"
-- [ ] Salvamento: atualiza estoque do produto, cria registro no histórico, sincroniza
-- [ ] Se estoque ficar crítico, gerar notificação
-- [ ] Mensagem de confirmação: "Saída registrada com sucesso!"
+- [x] Seleção de produto via busca ou scanner de código de barras
+- [x] Campos: quantidade (obrigatório), tipo de saída (Venda, Perda, Vencimento, Devolução a fornecedor, Ajuste) e observações; a data e a hora são as do registro
+- [x] Previsão visual: "Estoque atual: X | Após saída: Y"
+- [x] Validação: quantidade > 0 e ≤ estoque atual
+- [x] Se saída resultar em estoque ≤ estoque mínimo, exibir alerta: "Atenção: produto ficará crítico!"
+- [x] Salvamento: atualiza estoque do produto, cria registro no histórico, sincroniza
+- [x] Se estoque ficar crítico, gerar notificação
+- [x] Mensagem de confirmação: "Saída registrada com sucesso!"
 
 **Regras de Negócio:**
 
@@ -391,17 +422,22 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Felipe
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** fora desta versão
 
 **Critérios de Aceite:**
 
-- [ ] Lista cronológica (mais recente primeiro) de todas as movimentações
-- [ ] Cada item exibe: data/hora, tipo (entrada/saída com ícone e cor), produto, quantidade, saldo após movimentação, usuário responsável
-- [ ] Filtros: tipo de movimentação, produto específico, período (data inicial e final), usuário
-- [ ] Busca por nome de produto
-- [ ] Toque em item abre modal com detalhes completos (incluindo observações)
-- [ ] Paginação ou scroll infinito
+- Nenhum nesta versão.
+
+**Fora desta versão:**
+
+- Lista cronológica (mais recente primeiro) de todas as movimentações
+- Cada item exibe: data/hora, tipo (entrada/saída com ícone e cor), produto, quantidade, saldo após movimentação, usuário responsável
+- Filtros: tipo de movimentação, produto específico, período (data inicial e final), usuário
+- Busca por nome de produto
+- Toque em item abre modal com detalhes completos (incluindo observações)
+- Paginação ou scroll infinito
 
 **Dependências:** US10, US11
 
@@ -417,17 +453,21 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Matheus
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Quando estoque ≤ estoque mínimo, produto entra na lista de "críticos"
-- [ ] Dashboard exibe card "Produtos Críticos" com contador e botão "Ver produtos"
-- [ ] Notificação push: "Atenção: [nome do produto] está em falta!" (se notificações ativadas)
-- [ ] Ícone de notificações no dashboard com badge numérico
-- [ ] Lista de produtos críticos acessível em um toque
-- [ ] Alerta persiste até que o estoque seja reposto acima do mínimo
+- [x] Quando estoque ≤ estoque mínimo, produto entra na lista de "críticos"
+- [x] Dashboard exibe card "Produtos Críticos" com contador e botão "Ver produtos"
+- [x] Notificação push: "Atenção: [nome do produto] está em falta!" (se notificações ativadas)
+- [x] Lista de produtos críticos acessível em um toque
+- [x] Alerta persiste até que o estoque seja reposto acima do mínimo
+
+**Fora desta versão:**
+
+- Ícone de notificações no dashboard com badge numérico
 
 **Regras de Negócio:**
 
@@ -447,16 +487,17 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2
-**Responsável:** Matheus
+**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Produtos com data de validade dentro de X dias (configurável, padrão 15) entram na lista de "próximos ao vencimento"
-- [ ] Dashboard exibe card com contador e botão "Ver produtos"
-- [ ] Notificação push diária (às 9h): "Você tem [N] produtos próximos ao vencimento"
-- [ ] Lista de produtos com data de vencimento destacada
-- [ ] Configuração em "Configurações": intervalo de alerta (7, 15, 30 dias)
+- [x] Produtos com data de validade dentro de X dias (configurável, padrão 15) entram na lista de "próximos ao vencimento"
+- [x] Dashboard exibe card com contador e botão "Ver produtos"
+- [x] Notificação push diária (às 9h): "Você tem [N] produtos próximos ao vencimento"
+- [x] Lista de produtos com data de vencimento destacada
+- [x] Configuração em "Configurações": intervalo de alerta (7, 15, 30 dias)
 
 **Dependências:** US05, US22 (ambas no Ciclo 3)
 
@@ -472,15 +513,19 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** P  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Formulário: nome (obrigatório), telefone, e-mail, endereço, observações
-- [ ] Validação: nome não vazio
-- [ ] Salvamento persiste no banco local e sincroniza
+- [x] Validação: nome não vazio
+- [x] Salvamento persiste no banco local e sincroniza
 - [ ] Mensagem de confirmação
+
+**Fora desta versão:**
+
+- Formulário: nome (obrigatório), telefone, e-mail, endereço, observações
 
 **Dependências:** US02
 
@@ -494,20 +539,21 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA
 **Estimativa:** P
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** concluída
 
 > **Prioridade elevada de BAIXA para ALTA na versão 2.0.** O requisito R3 exige operações **completas** de inclusão, consulta, alteração e exclusão sobre no mínimo duas entidades. Sem esta história, Fornecedor só teria inclusão (US15), e a segunda entidade com manutenção completa deixaria de existir. Classificá-la como BAIXA colocava um requisito obrigatório em risco.
 
 **Critérios de Aceite:**
 
-- [ ] Lista de fornecedores com nome, telefone e quantidade de produtos vinculados
-- [ ] Busca por nome
-- [ ] Toque abre o formulário de edição preenchido
-- [ ] Edição persiste localmente e entra na fila de sincronização
-- [ ] Exclusão permitida apenas quando não houver produtos vinculados (RN13)
-- [ ] Ao bloquear a exclusão, informa a quantidade de produtos que impedem a operação e orienta a reatribuição
-- [ ] Fornecedor sem produtos vinculados pode ser excluído, com confirmação
+- [x] Lista de fornecedores com nome, telefone e quantidade de produtos vinculados
+- [x] Busca por nome
+- [x] Toque abre o formulário de edição preenchido
+- [x] Edição persiste localmente e entra na fila de sincronização
+- [x] Exclusão permitida apenas quando não houver produtos vinculados (RN13)
+- [x] Ao bloquear a exclusão, informa a quantidade de produtos que impedem a operação e orienta a reatribuição
+- [x] Fornecedor sem produtos vinculados pode ser excluído, com confirmação
 
 **Regras de Negócio:**
 
@@ -526,21 +572,25 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA
 **Estimativa:** P
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** fora desta versão
 
 > **História nova na versão 2.0.** A categoria deixou de ser texto com lista fixa e passou a ser entidade própria no modelo de dados, justamente porque o cadastro de produto e a tela de configurações prometiam permitir criar categorias. Não havia história cobrindo essa manutenção.
 
 **Critérios de Aceite:**
 
-- [ ] Lista as categorias da loja, com a quantidade de produtos em cada uma
-- [ ] Permite criar categoria informando apenas o nome
-- [ ] Permite renomear categoria existente
-- [ ] Impede criar duas categorias com o mesmo nome na mesma loja
-- [ ] Permite desativar categoria sem produtos ativos vinculados
-- [ ] Impede desativar categoria com produtos ativos, informando a quantidade
-- [ ] A loja é criada com cinco categorias padrão: Alimentos, Bebidas, Limpeza, Higiene e Outros
-- [ ] Acessível por Configurações, em "Gerenciar categorias"
+- [x] A loja é criada com cinco categorias padrão: Alimentos, Bebidas, Limpeza, Higiene e Outros
+
+**Fora desta versão:**
+
+- Lista as categorias da loja, com a quantidade de produtos em cada uma
+- Permite criar categoria informando apenas o nome
+- Permite renomear categoria existente
+- Impede criar duas categorias com o mesmo nome na mesma loja
+- Permite desativar categoria sem produtos ativos vinculados
+- Impede desativar categoria com produtos ativos, informando a quantidade
+- Acessível por Configurações, em "Gerenciar categorias"
 
 **Regras de Negócio:**
 
@@ -561,15 +611,16 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Matheus
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Cards com: total de produtos cadastrados, valor total em estoque (proprietário), produtos críticos (com link direto), produtos próximos ao vencimento (com link)
-- [ ] Gráfico de barras: top 5 produtos mais vendidos no último mês
-- [ ] Botão de atualização manual (pull to refresh)
-- [ ] Dados atualizados automaticamente ao abrir o app
+- [x] Cards com: total de produtos cadastrados, valor total em estoque (proprietário), produtos críticos (com link direto), produtos próximos ao vencimento (com link)
+- [x] Lista dos 5 produtos mais vendidos
+- [x] Botão de atualização manual (pull to refresh)
+- [x] Dados atualizados automaticamente ao abrir o app
 
 **Regras de Negócio:**
 
@@ -587,16 +638,20 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Matheus
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Ranking top 10 produtos com mais saídas (tipo "Venda") no período selecionado
-- [ ] Gráfico de barras horizontal com quantidade vendida
-- [ ] Exibição: nome do produto, quantidade, valor total gerado
-- [ ] Filtro por período: última semana, mês, trimestre, customizado
+- [x] Ranking dos 5 produtos com mais saídas do tipo Venda no período selecionado
+- [x] Filtro por período: 7, 30 ou 90 dias
 - [ ] Toque em produto abre detalhes
+
+**Fora desta versão:**
+
+- Gráfico de barras horizontal com quantidade vendida
+- Exibição: nome do produto, quantidade, valor total gerado
 
 **Dependências:** US11, US12
 
@@ -610,15 +665,16 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 2 (13 a 23/10)
-**Responsável:** Matheus
+**Ciclo:** Ciclo 2 (13 a 23/10)  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Lista de produtos com menor saída (tipo "Venda") no período
-- [ ] Exibição: nome, quantidade em estoque, última saída (data), dias parado
-- [ ] Filtro por período
-- [ ] Sugestão: "Considere promoção ou redução de reposição"
+- [x] Lista de produtos com estoque e sem venda no período
+- [x] Exibição: nome, quantidade em estoque e dias parado
+- [x] Filtro por período
+- [x] Sugestão: "Considere promoção ou redução de reposição"
 
 **Dependências:** US11, US12
 
@@ -632,15 +688,19 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** BAIXA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 4 (16 a 27/11)
-**Responsável:** Matheus
+**Ciclo:** Ciclo 4 (16 a 27/11)  
+**Responsável:** Matheus  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Botão "Exportar" na tela de relatórios
-- [ ] Gera PDF com: cabeçalho (nome da loja, período), resumo (cards do dashboard), gráficos, histórico de movimentações
-- [ ] Opções de compartilhamento: WhatsApp, e-mail, salvamento local
-- [ ] PDF formatado e legível
+- [x] Botão "Exportar" na tela de relatórios
+- [x] Compartilhamento pela folha do Android (WhatsApp, e-mail e outros)
+
+**Fora desta versão:**
+
+- Gera PDF com: cabeçalho (nome da loja, período), resumo (cards do dashboard), gráficos, histórico de movimentações
+- PDF formatado e legível
 
 **Dependências:** US17, US18, US19
 
@@ -656,17 +716,18 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2
-**Responsável:** Felipe
+**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Botão de scanner ativa câmera
-- [ ] Detecção automática de código de barras (formatos EAN-13, EAN-8, UPC-A, Code 128)
-- [ ] Após leitura, buscar produto no banco local primeiro
-- [ ] Se não encontrar, buscar dados via API externa (nome, categoria, foto)
-- [ ] Feedback visual e sonoro na leitura bem-sucedida
-- [ ] Opção de cancelar e voltar
+- [x] Botão de scanner ativa câmera
+- [x] Detecção automática de código de barras (formatos EAN-13, EAN-8, UPC-A, Code 128)
+- [x] Na movimentação, o código lido é procurado nos produtos do aparelho
+- [x] No cadastro, o código lido consulta a base pública e preenche nome e categoria
+- [x] Retorno visual e vibração na leitura bem-sucedida
+- [x] Opção de cancelar e voltar
 
 **Dependências:** US05, US10, US11
 
@@ -680,15 +741,16 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2
-**Responsável:** Felipe
+**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Permissão de notificações solicitada no primeiro uso
-- [ ] Notificações enviadas: produto crítico, produto próximo ao vencimento
-- [ ] Toggle para ativar/desativar notificações nas configurações
-- [ ] Toque na notificação abre a tela correspondente
+- [x] Permissão de notificações solicitada no primeiro uso
+- [x] Notificações enviadas: produto crítico, produto próximo ao vencimento
+- [x] Toggle para ativar/desativar notificações nas configurações
+- [x] Toque na notificação abre a tela correspondente
 
 **Dependências:** US13, US14
 
@@ -702,16 +764,17 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** MÉDIA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2
-**Responsável:** Felipe
+**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Após leitura de código de barras, fazer requisição à API externa (ex: Open Food Facts, Cosmos API)
-- [ ] Se produto encontrado, preencher: nome, categoria, foto (URL)
-- [ ] Usuário pode editar dados antes de salvar
-- [ ] Se API não responder ou produto não encontrado, permitir cadastro manual
-- [ ] Timeout de 5 segundos na requisição
+- [x] Após leitura de código de barras, fazer requisição à API externa (ex: Open Food Facts, Cosmos API)
+- [x] Se o produto for encontrado, preencher nome e categoria
+- [x] Usuário pode editar dados antes de salvar
+- [x] Se API não responder ou produto não encontrado, permitir cadastro manual
+- [x] Timeout de 5 segundos na requisição
 
 **Dependências:** US21
 
@@ -727,14 +790,15 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** G  
-**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1
-**Responsável:** Felipe
+**Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** em andamento, faltam 2 critérios para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Todos os dados (produtos, movimentações, fornecedores, usuários) armazenados localmente em SQLite
-- [ ] Operações CRUD funcionam offline
-- [ ] Flag "pendente de sincronização" em registros criados/editados offline
+- [x] Todos os dados (produtos, movimentações, fornecedores, usuários) armazenados localmente em SQLite
+- [x] Operações CRUD funcionam offline
+- [x] Flag "pendente de sincronização" em registros criados/editados offline
 - [ ] Indicador visual: ícone de "offline" no cabeçalho
 - [ ] Mensagem ao usuário: "Você está offline. Dados serão sincronizados quando conectar"
 
@@ -750,21 +814,22 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** XG  
-**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2
-**Responsável:** Felipe
+**Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** em andamento, faltam 2 critérios para o Ciclo 4
 
 **Critérios de Aceite:**
 
-- [ ] Sincronização automática a cada abertura do app (se online)
-- [ ] Sincronização automática a cada operação CRUD (se online)
-- [ ] Sincronização manual: botão "Sincronizar agora" nas configurações
-- [ ] Upload de dados locais pendentes
+- [x] Sincronização automática a cada abertura do app (se online)
+- [x] Sincronização automática a cada operação CRUD (se online)
+- [x] Sincronização manual: botão "Sincronizar agora" nas configurações
+- [x] Upload de dados locais pendentes
 - [ ] Download de dados novos do servidor
-- [ ] Resolução de conflitos: alteração mais recente prevalece, pela hora do servidor (last-write-wins)
-- [ ] Saldo recalculado pelo servidor na consolidação; divergência de estoque gera alerta de ajuste
+- [x] Resolução de conflitos: alteração mais recente prevalece, pela hora do servidor (last-write-wins)
+- [x] Saldo recalculado pelo servidor na consolidação; divergência de estoque gera alerta de ajuste
 - [ ] Indicador visual de sincronização em andamento
-- [ ] Mensagem de confirmação: "Sincronização concluída"
-- [ ] Tratamento de erros: tentar novamente em caso de falha
+- [x] Mensagem de confirmação: "Sincronização concluída"
+- [x] Tratamento de erros: tentar novamente em caso de falha
 
 **Regras de Negócio:**
 
@@ -785,17 +850,21 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** BAIXA  
 **Estimativa:** P  
-**Ciclo:** Ciclo 4 (16 a 27/11)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 4 (16 a 27/11)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Toggle: Notificações ativadas/desativadas
-- [ ] Toggle: Sincronização automática ativada/desativada
-- [ ] Seletor: Intervalo de alerta de vencimento (7, 15, 30 dias)
-- [ ] Botão: Backup manual (forçar sincronização)
-- [ ] Botão: Limpar cache
-- [ ] Informações: versão do app, termos de uso, política de privacidade
+- [x] Toggle: Notificações ativadas/desativadas
+- [x] Seletor: Intervalo de alerta de vencimento (7, 15, 30 dias)
+- [x] Botão: Backup manual (forçar sincronização)
+- [x] Informações: versão do aplicativo
+
+**Fora desta versão:**
+
+- Toggle: Sincronização automática ativada/desativada
+- Botão: Limpar cache
 
 **Dependências:** US02
 
@@ -809,15 +878,20 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** BAIXA  
 **Estimativa:** M  
-**Ciclo:** Ciclo 4 (16 a 27/11)
-**Responsável:** Vitor
+**Ciclo:** Ciclo 4 (16 a 27/11)  
+**Responsável:** Vitor  
+**Situação em 10/11/2026:** fora desta versão
 
 **Critérios de Aceite:**
 
-- [ ] Toggle nas configurações: "Modo escuro"
-- [ ] Opção automática: seguir configuração do sistema
-- [ ] Todas as telas adaptadas para modo escuro
-- [ ] Contraste adequado (WCAG AA)
+- Nenhum nesta versão.
+
+**Fora desta versão:**
+
+- Toggle nas configurações: "Modo escuro"
+- Opção automática: seguir configuração do sistema
+- Todas as telas adaptadas para modo escuro
+- Contraste adequado (WCAG AA)
 
 **Dependências:** Todas as telas implementadas
 
@@ -833,8 +907,9 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Semana 15 (09 a 13/11) — verificação
-**Responsável:** Felipe
+**Ciclo:** Semana 15 (09 a 13/11) — verificação  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** em andamento, faltam 4 critérios para o Ciclo 4
 
 **Critérios de Aceite:**
 
@@ -855,8 +930,9 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 
 **Prioridade:** ALTA  
 **Estimativa:** M  
-**Ciclo:** Semana 15 (09 a 13/11) — verificação
-**Responsável:** Felipe
+**Ciclo:** Semana 15 (09 a 13/11) — verificação  
+**Responsável:** Felipe  
+**Situação em 10/11/2026:** a fazer, faltam 5 critérios para o Ciclo 4
 
 **Critérios de Aceite:**
 
@@ -1011,3 +1087,4 @@ Cada integrante versiona o próprio trabalho, com commits em seu nome e mensagen
 | 2.1    | 12/10/2026 | RN04, RN08 e RN09 citadas como no documento de projeto                                                                                                             | Equipe StockEasy |
 | 2.2    | 14/10/2026 | Sincronização (US25): conflito pela hora do servidor; saldo recalculado na consolidação, com alerta de divergência                                                 | Equipe StockEasy |
 | 2.3    | 05/11/2026 | Dependências de US21 e US22 entregues no Ciclo 3                                                                                                                    | Equipe StockEasy |
+| 2.4    | 10/11/2026 | Critérios de aceite conferidos no aplicativo: 125 marcados como atendidos (22 deles reescritos para o que o aplicativo faz), 20 previstos para o Ciclo 4 e 39 movidos para "Fora desta versão"; situação de cada história; link do quadro | Equipe StockEasy |
