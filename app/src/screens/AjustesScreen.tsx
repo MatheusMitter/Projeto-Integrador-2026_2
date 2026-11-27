@@ -180,6 +180,9 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       return () => {
         pararInicio();
         pararFim();
+        // ao sair da tela o resultado sai junto; na volta vale a frase do
+        // cartão, que é sempre a do momento
+        setResultado(null);
       };
     }, [carregarEstado, marcarAndamento]),
   );
