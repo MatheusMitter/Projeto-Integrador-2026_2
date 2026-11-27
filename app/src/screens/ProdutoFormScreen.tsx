@@ -164,8 +164,16 @@ export default function ProdutoFormScreen({
         },
         id,
       );
-      if (r.sucesso) navigation.goBack();
-      else setErro(r.mensagem ?? "Não foi possível salvar o produto.");
+      if (!r.sucesso) {
+        setErro(r.mensagem ?? "Não foi possível salvar o produto.");
+        return;
+      }
+      // a confirmação aparece na tela para onde a pessoa volta
+      if (id === undefined) {
+        navigation.popTo("ProdutosLista", { aviso: "Produto cadastrado com sucesso" });
+      } else {
+        navigation.popTo("ProdutoDetalhes", { id, aviso: "Produto atualizado com sucesso" });
+      }
     } finally {
       setSalvando(false);
     }

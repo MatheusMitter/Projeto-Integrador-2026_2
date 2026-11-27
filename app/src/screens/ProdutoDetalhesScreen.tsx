@@ -11,6 +11,7 @@ import {
   ErroDeTela,
   estiloTela,
 } from "../components/base";
+import { useAvisoDeRetorno } from "../navigation/avisoDeRetorno";
 import { type Movimentacao, type ProdutoVisivel, ROTULO_TIPO } from "../domain/tipos";
 import type { TelaProdutos } from "../navigation/rotas";
 import { sessaoAtual } from "../services/authService";
@@ -37,6 +38,9 @@ export default function ProdutoDetalhesScreen({
   const [produto, setProduto] = useState<ProdutoVisivel | null | undefined>(undefined);
   const [historico, setHistorico] = useState<Movimentacao[]>([]);
   const [erro, setErro] = useState<string | null>(null);
+  const sucesso = useAvisoDeRetorno(route.params.aviso, () =>
+    navigation.setParams({ aviso: undefined }),
+  );
 
   const podeDesativar = podeGerenciarCadastros(
     sessaoAtual()?.tipoPerfil ?? "OPERADOR",
@@ -104,7 +108,7 @@ export default function ProdutoDetalhesScreen({
               Alert.alert("Não foi possível desativar", r.mensagem ?? "");
               return;
             }
-            navigation.goBack();
+            navigation.popTo("ProdutosLista", { aviso: "Produto desativado com sucesso" });
           },
         },
       ],
@@ -124,6 +128,7 @@ export default function ProdutoDetalhesScreen({
 
   return (
     <ScrollView style={e.tela} contentContainerStyle={e.conteudo}>
+      {!!sucesso && <Aviso tipo="sucesso" texto={sucesso} />}
       {!!erro && <Aviso tipo="erro" texto={erro} />}
 
       <Cartao estilo={e.cabecalho}>

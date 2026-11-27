@@ -13,6 +13,7 @@ import {
   estiloTela,
 } from "../components/base";
 import { ROTULO_SITUACAO, type ProdutoVisivel } from "../domain/tipos";
+import { useAvisoDeRetorno } from "../navigation/avisoDeRetorno";
 import type { FiltroProdutos, TelaProdutos } from "../navigation/rotas";
 import { prazoVencimento } from "../services/preferenciaService";
 import { listarProdutos } from "../services/produtoService";
@@ -86,6 +87,10 @@ export default function ProdutosScreen({
     navigation.setParams({ filtro: undefined });
   }, [route.params?.filtro, navigation]);
 
+  const sucesso = useAvisoDeRetorno(route.params?.aviso, () =>
+    navigation.setParams({ aviso: undefined }),
+  );
+
   const visiveis = useMemo(
     () => (produtos ?? []).filter((p) => passaNoFiltro(p, filtro, prazo)),
     [produtos, filtro, prazo],
@@ -106,6 +111,7 @@ export default function ProdutosScreen({
   return (
     <View style={e.tela}>
       <View style={e.topo}>
+        {!!sucesso && <Aviso tipo="sucesso" texto={sucesso} />}
         <Text style={e.total}>
           {produtos.length} {produtos.length === 1 ? "item" : "itens"}
         </Text>

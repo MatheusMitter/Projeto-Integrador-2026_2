@@ -11,9 +11,10 @@ import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 export type FiltroProdutos = "TODOS" | "CRITICO" | "BAIXO" | "VENCENDO";
 
 export type RotasProdutos = {
-  ProdutosLista: { filtro?: FiltroProdutos } | undefined;
+  // `aviso` é a confirmação de quem acabou de salvar (ver avisoDeRetorno.ts)
+  ProdutosLista: { filtro?: FiltroProdutos; aviso?: string } | undefined;
   ProdutoForm: { id?: number; codigoBarras?: string } | undefined;
-  ProdutoDetalhes: { id: number };
+  ProdutoDetalhes: { id: number; aviso?: string };
 };
 
 export type RotasAjustes = {
