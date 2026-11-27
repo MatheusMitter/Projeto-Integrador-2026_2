@@ -17,10 +17,21 @@ export async function temInternet(): Promise<boolean> {
   }
 }
 
-/** Avisa quando a rede volta, para a sincronização tentar na hora. */
+/**
+ * Avisa quando a rede volta, para a sincronização tentar na hora. O Android
+ * avisa também a cada mudança de sinal com a rede ligada, várias vezes por
+ * minuto: só a passagem de "sem internet" para "com internet" conta.
+ */
 export function aoVoltarARede(acao: () => void): () => void {
+  // null: ainda não se sabe como a rede estava ao começar a ouvir
+  let estava: boolean | null = null;
+  void temInternet().then((tem) => {
+    if (estava === null) estava = tem;
+  });
   const assinatura = Network.addNetworkStateListener((estado) => {
-    if (conectado(estado)) acao();
+    const agora = conectado(estado);
+    if (agora && estava === false) acao();
+    estava = agora;
   });
   return () => assinatura.remove();
 }
