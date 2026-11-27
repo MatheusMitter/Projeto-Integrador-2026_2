@@ -3,8 +3,17 @@
 // botão fica no cartão do estado que ele muda, e "Sair" fica sozinho no fim.
 // O cartão "Avisos" segue o desenho da Fase 5 (item 01), aprovado em 05/11.
 
-import { useCallback, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { useCallback, useRef, useState } from "react";
+import {
+  AccessibilityInfo,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -35,6 +44,7 @@ import {
   type PrazoVencimento,
 } from "../services/regras";
 import {
+  aoComecarSincronizacao,
   aoTerminarSincronizacao,
   avisoDoResultado,
   descricaoDaSincronizacao,
@@ -63,7 +73,15 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
   const usuario = sessaoAtual();
   const [estado, setEstado] = useState<EstadoDaSincronizacao | null>(null);
   const [falhaEstado, setFalhaEstado] = useState(false);
+  // "Sincronizando..." no botão: vale para o toque e para a sincronização
+  // que o app dispara sozinho (US25). A referência guarda o mesmo valor para
+  // o aviso de fim saber se a tela mostrou o começo.
   const [sincronizando, setSincronizando] = useState(false);
+  const mostrouAndamento = useRef(false);
+  const marcarAndamento = useCallback((valor: boolean) => {
+    mostrouAndamento.current = valor;
+    setSincronizando(valor);
+  }, []);
   const [resultado, setResultado] = useState<AvisoDeTela | null>(null);
   // avisos (R8b, US14): null enquanto lê a preferência
   const [notificacoes, setNotificacoes] = useState<boolean | null>(null);
@@ -76,6 +94,9 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       .then((e) => {
         setEstado(e);
         setFalhaEstado(false);
+        // a tela pode abrir com uma sincronização já rodando; sem conta no
+        // servidor não há botão nem envio para mostrar
+        marcarAndamento(e.emAndamento && e.temConta);
       })
       .catch(() => setFalhaEstado(true));
     Promise.all([notificacoesLigadas(), prazoVencimento()])
@@ -84,7 +105,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
         setPrazo(dias);
       })
       .catch(() => setNotificacoes(false));
-  }, []);
+  }, [marcarAndamento]);
 
   // Ligar pede a permissão do Android na primeira vez; negada, o
   // interruptor volta e o aviso explica onde liberar.
@@ -124,29 +145,41 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
     }
   }
 
-  // recarrega ao abrir a aba e quando uma sincronização termina, inclusive a
-  // disparada sozinha em segundo plano. Se houver aviso na tela, ele passa a
-  // mostrar o resultado mais novo, senão "Sem internet agora" ficaria ao
-  // lado de "Tudo enviado".
+  // recarrega ao abrir a aba e acompanha o começo e o fim de cada
+  // sincronização, inclusive a disparada sozinha. O resultado aparece quando
+  // a tela mostrou "Sincronizando..." ou quando já havia um aviso, que passa
+  // a mostrar o mais novo: senão "Sem internet agora" ficaria ao lado de
+  // "Tudo enviado". O leitor de tela ouve o começo e o fim.
   useFocusEffect(
     useCallback(() => {
       carregarEstado();
-      return aoTerminarSincronizacao((r) => {
-        setResultado((atual) => (atual ? avisoDoResultado(r) : null));
+      const pararInicio = aoComecarSincronizacao(() => {
+        marcarAndamento(true);
+        AccessibilityInfo.announceForAccessibility("Sincronizando");
+      });
+      const pararFim = aoTerminarSincronizacao((r) => {
+        const aviso = avisoDoResultado(r);
+        const mostrou = mostrouAndamento.current;
+        marcarAndamento(false);
+        setResultado((atual) => (mostrou || atual ? aviso : null));
+        if (mostrou) AccessibilityInfo.announceForAccessibility(aviso.texto);
         carregarEstado();
       });
-    }, [carregarEstado]),
+      return () => {
+        pararInicio();
+        pararFim();
+      };
+    }, [carregarEstado, marcarAndamento]),
   );
 
+  // o botão muda na hora do toque. O fim também é gravado aqui, para valer
+  // mesmo se a pessoa saiu da aba e a tela deixou de acompanhar.
   async function sincronizarAgora() {
-    setSincronizando(true);
+    marcarAndamento(true);
     setResultado(null);
-    try {
-      setResultado(avisoDoResultado(await sincronizar()));
-    } finally {
-      setSincronizando(false);
-      carregarEstado();
-    }
+    const r = await sincronizar();
+    marcarAndamento(false);
+    setResultado(avisoDoResultado(r));
   }
 
   function confirmarSaida() {

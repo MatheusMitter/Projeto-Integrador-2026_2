@@ -13,6 +13,8 @@ import { emTransacao, obterBanco } from "../src/database/conexao.ts";
 import { aplicarMovimentacao } from "../src/services/estoqueService.ts";
 import { guardarToken, lerToken } from "../src/services/sessaoRemota.ts";
 import {
+  aoComecarSincronizacao,
+  aoTerminarSincronizacao,
   avisoDoPainel,
   avisoDoResultado,
   descricaoDaSincronizacao,
@@ -235,6 +237,28 @@ test("duas sincronizações pedidas juntas viram uma só, e a alteração penden
   const envio = chamadas.find((c) => c.caminho === "/sync/enviar");
   assert.deepEqual(envio.corpo.produtos.map((p) => p.nome), ["Arroz Editado Aqui"]);
   assert.equal(await registrosNaoSincronizados(), 0);
+});
+
+test("a tela é avisada do começo só quando a sincronização vai ao servidor, e sempre do fim", async () => {
+  instalarServidorFalso({ "GET /sync/baixar": () => alteracoes() });
+  const passos = [];
+  const pararInicio = aoComecarSincronizacao(() => passos.push("começo"));
+  const pararFim = aoTerminarSincronizacao((r) => passos.push(`fim: ${r.situacao}`));
+
+  await sincronizar();
+  assert.deepEqual(passos, ["começo", "fim: ok"]);
+
+  // sem rede nada é enviado: não há começo para mostrar
+  definirRedeParaTeste(false);
+  await sincronizar();
+  definirRedeParaTeste(true);
+  assert.deepEqual(passos, ["começo", "fim: ok", "fim: sem-rede"]);
+
+  // quem parou de ouvir não é mais chamado
+  pararInicio();
+  pararFim();
+  await sincronizar();
+  assert.equal(passos.length, 3);
 });
 
 test("venda feita aqui durante o download conta como um registro e não perde o saldo", async () => {

@@ -43,6 +43,7 @@ function resultado(situacao: Exclude<Situacao, "recusado">, enviados = 0): Resul
 
 let emAndamento: Promise<ResultadoSincronizacao> | null = null;
 const ouvintes = new Set<(r: ResultadoSincronizacao) => void>();
+const ouvintesDeInicio = new Set<() => void>();
 
 export function sincronizar(): Promise<ResultadoSincronizacao> {
   if (!emAndamento) {
@@ -54,6 +55,17 @@ export function sincronizar(): Promise<ResultadoSincronizacao> {
     });
   }
   return emAndamento;
+}
+
+/**
+ * Avisa a tela quando uma sincronização começa a falar com o servidor, mesmo
+ * a disparada sozinha. Sem conta ou sem rede não avisa: nada é enviado.
+ */
+export function aoComecarSincronizacao(ouvinte: () => void): () => void {
+  ouvintesDeInicio.add(ouvinte);
+  return () => {
+    ouvintesDeInicio.delete(ouvinte);
+  };
 }
 
 /** Avisa a tela quando uma sincronização termina, mesmo a disparada sozinha. */
@@ -69,6 +81,7 @@ async function executar(): Promise<ResultadoSincronizacao> {
     const token = await lerToken();
     if (!token) return await guardar(resultado("sem-conta"));
     if (!(await temInternet())) return await guardar(resultado("sem-rede"));
+    for (const ouvinte of ouvintesDeInicio) ouvinte();
 
     let enviados = 0;
     const divergencias = new Map<string, Divergencia>();
