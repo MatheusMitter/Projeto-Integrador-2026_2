@@ -1,7 +1,7 @@
 // Relatórios: mais vendidos, baixo giro e evolução do estoque no período.
 
 import { useCallback, useState } from "react";
-import { ScrollView, Share, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import {
   Aviso,
@@ -18,6 +18,7 @@ import {
   estiloTela,
 } from "../components/base";
 import { ROTULO_TIPO } from "../domain/tipos";
+import type { TelaAba } from "../navigation/rotas";
 import {
   montarRelatorio,
   type PontoRelatorio,
@@ -34,7 +35,7 @@ import { cores, espaco, familia, fonte, raio } from "../theme/tema";
 type Aba = "vendidos" | "giro" | "evolucao";
 const PERIODOS = [7, 30, 90] as const;
 
-export default function RelatoriosScreen() {
+export default function RelatoriosScreen({ navigation }: TelaAba<"Relatórios">) {
   const [aba, setAba] = useState<Aba>("vendidos");
   const [dias, setDias] = useState<number>(30);
   const [dados, setDados] = useState<Relatorio | null>(null);
@@ -125,18 +126,31 @@ export default function RelatoriosScreen() {
           />
         ) : (
           dados.ranking.map((r, i) => (
-            <Cartao key={r.produtoId} estilo={e.item}>
-              <Miniatura texto={r.nome} />
-              <View style={{ flex: 1 }}>
-                <Text style={e.itemNome}>{r.nome}</Text>
-                <Text style={e.itemMeta}>{r.total} un. vendidas</Text>
-              </View>
-              <Selo
-                texto={`#${i + 1}`}
-                cor={cores.entrada}
-                rotuloAcessivel={`${i + 1}º lugar`}
-              />
-            </Cartao>
+            // a linha inteira abre os detalhes do produto (US18)
+            <Pressable
+              key={r.produtoId}
+              onPress={() =>
+                navigation.navigate("Produtos", {
+                  screen: "ProdutoDetalhes",
+                  params: { id: r.produtoId },
+                  // deixa a lista de produtos embaixo, para o voltar ter para onde ir
+                  initial: false,
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`${r.nome}: ${r.total} unidades vendidas, ${i + 1}º lugar`}
+              accessibilityHint="Abre os detalhes do produto"
+              style={({ pressed }) => pressed && { opacity: 0.7 }}
+            >
+              <Cartao estilo={e.item}>
+                <Miniatura texto={r.nome} />
+                <View style={{ flex: 1 }}>
+                  <Text style={e.itemNome}>{r.nome}</Text>
+                  <Text style={e.itemMeta}>{r.total} un. vendidas</Text>
+                </View>
+                <Selo texto={`#${i + 1}`} cor={cores.entrada} />
+              </Cartao>
+            </Pressable>
           ))
         ))}
 
