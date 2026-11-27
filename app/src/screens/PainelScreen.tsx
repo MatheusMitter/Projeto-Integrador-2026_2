@@ -24,10 +24,12 @@ import { sessaoAtual } from "../services/authService";
 import { resumoDoEstoque } from "../services/produtoService";
 import { type ItemRanking, maisVendidos } from "../services/relatorioService";
 import { prazoVencimento } from "../services/preferenciaService";
+import { useSemInternet } from "../services/rede";
 import { DIAS_ALERTA_VENCIMENTO, formatarReais } from "../services/regras";
 import {
   aoTerminarSincronizacao,
   avisoDoPainel,
+  avisoSemInternet,
   estadoDaSincronizacao,
   type AvisoDeTela,
 } from "../services/sincronizacaoService";
@@ -38,6 +40,10 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
   const [ranking, setRanking] = useState<ItemRanking[]>([]);
   // desenho aprovado em 05/11 (item 02): um aviso de sincronização por vez
   const [avisoSincronizacao, setAvisoSincronizacao] = useState<AvisoDeTela | null>(null);
+  // sem internet, um aviso no topo (US24); a frase depende de haver conta
+  // no servidor para onde enviar
+  const semInternet = useSemInternet();
+  const [temConta, setTemConta] = useState(false);
   // prazo escolhido em Ajustes, o mesmo usado na contagem (US14)
   const [prazo, setPrazo] = useState<number>(DIAS_ALERTA_VENCIMENTO);
   const [atualizando, setAtualizando] = useState(false);
@@ -56,6 +62,7 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
       setResumo(r);
       setRanking(m);
       setAvisoSincronizacao(avisoDoPainel(s));
+      setTemConta(s.temConta);
       setPrazo(dias);
       setErro(null);
     } catch {
@@ -119,6 +126,7 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
     >
       <Text style={e.saudacao}>{saudacao}</Text>
 
+      {semInternet && <Aviso tipo="info" texto={avisoSemInternet(temConta).texto} />}
       {!!erro && <Aviso tipo="erro" texto={erro} />}
 
       <View

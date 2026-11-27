@@ -17,6 +17,7 @@ import {
   aoTerminarSincronizacao,
   avisoDoPainel,
   avisoDoResultado,
+  avisoSemInternet,
   descricaoDaSincronizacao,
   estadoDaSincronizacao,
   registrosNaoSincronizados,
@@ -453,4 +454,12 @@ test("aviso do botão Sincronizar agora", () => {
   assert.equal(avisoDoResultado(resultado()).texto, "Sincronização concluída. Tudo já estava em dia.");
   assert.equal(avisoDoResultado(resultado({ situacao: "sem-rede", mensagem: "Sem internet." })).tipo, "info");
   assert.equal(avisoDoResultado(resultado({ situacao: "falha", mensagem: "Falhou." })).tipo, "erro");
+});
+
+test("aviso de sem internet só promete o envio quando há conta no servidor", () => {
+  assert.deepEqual(avisoSemInternet(true), {
+    tipo: "info",
+    texto: "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar.",
+  });
+  assert.equal(avisoSemInternet(false).texto, "Sem internet. O que você registrar fica salvo no aparelho.");
 });

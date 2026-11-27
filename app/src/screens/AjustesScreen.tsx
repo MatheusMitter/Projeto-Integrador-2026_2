@@ -27,6 +27,7 @@ import {
 import type { TelaAjustes } from "../navigation/rotas";
 import { useSessao } from "../navigation/sessao";
 import { sessaoAtual } from "../services/authService";
+import { useSemInternet } from "../services/rede";
 import {
   atualizarResumoDiario,
   desligarNotificacoes,
@@ -47,11 +48,13 @@ import {
   aoComecarSincronizacao,
   aoTerminarSincronizacao,
   avisoDoResultado,
+  avisoSemInternet,
   descricaoDaSincronizacao,
   estadoDaSincronizacao,
   sincronizar,
   type AvisoDeTela,
   type EstadoDaSincronizacao,
+  type ResultadoSincronizacao,
 } from "../services/sincronizacaoService";
 import { ALVO_TOQUE, cores, espaco, fonte } from "../theme/tema";
 import appConfig from "../../app.json";
@@ -59,6 +62,13 @@ import appConfig from "../../app.json";
 function iconeDaSincronizacao(estado: EstadoDaSincronizacao | null): NomeIcone {
   if (!estado || !estado.temConta) return "cloud-offline-outline";
   return estado.pendentes > 0 ? "cloud-upload-outline" : "cloud-done-outline";
+}
+
+// "Sem internet" já aparece no aviso da situação (US24), logo abaixo do
+// botão: como resultado, repetiria a mesma frase e sobraria na tela quando a
+// rede voltasse.
+function avisoParaMostrar(r: ResultadoSincronizacao): AvisoDeTela | null {
+  return r.situacao === "sem-rede" ? null : avisoDoResultado(r);
 }
 
 function iniciais(nome: string): string {
@@ -83,6 +93,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
     setSincronizando(valor);
   }, []);
   const [resultado, setResultado] = useState<AvisoDeTela | null>(null);
+  const semInternet = useSemInternet();
   // avisos (R8b, US14): null enquanto lê a preferência
   const [notificacoes, setNotificacoes] = useState<boolean | null>(null);
   const [mudandoNotificacoes, setMudandoNotificacoes] = useState(false);
@@ -155,14 +166,15 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       carregarEstado();
       const pararInicio = aoComecarSincronizacao(() => {
         marcarAndamento(true);
+        // o resultado anterior sai: o novo chega no fim
+        setResultado(null);
         AccessibilityInfo.announceForAccessibility("Sincronizando");
       });
       const pararFim = aoTerminarSincronizacao((r) => {
-        const aviso = avisoDoResultado(r);
         const mostrou = mostrouAndamento.current;
         marcarAndamento(false);
-        setResultado((atual) => (mostrou || atual ? aviso : null));
-        if (mostrou) AccessibilityInfo.announceForAccessibility(aviso.texto);
+        setResultado((atual) => (mostrou || atual ? avisoParaMostrar(r) : null));
+        if (mostrou) AccessibilityInfo.announceForAccessibility(avisoDoResultado(r).texto);
         carregarEstado();
       });
       return () => {
@@ -179,7 +191,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
     setResultado(null);
     const r = await sincronizar();
     marcarAndamento(false);
-    setResultado(avisoDoResultado(r));
+    setResultado(avisoParaMostrar(r));
   }
 
   function confirmarSaida() {
@@ -249,7 +261,13 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
           />
         )}
       </Cartao>
-      {resultado && <Aviso tipo={resultado.tipo} texto={resultado.texto} />}
+      {/* sem internet, o aviso da situação toma o lugar do resultado: os
+          dois juntos diriam a mesma coisa */}
+      {semInternet ? (
+        <Aviso tipo="info" texto={avisoSemInternet(estado?.temConta === true).texto} />
+      ) : (
+        resultado && <Aviso tipo={resultado.tipo} texto={resultado.texto} />
+      )}
 
       <Cartao estilo={e.grupo}>
         {/* a linha inteira liga e desliga, com área de toque de 48 dp */}

@@ -18,6 +18,7 @@ import RelatoriosScreen from "../screens/RelatoriosScreen";
 import AjustesScreen from "../screens/AjustesScreen";
 import FornecedoresScreen from "../screens/FornecedoresScreen";
 import type { NomeIcone } from "../components/base";
+import { useSemInternet } from "../services/rede";
 import { cores, familia, fonte, raio } from "../theme/tema";
 import type { FiltroProdutos, RotasAbas, RotasAjustes, RotasProdutos } from "./rotas";
 
@@ -48,10 +49,26 @@ const cabecalho = {
   contentStyle: { backgroundColor: cores.fundo },
 };
 
+// Sem internet, uma nuvem cortada no canto do cabeçalho das cinco abas (US24).
+// Não é botão: só informa, e some quando a rede volta.
+function IconeSemInternet() {
+  if (!useSemInternet()) return null;
+  return (
+    <View accessible accessibilityRole="image" accessibilityLabel="Sem internet" style={e.semInternet}>
+      <Ionicons name="cloud-offline-outline" size={22} color={cores.texto} />
+    </View>
+  );
+}
+
 const cabecalhoRaiz = {
   ...cabecalho,
   headerTitleStyle: { ...cabecalho.headerTitleStyle, fontSize: fonte.titulo },
+  headerRight: () => <IconeSemInternet />,
 };
+
+// O cabeçalho das pilhas (Produtos e Ajustes) já recua 16 do canto, que é o
+// padrão do Android; o das abas não recua, então recebe o mesmo valor.
+const RECUO_DO_CABECALHO = 16;
 
 function PilhaProdutos() {
   return (
@@ -155,6 +172,7 @@ export default function Navegacao({
         <Abas.Navigator
           screenOptions={{
             ...cabecalhoRaiz,
+            headerRightContainerStyle: { paddingRight: RECUO_DO_CABECALHO },
             tabBarActiveTintColor: cores.azulNoite,
             // com o teclado aberto a barra só tomaria espaço do formulário
             tabBarHideOnKeyboard: true,
@@ -230,4 +248,5 @@ const e = StyleSheet.create({
     justifyContent: "center",
   },
   abaBaseAtiva: { backgroundColor: cores.azulNoite },
+  semInternet: { alignItems: "center", justifyContent: "center" },
 });

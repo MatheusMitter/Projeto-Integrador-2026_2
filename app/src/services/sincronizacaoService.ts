@@ -254,6 +254,19 @@ export function avisoDoResultado(r: ResultadoSincronizacao): AvisoDeTela {
 }
 
 /**
+ * O aviso de sem internet, no Início e em Ajustes (US24, desenho aprovado em
+ * 27/11). Sem conta no servidor nada é enviado, então a frase não promete.
+ */
+export function avisoSemInternet(temConta: boolean): AvisoDeTela {
+  return {
+    tipo: "info",
+    texto: temConta
+      ? "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar."
+      : "Sem internet. O que você registrar fica salvo no aparelho.",
+  };
+}
+
+/**
  * O aviso do Painel: um de cada vez, o mais importante do momento, nesta
  * ordem: divergência, recusa do servidor, pendentes com conta, pendentes sem
  * conta. Com tudo enviado, nenhum.
