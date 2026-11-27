@@ -222,6 +222,8 @@ export function Campo({
   rotuloIcone,
 }: CampoProps) {
   const [focado, setFocado] = React.useState(false);
+  // a senha começa oculta; o olho mostra e oculta (US02)
+  const [senhaVisivel, setSenhaVisivel] = React.useState(false);
 
   return (
     <View style={e.campoGrupo}>
@@ -254,7 +256,7 @@ export function Campo({
           autoCapitalize={
             tipoTeclado === "email-address" || senha ? "none" : "sentences"
           }
-          secureTextEntry={senha}
+          secureTextEntry={senha && !senhaVisivel}
           multiline={multilinha}
           accessibilityLabel={obrigatorio ? `${rotulo}, obrigatório` : rotulo}
           accessibilityHint={erro ?? ajuda}
@@ -263,7 +265,20 @@ export function Campo({
             multilinha && { textAlignVertical: "top", paddingTop: 12 },
           ]}
         />
-        {!!icone && onPressIcone ? (
+        {senha ? (
+          <Pressable
+            onPress={() => setSenhaVisivel((v) => !v)}
+            accessibilityRole="button"
+            accessibilityLabel={senhaVisivel ? "Ocultar senha" : "Mostrar senha"}
+            style={({ pressed }) => [e.campoBotaoIcone, pressed && { opacity: 0.6 }]}
+          >
+            <Ionicons
+              name={senhaVisivel ? "eye-off-outline" : "eye-outline"}
+              size={22}
+              color={cores.azulProfundo}
+            />
+          </Pressable>
+        ) : !!icone && onPressIcone ? (
           <Pressable
             onPress={onPressIcone}
             accessibilityRole="button"
