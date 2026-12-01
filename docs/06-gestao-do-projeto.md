@@ -112,7 +112,7 @@ Cada história do backlog é um cartão, com responsável, ciclo, prioridade, es
 | Prioridade MÉDIA                 | 10                                         |
 | Prioridade BAIXA                 | 3                                          |
 | Histórias no Ciclo 1             | 8                                          |
-| Situação em 10/11/2026           | 15 concluídas, 10 em andamento, 1 a fazer, 4 fora desta versão |
+| Situação em 01/12/2026           | 25 concluídas, 1 a fazer, 4 fora desta versão                  |
 | Requisitos obrigatórios cobertos | 14 de 14, com ciclo de fechamento definido |
 
 ---
@@ -338,4 +338,4 @@ Correção dos defeitos priorizados, refinamento de acessibilidade e tratamento 
 | 1.3    | 05/11/2026 | Ciclo de referência da identificação (seção 1) e impedimento da integração sem revisão (seção 7.2) | Equipe StockEasy |
 | 1.4    | 10/11/2026 | Seção 7.2: registra que o pull request #4 entrou sem revisão de colega | Equipe StockEasy |
 | 1.5    | 10/11/2026 | Seção 6: link do quadro no GitHub Projects, data em que foi montado, regra da coluna e situação das histórias | Equipe StockEasy |
-| 1.6    | 01/12/2026 | Registro da Semana 15 e do Ciclo 4 (seção 7.3); ciclo de referência da identificação (seção 1) | Equipe StockEasy |
+| 1.6    | 01/12/2026 | Registro da Semana 15 e do Ciclo 4 (seção 7.3); ciclo de referência da identificação (seção 1); situação das histórias no quadro (seção 6) | Equipe StockEasy |
