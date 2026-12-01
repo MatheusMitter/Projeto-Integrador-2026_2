@@ -4,7 +4,7 @@
 **Artefato do Checkpoint 1 (11/09/2026), revisado para a entrega N1 (29/09 a 02/10/2026)**
 **Formato:** Histórias de usuário priorizadas
 **Ferramenta:** GitHub Projects — https://github.com/users/MatheusMitter/projects/1
-**Versão:** 2.4 — 10/11/2026
+**Versão:** 2.5 — 01/12/2026
 
 ---
 
@@ -33,7 +33,7 @@ Critérios de aceite
 Regras de negócio aplicáveis · Dependências
 ```
 
-Nos critérios de aceite, a caixa marcada é critério conferido no aplicativo em 10/11/2026; a caixa vazia é critério previsto para o Ciclo 4. O que não entra até a entrega final fica na lista "Fora desta versão" da própria história. A situação de cada história é a mesma do quadro no GitHub Projects.
+Nos critérios de aceite, a caixa marcada é critério conferido no aplicativo: em 10/11/2026 ou, nos que fecharam no Ciclo 4, em 27/11 e 01/12/2026, pelo roteiro do [`08-testes.md`](08-testes.md). A caixa vazia é critério que ainda depende das sessões com usuários (US29). O que não entra até a entrega final fica na lista "Fora desta versão" da própria história. A situação de cada história é a mesma do quadro no GitHub Projects.
 
 ### Legenda de estimativas
 
@@ -108,14 +108,14 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** P  
 **Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
 **Responsável:** Vitor  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
 - [x] Campos de e-mail e senha
 - [x] Validação: credenciais corretas redirecionam ao dashboard
 - [x] Validação: credenciais incorretas mostram mensagem de erro genérica ("E-mail ou senha inválidos")
-- [ ] Botão de alternar visibilidade da senha (mostrar/ocultar)
+- [x] Botão de alternar visibilidade da senha (mostrar/ocultar)
 - [x] Link para recuperação de senha
 - [x] Link para cadastro de nova conta
 - [x] Estado de carregamento durante autenticação
@@ -160,18 +160,19 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** M  
 **Ciclo:** Ciclo 2 (13 a 23/10)  
 **Responsável:** Matheus  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
 - [x] Operadores vinculados à mesma "loja" (identificador comum)
 - [x] Operadores não veem: valor de custo, valor total do estoque, relatórios financeiros
 - [x] Operadores podem: registrar entradas/saídas, consultar produtos, ver alertas
-- [ ] Histórico de movimentações registra qual usuário fez cada ação
+- [x] Histórico de movimentações registra qual usuário fez cada ação
 
 **Fora desta versão:**
 
 - Proprietário pode criar, editar e desativar contas de operadores
+- No servidor, a movimentação de uma conta criada só no aparelho fica no nome da conta que ligou o aparelho à loja; no aplicativo, o histórico mostra quem registrou. Depende das contas de operador no servidor
 
 **Regras de Negócio:**
 
@@ -191,7 +192,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** G  
 **Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
 **Responsável:** Vitor  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
@@ -204,7 +205,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 - [x] Escolha entre as categorias da loja
 - [x] Escolha entre os fornecedores cadastrados
 - [x] Salvamento persiste no banco local e sincroniza com servidor
-- [ ] Mensagem de confirmação após salvamento
+- [x] Mensagem de confirmação após salvamento
 
 **Fora desta versão:**
 
@@ -294,7 +295,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** M  
 **Ciclo:** Ciclo 2 (13 a 23/10)  
 **Responsável:** Vitor  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
@@ -302,7 +303,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 - [x] Todas as validações do cadastro aplicam-se
 - [x] Alteração de quantidade não é permitida por aqui (deve usar movimentação)
 - [x] Salvamento atualiza no banco local e sincroniza com servidor
-- [ ] Mensagem de confirmação após salvamento
+- [x] Mensagem de confirmação após salvamento
 
 **Dependências:** US05, US07
 
@@ -318,7 +319,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** P
 **Ciclo:** Ciclo 2 (13 a 23/10)  
 **Responsável:** Vitor  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 > **Reescrita na versão 2.0.** A redação anterior era contraditória: prometia excluir "o produto e todo o histórico", oferecia desativação como alternativa e ainda afirmava que a exclusão era "permanente (soft delete)" — três comportamentos incompatíveis. A decisão está registrada em RN12: existe apenas desativação. Também era contraditória com a US07, que dizia que a exclusão remove o histórico.
 
@@ -329,7 +330,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 - [x] O produto desativado não aparece nas listagens, na busca nem nos seletores de movimentação
 - [x] Alertas pendentes do produto são baixados na desativação
 - [x] O produto desativado não entra no cálculo do valor total do estoque (RN08)
-- [ ] Confirmação: "Produto desativado com sucesso"
+- [x] Confirmação: "Produto desativado com sucesso"
 - [x] Não existe operação de exclusão física na interface
 
 **Fora desta versão:**
@@ -515,13 +516,13 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** P  
 **Ciclo:** Ciclo 2 (13 a 23/10)  
 **Responsável:** Vitor  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
 - [x] Validação: nome não vazio
 - [x] Salvamento persiste no banco local e sincroniza
-- [ ] Mensagem de confirmação
+- [x] Mensagem de confirmação
 
 **Fora desta versão:**
 
@@ -640,13 +641,13 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** M  
 **Ciclo:** Ciclo 2 (13 a 23/10)  
 **Responsável:** Matheus  
-**Situação em 10/11/2026:** em andamento, faltam 1 critério para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
 - [x] Ranking dos 5 produtos com mais saídas do tipo Venda no período selecionado
 - [x] Filtro por período: 7, 30 ou 90 dias
-- [ ] Toque em produto abre detalhes
+- [x] Toque em produto abre detalhes
 
 **Fora desta versão:**
 
@@ -792,15 +793,15 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** G  
 **Ciclo:** Ciclo 1 (14 a 25/09) — entra na N1  
 **Responsável:** Felipe  
-**Situação em 10/11/2026:** em andamento, faltam 2 critérios para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
 - [x] Todos os dados (produtos, movimentações, fornecedores, usuários) armazenados localmente em SQLite
 - [x] Operações CRUD funcionam offline
 - [x] Flag "pendente de sincronização" em registros criados/editados offline
-- [ ] Indicador visual: ícone de "offline" no cabeçalho
-- [ ] Mensagem ao usuário: "Você está offline. Dados serão sincronizados quando conectar"
+- [x] Indicador visual: ícone de "sem internet" no cabeçalho das cinco abas
+- [x] Mensagem ao usuário: "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar."
 
 **Dependências:** US05, US10, US11
 
@@ -816,7 +817,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** XG  
 **Ciclo:** Ciclo 3 (26/10 a 06/11) — entra no Checkpoint 2  
 **Responsável:** Felipe  
-**Situação em 10/11/2026:** em andamento, faltam 2 critérios para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
@@ -824,12 +825,16 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 - [x] Sincronização automática a cada operação CRUD (se online)
 - [x] Sincronização manual: botão "Sincronizar agora" nas configurações
 - [x] Upload de dados locais pendentes
-- [ ] Download de dados novos do servidor
+- [x] Download de dados novos do servidor, em aparelho já ligado à loja
 - [x] Resolução de conflitos: alteração mais recente prevalece, pela hora do servidor (last-write-wins)
 - [x] Saldo recalculado pelo servidor na consolidação; divergência de estoque gera alerta de ajuste
-- [ ] Indicador visual de sincronização em andamento
+- [x] Indicador visual de sincronização em andamento
 - [x] Mensagem de confirmação: "Sincronização concluída"
 - [x] Tratamento de erros: tentar novamente em caso de falha
+
+**Fora desta versão:**
+
+- Recuperar os dados da loja num celular recém-instalado: o aparelho novo vem com a carga de exemplo, que colide com os cadastros da loja no servidor. É limitação declarada no [`app/README`](../app/README.md)
 
 **Regras de Negócio:**
 
@@ -909,14 +914,17 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** M  
 **Ciclo:** Semana 15 (09 a 13/11) — verificação  
 **Responsável:** Felipe  
-**Situação em 10/11/2026:** em andamento, faltam 4 critérios para o Ciclo 4
+**Situação em 01/12/2026:** concluída
 
 **Critérios de Aceite:**
 
-- [ ] Documento com casos de teste para R1-R14
-- [ ] Cada caso: pré-condições, passos, resultado esperado, resultado obtido
-- [ ] Testes executados em dispositivo físico
-- [ ] Defeitos identificados registrados e classificados por severidade
+- [x] Documento com casos de teste para R1-R14
+- [x] Cada caso: pré-condições, passos, resultado esperado, resultado obtido
+- [x] Defeitos identificados registrados e classificados por severidade
+
+**Fora desta versão:**
+
+- Testes executados em dispositivo físico: o roteiro foi executado em emulador, e o que ele não mostra está na seção 8 do [`08-testes.md`](08-testes.md)
 
 **Dependências:** Todas as funcionalidades implementadas
 
@@ -932,7 +940,7 @@ A Semana 15 (09 a 13/11) é de verificação: testes funcionais e sessões de us
 **Estimativa:** M  
 **Ciclo:** Semana 15 (09 a 13/11) — verificação  
 **Responsável:** Felipe  
-**Situação em 10/11/2026:** a fazer, faltam 5 critérios para o Ciclo 4
+**Situação em 01/12/2026:** a fazer; os 5 critérios dependem das sessões com usuários
 
 **Critérios de Aceite:**
 
@@ -1088,3 +1096,4 @@ Cada integrante versiona o próprio trabalho, com commits em seu nome e mensagen
 | 2.2    | 14/10/2026 | Sincronização (US25): conflito pela hora do servidor; saldo recalculado na consolidação, com alerta de divergência                                                 | Equipe StockEasy |
 | 2.3    | 05/11/2026 | Dependências de US21 e US22 entregues no Ciclo 3                                                                                                                    | Equipe StockEasy |
 | 2.4    | 10/11/2026 | Critérios de aceite conferidos no aplicativo: 125 marcados como atendidos (22 deles reescritos para o que o aplicativo faz), 20 previstos para o Ciclo 4 e 39 movidos para "Fora desta versão"; situação de cada história; link do quadro | Equipe StockEasy |
+| 2.5    | 01/12/2026 | Ciclo 4: dos 20 critérios previstos, 14 marcados como atendidos depois das mudanças de 27/11 e do roteiro de testes (2 deles reescritos, em US24 e US25), 1 movido para "Fora desta versão" (US28, dispositivo físico) e 5 ainda abertos, das sessões com usuários (US29); duas limitações acrescentadas em "Fora desta versão" (US04 e US25) | Equipe StockEasy |

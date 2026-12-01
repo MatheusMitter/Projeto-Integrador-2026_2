@@ -162,7 +162,7 @@ Verificação:
 cd app
 npm run verificar          # tipos e testes, em sequência
 npm run verificar-tipos    # compilação TypeScript em modo estrito
-npm test                   # 156 testes: 86 das regras, 31 do banco, 33 da sincronização e do serviço externo, 6 das notificações
+npm test                   # 164 testes: 88 das regras, 31 do banco, 39 da sincronização, da rede e do serviço externo, 6 das notificações
 ```
 
 Os testes importam `app/src/services/regras.ts` diretamente, e não uma cópia das funções: uma mudança de regra sem ajuste de teste quebra a suíte. Os testes de banco rodam serviços e repositórios de verdade num SQLite em memória, com o esquema e a carga inicial do aplicativo; detalhes em [`app/README.md`](app/README.md#verificação).

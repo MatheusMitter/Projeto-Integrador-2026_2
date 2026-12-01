@@ -60,7 +60,7 @@ As credenciais não são exibidas na interface nem pré-preenchidas no formulár
 ```bash
 npm run verificar          # tipos e testes, em sequência
 npm run verificar-tipos    # compilação TypeScript em modo estrito
-npm test                   # 156 testes: 86 das regras, 31 do banco, 33 da sincronização e do serviço externo, 6 das notificações
+npm test                   # 164 testes: 88 das regras, 31 do banco, 39 da sincronização, da rede e do serviço externo, 6 das notificações
 ```
 
 Os testes rodam em Node 22.18 ou superior, sem emulador.
@@ -195,7 +195,9 @@ Ainda não comprovado: o pacote instalável em aparelho físico (R14), previsto 
 
 **Um aparelho guarda uma loja só.** A loja do aparelho se liga à do servidor na primeira conta criada ou confirmada com internet, e conta de outra loja é recusada. Uma conta criada depois, num aparelho já ligado, fica só nele, como operador, até a administração de usuários na retaguarda. Por isso, no servidor, a movimentação feita por uma conta que só existe no aparelho fica no nome da conta que ligou o aparelho.
 
-**Recuperar os dados num celular novo ainda não é automático.** O que foi sincronizado fica guardado no servidor. Mas um celular recém-instalado já vem com a carga de exemplo, pendente de envio. Ao entrar com uma conta cuja loja já tem dados no servidor, esses exemplos colidem com os cadastros da loja (mesmo nome de categoria e mesmo código de barras), o servidor recusa o envio e a sincronização para antes de baixar os dados da loja. A correção prevista para o Ciclo 4: quando um aparelho novo se liga a uma loja que já tem dados no servidor, os dados do aparelho dão lugar aos da loja.
+**Recuperar os dados num celular novo ainda não é automático.** O que foi sincronizado fica guardado no servidor. Mas um celular recém-instalado já vem com a carga de exemplo, pendente de envio. Ao entrar com uma conta cuja loja já tem dados no servidor, esses exemplos colidem com os cadastros da loja (mesmo nome de categoria e mesmo código de barras), o servidor recusa o envio e a sincronização para antes de baixar os dados da loja. A correção desenhada (no primeiro acesso de um aparelho novo, os dados do aparelho dão lugar aos da loja) ficou fora desta versão: ela apaga dados do aparelho e pedia um ciclo próprio de testes. Os dados da loja seguem guardados no servidor.
+
+**A evolução do estoque considera os produtos ativos de hoje.** Em Relatórios, a série dos dias passados é calculada a partir dos produtos que estão ativos agora. Depois de desativar um produto que tinha saldo, os pontos antigos ficam menores do que eram; o valor de hoje está certo. Contar os desativados pediria guardar o valor do estoque dia a dia.
 
 **As contas da carga inicial não sincronizam.** Elas só existem no aparelho: entram sem rede, mas sincronizar pede uma conta criada com internet.
 

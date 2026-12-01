@@ -2,7 +2,7 @@
 
 **Projeto Integrador · ADS 2026/2 · PUC Goiás**
 **Equipe:** StockEasy · **Entrega:** N2 — 07 a 11/12/2026
-**Versão:** 1.1 — 27/11/2026
+**Versão:** 1.2 — 01/12/2026
 
 Atende ao item 3 da composição da N2 (Seção 8.2 do documento norteador) e à Seção 6.3: roteiro de testes funcionais com resultado esperado e resultado obtido, sessões de usabilidade e defeitos registrados com severidade e acompanhados até a correção ou a justificativa.
 
@@ -12,8 +12,8 @@ Atende ao item 3 da composição da N2 (Seção 8.2 do documento norteador) e à
 
 | Item | Valor |
 | --- | --- |
-| Versão testada | Ramo `feat/testes-e-relatorio-final`. CT-01 a CT-23: código do aplicativo no commit `8d86f6c`. CT-24 a CT-39: commit `b9a6172`, que já tem as cinco mudanças do Ciclo 4. CT-40 a CT-50: commit `b0d7c3b`, com as correções do D-13 e do D-14 (seção 4) |
-| Data da execução | 24/11/2026 (CT-01 a CT-23) e 27/11/2026 (CT-24 a CT-50) |
+| Versão testada | Ramo `feat/testes-e-relatorio-final`. CT-01 a CT-23: código do aplicativo no commit `8d86f6c`. CT-24 a CT-39: commit `b9a6172`, que já tem as cinco mudanças do Ciclo 4. CT-40 a CT-50: commit `b0d7c3b`, com as correções do D-13 e do D-14 (seção 4). Retestes e CT-51 a CT-55: commit `cf87949`, com as demais correções |
+| Data da execução | 24/11/2026 (CT-01 a CT-23), 27/11/2026 (CT-24 a CT-50) e 01/12/2026 (retestes e CT-51 a CT-55) |
 | Aparelho | Emulador Android (AVD `Capsula_API37`, Android 17, 1080 × 2400, 420 dpi), com o APK de release |
 | Servidor | Retaguarda publicada em homologação (`api/`, Spring Boot e PostgreSQL) |
 | Dados de partida | Carga de exemplo que o aplicativo cria na primeira abertura: 5 produtos, 3 fornecedores e duas contas |
@@ -45,15 +45,15 @@ Além dos fluxos, há dois grupos de casos: estados e acessibilidade (R10 e R11)
 | Requisito | Casos |
 | --- | --- |
 | R1 — Telas | CT-07 |
-| R2 — Autenticação e perfis | CT-01 a CT-06, CT-08 |
-| R3 — Cadastros completos | CT-12, CT-13, CT-22, CT-24, CT-25 a CT-29 |
+| R2 — Autenticação e perfis | CT-01 a CT-06, CT-08, CT-53 |
+| R3 — Cadastros completos | CT-12, CT-13, CT-22, CT-24, CT-25 a CT-29, CT-51 |
 | R4 — Regras de negócio não triviais | CT-08 a CT-11 (RN01), CT-30 (RN06), CT-31 e CT-33 (RN07), CT-24 e CT-27 (RN12), CT-26 (RN13) |
-| R5 — Persistência local | CT-40, CT-43 |
-| R6 — Persistência remota e sincronização | CT-01, CT-41, CT-42 |
+| R5 — Persistência local | CT-40, CT-43, CT-55 |
+| R6 — Persistência remota e sincronização | CT-01, CT-41, CT-42, CT-54 |
 | R7 — Serviço externo | CT-16, CT-17 |
 | R8 — Recurso nativo | CT-18, CT-19, CT-35, CT-36 |
-| R9 — Consulta e visão consolidada | CT-20, CT-21, CT-37, CT-38, CT-39 |
-| R10 — Tratamento de erros e estados | CT-13, CT-17, CT-44, CT-45 |
+| R9 — Consulta e visão consolidada | CT-20, CT-21, CT-37, CT-38, CT-39, CT-52 |
+| R10 — Tratamento de erros e estados | CT-13, CT-17, CT-44, CT-45, CT-51, CT-54, CT-55 |
 | R11 — Usabilidade e acessibilidade | CT-46, CT-47 |
 | R12 — Arquitetura em camadas | CT-48 |
 | R13 — Versionamento | CT-49 |
@@ -63,17 +63,19 @@ Além dos fluxos, há dois grupos de casos: estados e acessibilidade (R10 e R11)
 
 ## 3. Roteiro
 
-Cada caso traz o que ele cobre, a pré-condição e os passos, o resultado esperado e o resultado obtido. A situação é `Passou`, `Passou em parte`, quando um trecho do resultado esperado não pôde ser observado, `Falhou (D-nn)`, com o número do defeito da seção 4, ou `Não executado`, com o motivo.
+Cada caso traz o que ele cobre, a pré-condição e os passos, o resultado esperado e o resultado obtido. A situação é `Passou`, `Passou em parte`, quando um trecho do resultado esperado não pôde ser observado, `Falhou (D-nn)`, com o número do defeito da seção 4, ou `Não executado`, com o motivo. Quando o defeito foi corrigido, o resultado obtido ganha a linha do reteste e a situação passa a `Corrigido e retestado (D-nn)`.
 
-**Resumo da execução, em 27/11/2026**
+**Resumo da execução, em 01/12/2026**
 
 | Situação | Casos |
 | --- | --- |
-| Passou | 42 |
+| Passou | 47 |
 | Passou em parte | 2 (CT-38 e CT-44) |
-| Falhou | 4 (CT-46, CT-47, CT-48 e CT-49) |
+| Falhou, corrigido e retestado | 2 (CT-46 e CT-48) |
+| Falhou, com justificativa | 1 (CT-47) |
+| Falhou, sem correção por código | 1 (CT-49) |
 | Não executado | 2 (CT-19 e CT-36) |
-| Total | 50 |
+| Total | 55 |
 
 ### 3.1 FP1 — Primeiro uso e acesso
 
@@ -198,8 +200,8 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | --- | --- | --- | --- | --- | --- |
 | CT-44 | R10 | Carga inicial.<br>1. Em Produtos, buscar um nome que não existe.<br>2. Limpar a busca e tocar num filtro sem produtos.<br>3. Abrir Relatórios e observar a abertura. | A lista vazia explica por que está vazia, com textos diferentes para busca e para filtro. Enquanto os dados carregam, aparece o indicador com uma frase. | 27/11: a busca por "xyzabc" mostrou "Nenhum produto encontrado para "xyzabc"."; o filtro Vencendo, sem produtos, mostrou "Nenhum produto nesta situação.". O indicador de carregamento de Relatórios não foi observado: a tela abre em menos tempo que o intervalo entre duas capturas. | Passou em parte (ver a seção 8) |
 | CT-45 | R10 | Sessão da conta criada no CT-01.<br>1. Desligar a internet.<br>2. Em Ajustes, tocar em "Sincronizar agora". | O aplicativo não trava nem fecha: explica que não há conexão e que os registros continuam salvos no aparelho. | 27/11: sem internet, o toque em "Sincronizar agora" não travou nem fechou o aplicativo. Abaixo do cartão ficou "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar.". | Passou |
-| CT-46 | R11 | Fonte do aparelho no tamanho máximo.<br>1. Abrir Início, Produtos, Novo produto, Movimentar e Detalhes do produto. | Os textos aparecem inteiros, sem corte e sem um elemento por cima do outro, e os botões continuam alcançáveis. | 27/11, com a fonte em 2,0: Início, Produtos e Movimentar com os textos inteiros e os botões alcançáveis. Em Detalhes do produto, o preço de venda "22,00" quebrou em duas linhas, e o título do cabeçalho apareceu como "Detalhes do produ…". Em Novo produto, o campo Validade mostrou "DD/MM/AAA", sem a última letra. | Falhou (D-09) |
-| CT-47 | R11 | Fonte normal.<br>1. Em cada uma das 11 telas, listar os elementos tocáveis com o nome que o leitor de tela recebe e o tamanho da área de toque. | Todo elemento tocável tem nome e pelo menos 48 dp de altura e de largura. | 27/11: nas 11 telas (Entrar 6 elementos tocáveis, Criar conta 9, Recuperar senha 4, Início 7, Produtos 19, Novo produto 23, Detalhes do produto 10, Movimentar 16, Relatórios 17, Ajustes 13, Fornecedores 12), todos têm nome e 48 dp ou mais, vistos com a tela rolada até cada um ficar inteiro, menos um: o interruptor dentro da linha "Notificações", em Ajustes, com 46 × 27 dp e sem nome. O nome das abas começa por vírgula (D-02). | Falhou (D-10) |
+| CT-46 | R11 | Fonte do aparelho no tamanho máximo.<br>1. Abrir Início, Produtos, Novo produto, Movimentar e Detalhes do produto. | Os textos aparecem inteiros, sem corte e sem um elemento por cima do outro, e os botões continuam alcançáveis. | 27/11, com a fonte em 2,0: Início, Produtos e Movimentar com os textos inteiros e os botões alcançáveis. Em Detalhes do produto, o preço de venda "22,00" quebrou em duas linhas, e o título do cabeçalho apareceu como "Detalhes do produ…". Em Novo produto, o campo Validade mostrou "DD/MM/AAA", sem a última letra.<br>Reteste em 01/12: "22,00" numa linha só; Estoque mínimo e Validade um embaixo do outro, com "DD/MM/AAAA" inteiro. O título do cabeçalho segue cortado (justificado no D-09). | Corrigido e retestado (D-09) |
+| CT-47 | R11 | Fonte normal.<br>1. Em cada uma das 11 telas, listar os elementos tocáveis com o nome que o leitor de tela recebe e o tamanho da área de toque. | Todo elemento tocável tem nome e pelo menos 48 dp de altura e de largura. | 27/11: nas 11 telas (Entrar 6 elementos tocáveis, Criar conta 9, Recuperar senha 4, Início 7, Produtos 19, Novo produto 23, Detalhes do produto 10, Movimentar 16, Relatórios 17, Ajustes 13, Fornecedores 12), todos têm nome e 48 dp ou mais, vistos com a tela rolada até cada um ficar inteiro, menos um: o interruptor dentro da linha "Notificações", em Ajustes, com 46 × 27 dp e sem nome. O nome das abas começa por vírgula (D-02).<br>Reteste em 01/12: as abas chegam ao leitor de tela como "Início", "Produtos", "Movimentar", "Relatórios" e "Ajustes"; o interruptor segue como estava (justificado no D-10). | Falhou (D-10, justificado) |
 
 Evidências (o nome embaixo de cada captura é o do caso):
 
@@ -209,32 +211,33 @@ Evidências (o nome embaixo de cada captura é o do caso):
 
 | Caso | Cobre | Pré-condição e passos | Resultado esperado | Resultado obtido | Situação |
 | --- | --- | --- | --- | --- | --- |
-| CT-48 | R12 | Código do ramo testado.<br>1. Listar, nas telas (`app/src/screens`), as importações de repositórios e de banco.<br>2. Listar, nos serviços, as importações de telas. | As telas falam só com os serviços, e os serviços não conhecem as telas: três camadas com dependência em sentido único, como o [`03-arquitetura.md`](03-arquitetura.md) descreve. | 27/11, commit `b0d7c3b`: nenhuma tela importa repositório ou banco; nenhum repositório importa serviço ou tela. Nos serviços, uma importação: `notificacoesService.ts` usa o tipo `FiltroProdutos`, de `navigation/rotas.ts`. | Falhou (D-11) |
+| CT-48 | R12 | Código do ramo testado.<br>1. Listar, nas telas (`app/src/screens`), as importações de repositórios e de banco.<br>2. Listar, nos serviços, as importações de telas. | As telas falam só com os serviços, e os serviços não conhecem as telas: três camadas com dependência em sentido único, como o [`03-arquitetura.md`](03-arquitetura.md) descreve. | 27/11, commit `b0d7c3b`: nenhuma tela importa repositório ou banco; nenhum repositório importa serviço ou tela. Nos serviços, uma importação: `notificacoesService.ts` usa o tipo `FiltroProdutos`, de `navigation/rotas.ts`.<br>Reteste em 01/12, commit `cf87949`: nenhum serviço importa da navegação, das telas ou dos componentes. | Corrigido e retestado (D-11) |
 | CT-49 | R13 | Repositório no GitHub.<br>1. Contar os commits por autor no ramo principal.<br>2. Ver a distribuição dos commits pelas semanas e a integração por pull request. | Histórico com commits ao longo dos ciclos, mensagens descritivas e integração por pull request revisado, distribuído entre os integrantes. | 27/11, ramo principal no GitHub: 76 commits em cinco semanas (12, 8, 27, 27 e 2), com mensagens descritivas; 4 pull requests com merge, os dois de 10/11 com uma revisão cada. Todos os commits são de um integrante só. | Falhou (ver a seção 8) |
 | CT-50 | R14 | Ramo testado.<br>1. Gerar o APK de release assinado.<br>2. Instalar num aparelho sem o ambiente de desenvolvimento e abrir. | O APK é gerado e assinado, instala e abre na tela Entrar. | 27/11: APK de release do commit `b0d7c3b`, arquitetura arm64-v8a, assinado com a chave do projeto (CN=StockEasy, O=PUC Goias; conferido com `apksigner verify`), instalado no emulador e aberto na tela Entrar. Em celular físico não foi executado (seção 8). | Passou |
+
+### 3.11 Mudanças do Ciclo 4
+
+Um caso para cada mudança que entrou no aplicativo em 27/11 e fechou critério do [`05-backlog.md`](05-backlog.md).
+
+| Caso | Cobre | Pré-condição e passos | Resultado esperado | Resultado obtido | Situação |
+| --- | --- | --- | --- | --- | --- |
+| CT-51 | R3 · R10 | Sessão do Proprietário.<br>1. Cadastrar um produto.<br>2. Editar o produto e salvar.<br>3. Desativar o produto.<br>4. Em Fornecedores, cadastrar um fornecedor e depois editar. | Depois de cada passo, a tela mostra a confirmação do que foi feito. | 01/12: "Produto cadastrado com sucesso", "Produto atualizado com sucesso", "Produto desativado com sucesso", "Fornecedor cadastrado com sucesso" e "Fornecedor atualizado com sucesso". Em 27/11 foi visto também que o aviso some ao sair da tela e voltar. | Passou |
+| CT-52 | R9 | Pelo menos uma venda registrada.<br>1. Em Relatórios, Mais vendidos, tocar no primeiro produto. | Abrem os detalhes desse produto. | 01/12: o toque em "Refrigerante Cola 2L: 5 unidades vendidas, 1º lugar" abriu Detalhes do produto, com o Refrigerante Cola 2L. | Passou |
+| CT-53 | R2 · R11 | 1. Em Entrar, digitar a senha e tocar no olho.<br>2. Em Criar conta, digitar a senha e tocar no olho do primeiro campo. | A senha começa oculta. O toque mostra a senha, e o botão passa a se chamar "Ocultar senha". Cada campo tem o seu olho. | 01/12: em Entrar, "••••••••" com "Mostrar senha" e, depois do toque, "loja1234" com "Ocultar senha". Em Criar conta, o primeiro campo mostrou a senha com "Ocultar senha", e o segundo seguiu com "Mostrar senha". | Passou |
+| CT-54 | R6 · R10 | Conta criada com internet; Ajustes aberta.<br>1. Mandar o aplicativo para o segundo plano e voltar. | Sem toque, o botão mostra o indicador e "Sincronizando..." e, ao terminar, aparece o aviso com o resultado. | 01/12: o botão ficou em "Sincronizando..." enquanto o servidor acordava e, ao terminar, apareceu "Sincronização concluída. 1 enviado e 1 recebido.". Em 27/11 o mesmo foi visto ao religar a internet. | Passou |
+| CT-55 | R5 · R10 | Conta criada com internet.<br>1. Desligar a internet do aparelho.<br>2. Abrir Início, Produtos e Ajustes.<br>3. Religar a internet. | Sem internet, o cabeçalho mostra o ícone com o nome "Sem internet", e o Início e Ajustes mostram o aviso. Com a internet de volta, os dois somem. | 01/12: ícone "Sem internet" em Início, Produtos e Ajustes, e o aviso "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar." no Início e em Ajustes. O passo 3 foi visto em 27/11, nas cinco abas; em 01/12 a rede do emulador não se refez depois de religada, e o emulador foi reiniciado. | Passou |
+
+Evidências:
+
+![Capturas dos casos CT-51 a CT-54: confirmações, toque nos mais vendidos, olho da senha e sincronização em andamento](testes/ciclo4.jpg)
+
+![Capturas do CT-55 e dos retestes de 01/12: sem internet, mensagens corrigidas, contagem com filtro e fonte no máximo](testes/reteste.jpg)
 
 ---
 
 ## 4. Defeitos
 
-Catorze defeitos saíram da execução do roteiro: nenhum Bloqueante, nenhum Alto, 2 Médios e 12 Baixos. Dois já estão corrigidos e retestados; os outros doze seguem abertos, com a proposta de desfecho na coluna "Correção ou justificativa", e entram na fila de correções depois do congelamento de 27/11.
-
-| Defeito | Severidade | Origem | Descrição e como reproduzir | Situação | Correção ou justificativa | Reteste |
-| --- | --- | --- | --- | --- | --- | --- |
-| D-01 | Baixa | CT-15, CT-26 | Mensagens ao usuário trazem o código interno da regra: "(RN04)" no código de barras repetido, "Regra RN13." ao bloquear a exclusão do fornecedor, "(RN13)" no aviso da tela Fornecedores e "(RN01)" no texto de Ajustes sobre os perfis. | Aberto | Proposta: tirar o código das mensagens | — |
-| D-02 | Baixa | CT-47 | Para o leitor de tela, o nome das cinco abas começa por vírgula (", Início"). | Aberto | Proposta: corrigir o nome | — |
-| D-03 | Baixa | CT-24, CT-26, CT-33, CT-39 | Plural errado com 1: "Novo saldo: 1 unidades", "1 produtos" nos cartões do Início (nome lido pelo leitor de tela), "1 un. vendidas", "há 1 dias"; e "3 produto(s)" na mensagem do fornecedor. | Aberto | Proposta: corrigir os textos | — |
-| D-04 | Baixa | CT-33, CT-44 | Em Produtos, com um filtro escolhido, a linha acima da lista continua mostrando o total ("8 itens" com 1 produto na lista). Com a busca, ela acompanha. | Aberto | Proposta: mostrar a quantidade da lista | — |
-| D-05 | Baixa | CT-30 | Em Movimentar, o aviso de sucesso da movimentação anterior continua na tela depois de trocar de produto. | Aberto | Proposta: tirar o aviso ao trocar de produto ou de tipo | — |
-| D-06 | Baixa | CT-25 | O telefone do fornecedor fica como foi digitado ("6232221111"), sem o formato do exemplo "(62) 3333-4444". | Aberto | Proposta: justificar (o campo aceita qualquer formato) | — |
-| D-07 | Baixa | CT-27 | Depois de excluir um fornecedor, a tela não mostra confirmação; o cadastro e a edição mostram. | Aberto | Proposta: mostrar "Fornecedor excluído com sucesso" | — |
-| D-08 | Baixa | Conferência do toque nos mais vendidos, 27/11 | Nos detalhes abertos a partir de Relatórios, o botão voltar leva à lista de Produtos, não a Relatórios. | Aberto | Proposta: justificar (comportamento padrão das abas) | — |
-| D-09 | Média | CT-46 | Com a fonte do aparelho no máximo: em Detalhes do produto, o preço de venda com cinco caracteres quebra em duas linhas, e o título do cabeçalho é cortado; em Novo produto, o campo Validade corta a última letra. | Aberto | Proposta: corrigir o preço e o campo; justificar o título, que é do cabeçalho do Android | — |
-| D-10 | Baixa | CT-47 | Em Ajustes, o interruptor de Notificações é tocável por si, com 46 × 27 dp e sem nome. A linha inteira é o controle, tem nome e mais de 48 dp. | Aberto | Proposta: deixar só a linha tocável | — |
-| D-11 | Baixa | CT-48 | `notificacoesService.ts` importa o tipo `FiltroProdutos` de `navigation/rotas.ts`: um serviço depende de um arquivo da navegação. | Aberto | Proposta: mover o tipo para `domain/tipos.ts` | — |
-| D-12 | Baixa | CT-39 | Em Relatórios, Evolução, os valores dos dias passados não contam o produto que foi desativado depois: o ponto de 26/11 mostrou R$ 1.181,20, e o Início mostrava R$ 1.184,20 antes da desativação. A consulta soma só os produtos ativos (`app/src/repositories/relatorioRepository.ts`). | Aberto | Proposta: justificar, como limitação declarada | — |
-| D-13 | Média | CT-42, 27/11 | Com a rede ligada, o aplicativo pedia uma sincronização a cada aviso de mudança de sinal do Android: com a tela Ajustes parada, pelo menos 6 em 129 segundos. | Corrigido | `fix(sincronizacao): sincroniza quando a internet volta, nao a cada aviso de sinal` (`f37d70c`), com quatro testes novos | 27/11: nenhuma em 50 segundos; CT-40 e CT-41 passaram |
-| D-14 | Baixa | CT-41, 27/11 | O aviso de resultado da sincronização ficava em Ajustes depois de sair da tela e voltar, mesmo com sincronizações mais novas no meio. | Corrigido | `fix(ajustes): o resultado da sincronizacao sai ao sair da tela` (`b0d7c3b`) | 27/11: CT-41 e CT-42 passaram |
+Catorze defeitos saíram da execução do roteiro: nenhum Bloqueante, nenhum Alto, 2 Médios e 12 Baixos. Dez estão corrigidos e retestados. Quatro estão justificados (D-06, D-08, D-10 e D-12), e um ponto do D-09 também; as justificativas estão embaixo da tabela.
 
 Escala de severidade:
 
@@ -244,6 +247,31 @@ Escala de severidade:
 | Alta | O fluxo termina, mas com resultado errado, regra de negócio violada ou sem saída clara para o usuário |
 | Média | Atrapalha (mensagem confusa, passo a mais, estado sem indicação), com contorno simples |
 | Baixa | Texto ou aparência, sem efeito no uso |
+
+| Defeito | Severidade | Origem | Descrição e como reproduzir | Situação | Correção ou justificativa | Reteste |
+| --- | --- | --- | --- | --- | --- | --- |
+| D-01 | Baixa | CT-15, CT-26 | Mensagens ao usuário traziam o código interno da regra: "(RN04)" no código de barras repetido, "Regra RN13." ao bloquear a exclusão do fornecedor, "(RN13)" no aviso da tela Fornecedores e "(RN01)" no texto de Ajustes sobre os perfis. | Corrigido | `fix(textos): mensagens sem o codigo da regra e com singular e plural certos` (`4aaa603`) | 01/12: "Já existe um produto com este código de barras."; "Não é possível excluir: 3 produtos ainda estão vinculados a este fornecedor…"; Ajustes e Fornecedores sem código |
+| D-02 | Baixa | CT-47 | Para o leitor de tela, o nome das cinco abas começava por vírgula (", Início"). | Corrigido | `fix(navegacao): nome das abas sem virgula para o leitor de tela` (`eee8780`) | 01/12: "Início", "Produtos", "Movimentar", "Relatórios" e "Ajustes" |
+| D-03 | Baixa | CT-24, CT-26, CT-33, CT-39 | Plural errado com 1: "Novo saldo: 1 unidades", "1 produtos" nos cartões do Início (nome lido pelo leitor de tela), "1 un. vendidas", "há 1 dias"; e "3 produto(s)" na mensagem do fornecedor. | Corrigido | O mesmo commit do D-01 (`4aaa603`), com a função `contar` e teste | 01/12: "1 produto" nos cartões; "Depois: 1 unidade"; "Novo saldo: 1 unidade". O "1 un. vendida" não pôde ser visto: nenhum dos cinco mais vendidos tinha 1 |
+| D-04 | Baixa | CT-33, CT-44 | Em Produtos, com um filtro escolhido, a linha acima da lista continuava mostrando o total ("8 itens" com 1 produto na lista). | Corrigido | `fix(produtos): a linha de itens acompanha o filtro escolhido` (`94fc4f4`) | 01/12: "1 item" com o filtro Críticos e "8 itens" sem filtro |
+| D-05 | Baixa | CT-30 | Em Movimentar, o aviso de sucesso da movimentação anterior continuava na tela depois de trocar de produto. | Corrigido | `fix(movimentar): a confirmacao anterior sai ao trocar de produto ou de tipo` (`95238ba`) | 01/12: o aviso saiu ao escolher outro produto |
+| D-06 | Baixa | CT-25 | O telefone do fornecedor fica como foi digitado ("6232221111"), sem o formato do exemplo "(62) 3333-4444". | Justificado | Ver a justificativa J1 | — |
+| D-07 | Baixa | CT-27 | Depois de excluir um fornecedor, a tela não mostrava confirmação; o cadastro e a edição mostravam. | Corrigido | `fix(fornecedores): confirma na tela a exclusao` (`e58be84`) | 01/12: "Fornecedor excluído com sucesso" |
+| D-08 | Baixa | CT-52 | Nos detalhes abertos a partir de Relatórios, o botão voltar leva à lista de Produtos, não a Relatórios. | Justificado | Ver a justificativa J2 | — |
+| D-09 | Média | CT-46 | Com a fonte do aparelho no máximo: em Detalhes do produto, o preço de venda com cinco caracteres quebrava em duas linhas, e o título do cabeçalho é cortado; em Novo produto, o campo Validade cortava a última letra. | Corrigido, com um ponto justificado | `fix(acessibilidade): preco e validade inteiros com a letra do aparelho no maximo` (`2b03d36`). O título cortado: ver a justificativa J3 | 01/12: "22,00" numa linha; "DD/MM/AAAA" inteiro |
+| D-10 | Baixa | CT-47 | Em Ajustes, o interruptor de Notificações é tocável por si, com 46 × 27 dp e sem nome. | Justificado | Ver a justificativa J4 | — |
+| D-11 | Baixa | CT-48 | `notificacoesService.ts` importava o tipo `FiltroProdutos` de `navigation/rotas.ts`: um serviço dependia de um arquivo da navegação. | Corrigido | `refactor(tipos): o filtro de produtos sai da navegacao e vai para o dominio` (`cf87949`) | 01/12: nenhum serviço importa da navegação |
+| D-12 | Baixa | CT-39 | Em Relatórios, Evolução, os valores dos dias passados não contam o produto que foi desativado depois: o ponto de 26/11 mostrou R$ 1.181,20, e o Início mostrava R$ 1.184,20 antes da desativação. A consulta soma só os produtos ativos (`app/src/repositories/relatorioRepository.ts`). | Justificado | Ver a justificativa J5 | — |
+| D-13 | Média | CT-42, 27/11 | Com a rede ligada, o aplicativo pedia uma sincronização a cada aviso de mudança de sinal do Android: com a tela Ajustes parada, pelo menos 6 em 129 segundos. | Corrigido | `fix(sincronizacao): sincroniza quando a internet volta, nao a cada aviso de sinal` (`f37d70c`), com quatro testes novos | 27/11: nenhuma em 50 segundos; CT-40 e CT-41 passaram |
+| D-14 | Baixa | CT-41, 27/11 | O aviso de resultado da sincronização ficava em Ajustes depois de sair da tela e voltar, mesmo com sincronizações mais novas no meio. | Corrigido | `fix(ajustes): o resultado da sincronizacao sai ao sair da tela` (`b0d7c3b`) | 27/11: CT-41 e CT-42 passaram |
+
+**Justificativas**, registradas em 01/12/2026:
+
+- **J1 (D-06), telefone sem formato.** Motivo: o campo aceita telefone fixo, celular e ramal, e uma máscara única erraria parte deles. Impacto: só aparência; o número fica como a pessoa digitou. Contorno: digitar já com o formato desejado.
+- **J2 (D-08), voltar dos detalhes abertos em Relatórios.** Motivo: os detalhes pertencem à aba Produtos, e o voltar segue a pilha dessa aba, que é o comportamento padrão da navegação por abas. Impacto: um toque a mais para voltar a Relatórios. Contorno: tocar na aba Relatórios, que continua onde estava.
+- **J3 (D-09), título "Detalhes do produto" cortado com a fonte no máximo.** Motivo: o cabeçalho é o do Android, que corta o título com reticências quando ele não cabe. Impacto: o título aparece como "Detalhes do produ…"; o nome do produto vem inteiro logo abaixo. Contorno: nenhum necessário.
+- **J4 (D-10), interruptor de Notificações.** Motivo: o controle é a linha inteira, que tem mais de 48 dp, o nome "Notificações" e o papel de interruptor; o interruptor desenhado dentro dela está marcado para o leitor de tela ignorar e, tocado, faz o mesmo que a linha. Impacto: nenhum no uso por toque. Fica para conferir com o leitor de tela ligado (seção 6).
+- **J5 (D-12), evolução sem o produto desativado.** Motivo: a série é calculada a partir dos produtos ativos de hoje; contar os desativados pediria guardar o valor do estoque dia a dia. Impacto: depois de desativar um produto com saldo, os pontos passados ficam menores do que eram; o valor de hoje, que é o que o comerciante usa, está certo. Fica declarado como limitação no [`app/README`](../app/README.md).
 
 ---
 
@@ -261,11 +289,11 @@ A preencher quando as fichas voltarem.
 
 ## 7. Testes automatizados
 
-Além do roteiro manual, o aplicativo tem testes automatizados que rodam sem emulador. Em 27/11/2026, no commit `b0d7c3b`, `npm test` executou 162 testes, todos passando.
+Além do roteiro manual, o aplicativo tem testes automatizados que rodam sem emulador. Em 01/12/2026, no commit `cf87949`, `npm test` executou 164 testes, todos passando.
 
 | Grupo | Arquivos | Testes |
 | --- | --- | --- |
-| Regras de negócio | `regras.test.mjs` | 86 |
+| Regras de negócio | `regras.test.mjs` | 88 |
 | Banco local (serviços, repositórios e migrações) | `cadastro`, `estoque`, `migracao`, `produto` e `relatorio` | 31 |
 | Sincronização, rede e serviço externo | `autenticacao-remota`, `sincronizacao`, `rede` e `produto-externo` | 39 |
 | Notificações | `notificacoes.test.mjs` | 6 |
@@ -294,3 +322,4 @@ O roteiro foi executado num emulador, com os toques dados por comando e o result
 | --- | --- | --- | --- |
 | 1.0 | 24/11/2026 | Roteiro de testes funcionais com a cobertura de R1 a R14, antes da execução | Equipe StockEasy |
 | 1.1 | 27/11/2026 | Resultado dos 50 casos, com as capturas; 14 defeitos registrados com severidade, 2 deles corrigidos e retestados; limites da verificação; testes automatizados em 162 | Equipe StockEasy |
+| 1.2 | 01/12/2026 | Dez defeitos corrigidos e retestados e quatro justificados; cinco casos novos, um para cada mudança do Ciclo 4 (CT-51 a CT-55); testes automatizados em 164 | Equipe StockEasy |
