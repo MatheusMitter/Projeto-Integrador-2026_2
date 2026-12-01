@@ -89,8 +89,7 @@ Cada caso traz o que ele cobre, a pré-condição e os passos, o resultado esper
 | CT-06 | R2 · RF05 · FP1 | Tela Entrar.<br>1. Tocar em "Esqueci a senha".<br>2. Informar um e-mail sem "@" e tocar em "Enviar link".<br>3. Corrigir o e-mail e tocar em "Enviar link". | No passo 2, recusa e pede um e-mail válido. No passo 3, informa que o envio do link ainda não existe e que nenhum e-mail foi enviado, como o [`app/README`](../app/README.md) declara. | 24/11: no passo 2, "Informe um e-mail válido."; no passo 3, "O envio do link por e-mail ainda não existe nesta versão do aplicativo. Nenhum e-mail foi enviado." | Passou |
 | CT-07 | R1 · FP1 | Sessão do Proprietário.<br>1. Abrir, uma a uma: Entrar, Criar conta, Recuperar senha, Início, Produtos, Novo produto, Detalhes do produto, Movimentar, Relatórios, Ajustes e Fornecedores. | As 11 telas abrem, cada uma com o seu título, e dá para voltar de todas. | 24/11: as 11 telas abriram com os títulos Entrar, Criar conta, Recuperar senha, Início, Produtos, Novo produto, Detalhes do produto, Movimentar, Relatórios, Ajustes e Fornecedores; o voltar funcionou em todas. | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-01 a CT-07: primeiro uso e acesso](testes/fp1.jpg)
 
 ### 3.2 FP2 — Perfis e permissões
@@ -102,8 +101,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-10 | R4 · RN01 · FP2 | Sessão do Operador.<br>1. Em Produtos, tocar em "Cadastrar produto".<br>2. Preencher os campos e salvar. | O formulário não tem o campo de custo. O produto é salvo e aparece na lista. | 24/11: formulário sem o campo de custo, com a frase "O preço de custo é informado pelo proprietário."; "Produto do operador" salvo, e a lista passou a 6 itens. | Passou |
 | CT-11 | R4 · RN01 · FP2 | Sessão do Operador.<br>1. Abrir Relatórios e passar pelas três visões.<br>2. Abrir Ajustes e "Gerenciar fornecedores". | Os relatórios não mostram valores em reais. Os fornecedores aparecem só para consulta, sem criar, editar ou excluir. | 24/11: as três visões sem valor em reais (Evolução mostrou "Unidades em estoque hoje: 170 un"); em Fornecedores, só a lista, sem botão de cadastrar, e o toque num fornecedor não abriu a edição. | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-08 a CT-11: perfis e permissões](testes/fp2.jpg)
 
 ### 3.3 FP3 — Manter produtos
@@ -124,8 +122,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-23 | R3 · RN10 · RF12 · RF13 · FP3 | Sessão do Proprietário; produto com custo 1,20 e venda 2,50.<br>1. Abrir os detalhes do produto. | Aparecem os dados do produto, a margem em reais e em percentual (1,30 e 52,0%) e as movimentações recentes. | 24/11: custo R$ 1,20, venda R$ 2,50, margem R$ 1,30 (52,0%) e a entrada inicial nas movimentações. | Passou |
 | CT-24 | R3 · R4 · RN12 · RF11 · FP3 | Produto com pelo menos uma venda no período.<br>1. Nos detalhes, tocar em "Desativar produto" e confirmar.<br>2. Procurar o produto em Produtos e em Movimentar.<br>3. Abrir Relatórios, Mais vendidos. | O produto sai da lista e da escolha de Movimentar, e a venda dele continua contando nos relatórios: o registro não é apagado. | 27/11: depois de vender 1 unidade de "Produto editado" e desativá-lo, a lista passou de 9 para 8 itens, sem ele; a escolha de produto de Movimentar não o mostra; Relatórios, Mais vendidos, continua com "Produto editado, 1 un. vendidas". | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-12 a CT-18: cadastro de produto](testes/fp3a.jpg)
 
 ![Capturas dos casos CT-20 a CT-24: busca, filtros, edição, detalhes e desativação](testes/fp3b.jpg)
@@ -138,8 +135,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-26 | R3 · R4 · RN13 · RF15 · RF16 · FP4 | Carga inicial.<br>1. Abrir um fornecedor que a lista mostra com produtos vinculados.<br>2. Tocar em "Excluir fornecedor". | A exclusão é bloqueada, e a mensagem diz quantos produtos impedem a operação. | 27/11: em "Distribuidora ABC Ltda", com 3 produtos, depois de confirmar a exclusão apareceu "Não é possível excluir: 3 produto(s) ainda estão vinculados a este fornecedor. Reatribua ou desative esses produtos antes de excluí-lo. Regra RN13.", e o fornecedor continuou na lista. | Passou |
 | CT-27 | R3 · R4 · RN12 · RF16 · FP4 | Carga inicial.<br>1. Abrir um fornecedor com 0 produtos.<br>2. Tocar em "Excluir fornecedor" e confirmar. | O fornecedor sai da lista e deixa de aparecer no cadastro de produto. | 27/11: "Fornecedor Teste B1", com 0 produtos, saiu da lista depois da confirmação, e o cadastro de produto passou a oferecer só Sem fornecedor, Atacadão Central, Comercial XYZ, Distribuidora ABC Ltda e Fornecedor CT25. A tela não confirma a exclusão (D-07). | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-25 a CT-27: fornecedores](testes/fp4.jpg)
 
 ### 3.5 FP5 — Registrar entrada e saída
@@ -152,8 +148,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-31 | R4 · RN07 · FP5 | Carga inicial; Refrigerante Cola 2L com 25 unidades e mínimo 20.<br>1. Em Movimentar, Saída, escolher o produto.<br>2. Quantidade 5, motivo "Venda".<br>3. Ler a previsão e registrar. | Antes de confirmar, a previsão avisa que o estoque fica no mínimo. Depois, o produto aparece como Crítico na lista. | 27/11: com quantidade 5, a previsão mostrou "Depois: 20 unidades (estoque crítico)" e "Atenção: o produto ficará com 20 unidades, no limite do estoque mínimo.". Depois do registro, o Refrigerante apareceu como Crítico na lista, e o filtro Críticos passou a 1. | Passou |
 | CT-32 | R4 · RN05 · FP5 | Depois de uma entrada e de uma saída no mesmo produto.<br>1. Abrir os detalhes do produto.<br>2. Ler as movimentações. | Cada registro mostra o tipo, o motivo, a data e a hora, quem registrou, a quantidade e o saldo resultante. | 27/11: nos detalhes do Feijão Preto 1kg: "Saída, Venda, 2 unidades, 27/11/2026 às 17:48, por Teste Roteiro. Saldo após: 38." e "Entrada, Compra de fornecedor, 10 unidades, 27/11/2026 às 17:48, por Teste Roteiro. Saldo após: 40.". | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-28 a CT-32: entrada e saída](testes/fp5.jpg)
 
 ### 3.6 FP6 — Responder a alerta
@@ -165,8 +160,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-35 | R8 · RF27 · FP6 | Carga inicial.<br>1. Em Ajustes, ligar "Notificações" e permitir quando o Android perguntar.<br>2. Registrar a saída do CT-31.<br>3. Abrir a barra de notificações e tocar na notificação. | Chega a notificação de estoque crítico com o nome do produto, e o toque abre a lista de produtos filtrada em Críticos. | 27/11: o Android pediu a permissão, que foi dada. A saída de 5 unidades do Sabonete 90g (saldo 15, mínimo 15) gerou a notificação "Estoque crítico: Sabonete 90g ficou com estoque crítico: 15 unidades, mínimo 15.". O toque abriu Produtos em Críticos, só com o Sabonete. O produto usado foi o Sabonete, não o do CT-31, que já tinha saído do mínimo. | Passou |
 | CT-36 | R8 · RF27 · FP6 | Notificações ligadas; produto dentro do prazo de vencimento.<br>1. Esperar o horário do resumo diário (9h). | Chega a notificação com o resumo dos produtos perto do vencimento. | — | Não executado (depende do horário das 9h; ver a seção 8) |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-33 a CT-35: alertas e notificação](testes/fp6.jpg)
 
 ### 3.7 FP7 — Consultar desempenho
@@ -177,8 +171,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-38 | R9 · RF33 · RF34 · FP7 | Pelo menos uma venda registrada.<br>1. Abrir Relatórios, Mais vendidos, e trocar o período entre 7, 30 e 90 dias.<br>2. Abrir Baixo giro. | Mais vendidos lista os produtos com saída no período, do maior para o menor. Baixo giro lista os produtos parados, com o tempo desde a última saída. | 27/11: Mais vendidos, em 7, 30 e 90 dias: Refrigerante Cola 2L (5), Sabonete 90g (5), Arroz Tipo 1 5kg (2), Feijão Preto 1kg (2) e Produto editado (1), do maior para o menor. As vendas são todas de 27/11, então os três períodos mostram a mesma lista. Baixo giro mostrou "Nenhum produto com estoque está parado há mais de 7 dias." (e o mesmo com 30 e 90): nenhum produto do emulador tem mais de 3 dias, então a lista com produtos parados não pôde ser vista. | Passou em parte (ver a seção 8) |
 | CT-39 | R9 · FP7 | Sessão do Proprietário.<br>1. Em Relatórios, abrir Evolução.<br>2. Tocar em "Compartilhar relatório". | Evolução mostra o valor do estoque ao longo do período. O compartilhamento abre a folha do Android, com o texto do relatório. | 27/11: Evolução mostrou "Valor do estoque hoje: R$ 1.201,20" e seis pontos nos últimos 7 dias, de R$ 0,00 (antes da instalação) a R$ 1.201,20. "Compartilhar relatório" abriu a folha do Android com o texto "StockEasy — relatório dos últimos 7 dias", os mais vendidos, o baixo giro e o estoque de hoje. O ponto de um dia atrás não conta um produto desativado depois (D-12). | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-37 a CT-39: Início e relatórios](testes/fp7.jpg)
 
 ### 3.8 FP8 — Usar sem internet e sincronizar
@@ -190,8 +183,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-42 | R6 · RF40 · FP8 | Sessão da conta criada no CT-01; internet ligada.<br>1. Em Ajustes, tocar em "Sincronizar agora". | O botão mostra que está sincronizando e, ao terminar, aparece o aviso com o resultado. | 27/11: logo depois do toque, o botão mostrou o indicador e "Sincronizando..."; ao terminar, "Sincronização concluída. Tudo já estava em dia.". | Passou |
 | CT-43 | R5 · R2 · FP8 | Conta que já entrou neste aparelho; sessão encerrada.<br>1. Desligar a internet.<br>2. Entrar com o e-mail e a senha. | O acesso funciona sem internet, e os dados do aparelho aparecem. | 27/11: com a internet desligada, a conta entrou, e o Início mostrou "Olá, Teste · Proprietário" e o valor do estoque (R$ 1.184,40). | Passou |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-40 a CT-45: uso sem internet e sincronização](testes/fp8.jpg)
 
 ### 3.9 Estados e acessibilidade
@@ -203,8 +195,7 @@ Evidências (o nome embaixo de cada captura é o do caso):
 | CT-46 | R11 | Fonte do aparelho no tamanho máximo.<br>1. Abrir Início, Produtos, Novo produto, Movimentar e Detalhes do produto. | Os textos aparecem inteiros, sem corte e sem um elemento por cima do outro, e os botões continuam alcançáveis. | 27/11, com a fonte em 2,0: Início, Produtos e Movimentar com os textos inteiros e os botões alcançáveis. Em Detalhes do produto, o preço de venda "22,00" quebrou em duas linhas, e o título do cabeçalho apareceu como "Detalhes do produ…". Em Novo produto, o campo Validade mostrou "DD/MM/AAA", sem a última letra.<br>Reteste em 01/12: "22,00" numa linha só; Estoque mínimo e Validade um embaixo do outro, com "DD/MM/AAAA" inteiro. O título do cabeçalho segue cortado (justificado no D-09). | Corrigido e retestado (D-09) |
 | CT-47 | R11 | Fonte normal.<br>1. Em cada uma das 11 telas, listar os elementos tocáveis com o nome que o leitor de tela recebe e o tamanho da área de toque. | Todo elemento tocável tem nome e pelo menos 48 dp de altura e de largura. | 27/11: nas 11 telas (Entrar 6 elementos tocáveis, Criar conta 9, Recuperar senha 4, Início 7, Produtos 19, Novo produto 23, Detalhes do produto 10, Movimentar 16, Relatórios 17, Ajustes 13, Fornecedores 12), todos têm nome e 48 dp ou mais, vistos com a tela rolada até cada um ficar inteiro, menos um: o interruptor dentro da linha "Notificações", em Ajustes, com 46 × 27 dp e sem nome. O nome das abas começa por vírgula (D-02).<br>Reteste em 01/12: as abas chegam ao leitor de tela como "Início", "Produtos", "Movimentar", "Relatórios" e "Ajustes"; o interruptor segue como estava (justificado no D-10). | Falhou (D-10, justificado) |
 
-Evidências (o nome embaixo de cada captura é o do caso):
-
+Evidências (o nome embaixo de cada captura é o do caso):  
 ![Capturas dos casos CT-44, CT-46 e CT-47: listas vazias, fonte no máximo e a tela Criar conta](testes/estados.jpg)
 
 ### 3.10 Verificações por inspeção
@@ -227,8 +218,7 @@ Um caso para cada mudança que entrou no aplicativo em 27/11 e fechou critério 
 | CT-54 | R6 · R10 | Conta criada com internet; Ajustes aberta.<br>1. Mandar o aplicativo para o segundo plano e voltar. | Sem toque, o botão mostra o indicador e "Sincronizando..." e, ao terminar, aparece o aviso com o resultado. | 01/12: o botão ficou em "Sincronizando..." enquanto o servidor acordava e, ao terminar, apareceu "Sincronização concluída. 1 enviado e 1 recebido.". Em 27/11 o mesmo foi visto ao religar a internet. | Passou |
 | CT-55 | R5 · R10 | Conta criada com internet.<br>1. Desligar a internet do aparelho.<br>2. Abrir Início, Produtos e Ajustes.<br>3. Religar a internet. | Sem internet, o cabeçalho mostra o ícone com o nome "Sem internet", e o Início e Ajustes mostram o aviso. Com a internet de volta, os dois somem. | 01/12: ícone "Sem internet" em Início, Produtos e Ajustes, e o aviso "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar." no Início e em Ajustes. O passo 3 foi visto em 27/11, nas cinco abas; em 01/12 a rede do emulador não se refez depois de religada, e o emulador foi reiniciado. | Passou |
 
-Evidências:
-
+Evidências:  
 ![Capturas dos casos CT-51 a CT-54: confirmações, toque nos mais vendidos, olho da senha e sincronização em andamento](testes/ciclo4.jpg)
 
 ![Capturas do CT-55 e dos retestes de 01/12: sem internet, mensagens corrigidas, contagem com filtro, fonte no máximo e detalhes do produto certo](testes/reteste.jpg)
@@ -237,9 +227,7 @@ Evidências:
 
 ## 4. Defeitos
 
-São 17 defeitos: 14 saíram da execução do roteiro e 3 de uma revisão do código feita em 01/12 (D-15 a D-17). Nenhum é Bloqueante; 1 é Alto, 4 são Médios e 12 são Baixos. Treze estão corrigidos. Quatro estão justificados (D-06, D-08, D-10 e D-12), e um ponto do D-09 também; as justificativas estão embaixo da tabela.
-
-Escala de severidade:
+São 17 defeitos: 14 saíram da execução do roteiro e 3 de uma revisão do código feita em 01/12 (D-15 a D-17). Nenhum é Bloqueante; 1 é Alto, 4 são Médios e 12 são Baixos. Treze estão corrigidos. Quatro estão justificados (D-06, D-08, D-10 e D-12), e um ponto do D-09 também; as justificativas estão embaixo da tabela. A escala de severidade usada é esta:
 
 | Severidade | Quando |
 | --- | --- |
