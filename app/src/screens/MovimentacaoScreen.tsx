@@ -132,6 +132,7 @@ export default function MovimentacaoScreen({
     setEntrada(ehEntrada);
     setTipo(ehEntrada ? "COMPRA" : "VENDA");
     setErroGravacao(null);
+    setSucesso(null);
   }
 
   function escolherProduto(id: number) {
@@ -140,6 +141,8 @@ export default function MovimentacaoScreen({
     setBusca("");
     setErroGravacao(null);
     setCodigoDesconhecido(null);
+    // a confirmação era da movimentação do produto anterior
+    setSucesso(null);
   }
 
   // Código lido pela câmera: seleciona o produto se ele existir; se não,
