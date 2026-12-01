@@ -235,7 +235,18 @@ Situação em 01/12/2026, conforme a Seção 5 do documento norteador. É a mesm
 
 ## Uso de ferramentas de inteligência artificial
 
-Conforme a Seção 9.1 do documento norteador, a equipe declara o uso de assistentes de IA como apoio à redação da documentação e à revisão de código. As decisões técnicas, a modelagem e a implementação são de autoria da equipe, que responde integralmente pelo conteúdo entregue. A declaração detalhada, com as finalidades de uso, será consolidada no relatório técnico final.
+Conforme a Seção 9.1 do documento norteador, a equipe declara que usou ferramentas de inteligência artificial ao longo do projeto: o Claude Code, da Anthropic, e o Kiro, editor de código com assistente de IA.
+
+Para que foram usadas:
+
+- **Programação:** escrita e alteração de código do aplicativo e da retaguarda, a partir de especificações e pedidos da equipe.
+- **Testes:** escrita de testes automatizados e execução do roteiro de testes no emulador.
+- **Revisão:** revisão de código e de documentos.
+- **Redação:** apoio à escrita da documentação, inclusive deste relatório.
+
+O que é da equipe: a escolha do problema, os requisitos, as decisões de escopo e de arquitetura e a aprovação de cada desenho de tela e de cada mudança. A equipe responde integralmente pelo conteúdo entregue.
+
+A mesma declaração está na seção 8 do relatório técnico: [`docs/10-relatorio-tecnico.md`](docs/10-relatorio-tecnico.md).
 
 ---
 
