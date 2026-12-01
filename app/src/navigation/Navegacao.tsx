@@ -195,6 +195,8 @@ export default function Navegacao({
               title: "Início",
               tabBarIcon: abaIcone("home"),
               tabBarLabel: abaRotulo("Início"),
+              // sem isto o leitor de tela recebe ", Início"
+              tabBarAccessibilityLabel: "Início",
             }}
           />
           <Abas.Screen
@@ -204,6 +206,8 @@ export default function Navegacao({
               headerShown: false,
               tabBarIcon: abaIcone("grid"),
               tabBarLabel: abaRotulo("Produtos"),
+              // sem isto o leitor de tela recebe ", Produtos"
+              tabBarAccessibilityLabel: "Produtos",
             }}
           />
           <Abas.Screen
@@ -213,6 +217,8 @@ export default function Navegacao({
               title: "Movimentar",
               tabBarIcon: abaIcone("swap-horizontal"),
               tabBarLabel: abaRotulo("Movimentar"),
+              // sem isto o leitor de tela recebe ", Movimentar"
+              tabBarAccessibilityLabel: "Movimentar",
             }}
           />
           <Abas.Screen
@@ -222,6 +228,8 @@ export default function Navegacao({
               title: "Relatórios",
               tabBarIcon: abaIcone("bar-chart"),
               tabBarLabel: abaRotulo("Relatórios"),
+              // sem isto o leitor de tela recebe ", Relatórios"
+              tabBarAccessibilityLabel: "Relatórios",
             }}
           />
           <Abas.Screen
@@ -231,6 +239,8 @@ export default function Navegacao({
               headerShown: false,
               tabBarIcon: abaIcone("settings"),
               tabBarLabel: abaRotulo("Ajustes"),
+              // sem isto o leitor de tela recebe ", Ajustes"
+              tabBarAccessibilityLabel: "Ajustes",
             }}
           />
         </Abas.Navigator>
