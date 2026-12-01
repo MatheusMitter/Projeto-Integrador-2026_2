@@ -268,7 +268,7 @@ Escala de severidade:
 | D-16 | Média | Revisão do código, 01/12 | Em Ajustes, o resultado "sem internet" de "Sincronizar agora" era sempre dispensado, contando com o aviso de sem internet. Se as duas leituras da rede divergissem, o toque ficaria sem resposta na tela. | Corrigido | `fix(ajustes): Sincronizar agora sempre responde na tela` (`7cf8afd`) | Não reproduzido no emulador (as duas leituras não divergiram); conferido no código. O CT-45 cobre o caso comum |
 | D-17 | Média | Revisão do código, 01/12 | Um erro numa tela que acompanha a sincronização viraria falha de sincronização: o aviso de começo rodava dentro do bloco que trata as falhas do envio. | Corrigido | `fix(sincronizacao): erro de uma tela nao interrompe a sincronizacao` (`55610f0`), com teste | 01/12: teste automatizado novo |
 
-**Justificativas**, registradas em 01/12/2026:
+**Justificativas**, registradas e aprovadas pela equipe em 01/12/2026:
 
 - **J1 (D-06), telefone sem formato.** Motivo: o campo aceita telefone fixo, celular e ramal, e uma máscara única erraria parte deles. Impacto: só aparência; o número fica como a pessoa digitou. Contorno: digitar já com o formato desejado.
 - **J2 (D-08), voltar dos detalhes abertos em Relatórios.** Motivo: os detalhes pertencem à aba Produtos, e o voltar segue a pilha dessa aba, que é o comportamento padrão da navegação por abas. Impacto: um toque a mais para voltar a Relatórios. Contorno: tocar na aba Relatórios, que continua onde estava.
