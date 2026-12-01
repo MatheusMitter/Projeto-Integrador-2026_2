@@ -39,7 +39,7 @@ import {
 import type { TelaAba } from "../navigation/rotas";
 import { registrarMovimentacao } from "../services/estoqueService";
 import { listarProdutos } from "../services/produtoService";
-import { classificarEstoque, validarMovimentacao } from "../services/regras";
+import { classificarEstoque, contar, validarMovimentacao } from "../services/regras";
 import { ALVO_TOQUE, cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 export default function MovimentacaoScreen({
@@ -173,14 +173,15 @@ export default function MovimentacaoScreen({
         observacoes,
       });
 
-      if (!r.sucesso) {
+      // registro feito sempre traz o saldo novo; sem ele, trata como falha
+      if (!r.sucesso || r.saldoResultante === undefined) {
         setErroGravacao(r.mensagem ?? "Não foi possível registrar.");
         return;
       }
 
       const texto =
         `${entrada ? "Entrada" : "Saída"} registrada: ${qtd} un. de ${produto.nome}. ` +
-        `Novo saldo: ${r.saldoResultante} unidades.` +
+        `Novo saldo: ${contar(r.saldoResultante, "unidade", "unidades")}.` +
         (r.aviso
           ? " O produto está no estoque mínimo ou abaixo dele: inclua na próxima compra."
           : "");
@@ -327,7 +328,7 @@ export default function MovimentacaoScreen({
                   key={p.id}
                   onPress={() => escolherProduto(p.id)}
                   accessibilityRole="button"
-                  accessibilityLabel={`${p.nome}, ${p.estoqueAtual} unidades em estoque`}
+                  accessibilityLabel={`${p.nome}, ${contar(p.estoqueAtual, "unidade", "unidades")} em estoque`}
                   style={({ pressed }) => [
                     e.resultado,
                     pressed && { backgroundColor: cores.fundo },
@@ -415,11 +416,11 @@ export default function MovimentacaoScreen({
         >
           <Text style={e.previsaoTitulo}>Previsão após a movimentação</Text>
           <Text style={e.previsaoLinha}>
-            Estoque atual: {produto.estoqueAtual} unidades
+            Estoque atual: {contar(produto.estoqueAtual, "unidade", "unidades")}
           </Text>
           {previsao.valido && (
             <Text style={e.previsaoLinha}>
-              Depois: {previsao.saldoResultante} unidades (
+              Depois: {contar(previsao.saldoResultante, "unidade", "unidades")} (
               {ROTULO_SITUACAO[
                 classificarEstoque(previsao.saldoResultante, produto.estoqueMinimo)
               ].toLowerCase()}

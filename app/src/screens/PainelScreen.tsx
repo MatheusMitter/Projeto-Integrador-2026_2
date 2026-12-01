@@ -25,7 +25,7 @@ import { resumoDoEstoque } from "../services/produtoService";
 import { type ItemRanking, maisVendidos } from "../services/relatorioService";
 import { prazoVencimento } from "../services/preferenciaService";
 import { useSemInternet } from "../services/rede";
-import { DIAS_ALERTA_VENCIMENTO, formatarReais } from "../services/regras";
+import { contar, DIAS_ALERTA_VENCIMENTO, formatarReais } from "../services/regras";
 import {
   aoTerminarSincronizacao,
   avisoDoPainel,
@@ -196,7 +196,7 @@ export default function PainelScreen({ navigation }: TelaAba<"Início">) {
             key={item.produtoId}
             style={e.vendido}
             accessible
-            accessibilityLabel={`${item.nome}: ${item.total} unidades vendidas`}
+            accessibilityLabel={`${item.nome}: ${contar(item.total, "unidade vendida", "unidades vendidas")}`}
           >
             <Text style={e.vendidoPosicao}>{posicao + 1}</Text>
             <Text style={e.vendidoNome} numberOfLines={2}>
@@ -229,7 +229,7 @@ function Indicador({
       onPress={onPress}
       style={({ pressed }) => [e.indicador, pressed && { opacity: 0.8 }]}
       accessibilityRole="button"
-      accessibilityLabel={`${valor} produtos: ${rotulo}`}
+      accessibilityLabel={`${contar(valor, "produto", "produtos")}: ${rotulo}`}
       accessibilityHint="Abre a lista de produtos com este filtro"
     >
       {/* a cor da situação fica na barra lateral; o número fica no texto */}

@@ -205,8 +205,8 @@ export default function FornecedoresScreen() {
             {vinculados > 0 && (
               <Text style={e.ajuda}>
                 {vinculados} produto{vinculados === 1 ? "" : "s"} vinculado
-                {vinculados === 1 ? "" : "s"}: a exclusão será recusada até
-                que eles mudem de fornecedor (RN13).
+                {vinculados === 1 ? "" : "s"}: a exclusão será recusada
+                enquanto houver produto vinculado.
               </Text>
             )}
           </>
@@ -275,7 +275,7 @@ export default function FornecedoresScreen() {
 
         <Aviso
           tipo="info"
-          texto="Um fornecedor só pode ser excluído quando não há produtos vinculados a ele (RN13)."
+          texto="Um fornecedor só pode ser excluído quando não há produtos vinculados a ele."
         />
       </ScrollView>
 

@@ -25,6 +25,7 @@ import {
   type Relatorio,
 } from "../services/relatorioService";
 import {
+  contar,
   ehEntrada,
   formatarDataHora,
   formatarPercentual,
@@ -138,7 +139,7 @@ export default function RelatoriosScreen({ navigation }: TelaAba<"Relatórios">)
                 })
               }
               accessibilityRole="button"
-              accessibilityLabel={`${r.nome}: ${r.total} unidades vendidas, ${i + 1}º lugar`}
+              accessibilityLabel={`${r.nome}: ${contar(r.total, "unidade vendida", "unidades vendidas")}, ${i + 1}º lugar`}
               accessibilityHint="Abre os detalhes do produto"
               style={({ pressed }) => pressed && { opacity: 0.7 }}
             >
@@ -146,7 +147,9 @@ export default function RelatoriosScreen({ navigation }: TelaAba<"Relatórios">)
                 <Miniatura texto={r.nome} />
                 <View style={{ flex: 1 }}>
                   <Text style={e.itemNome}>{r.nome}</Text>
-                  <Text style={e.itemMeta}>{r.total} un. vendidas</Text>
+                  <Text style={e.itemMeta}>
+                    {r.total} un. {r.total === 1 ? "vendida" : "vendidas"}
+                  </Text>
                 </View>
                 <Selo texto={`#${i + 1}`} cor={cores.entrada} />
               </Cartao>
@@ -270,7 +273,7 @@ function Grafico({
 }) {
   const maximo = Math.max(1, ...pontos.map(valor));
   const descricao = pontos
-    .map((p) => `${p.diasAtras === 0 ? "hoje" : `há ${p.diasAtras} dias`}: ${formatar(p)}`)
+    .map((p) => `${p.diasAtras === 0 ? "hoje" : `há ${contar(p.diasAtras, "dia", "dias")}`}: ${formatar(p)}`)
     .join("; ");
 
   return (

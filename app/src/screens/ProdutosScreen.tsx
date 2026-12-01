@@ -19,6 +19,7 @@ import { prazoVencimento } from "../services/preferenciaService";
 import { listarProdutos } from "../services/produtoService";
 import {
   classificarEstoque,
+  contar,
   DIAS_ALERTA_VENCIMENTO,
   diasParaVencer,
   estaVencendo,
@@ -171,7 +172,7 @@ export default function ProdutosScreen({
               onPress={() => navigation.navigate("ProdutoDetalhes", { id: item.id })}
               accessibilityRole="button"
               accessibilityLabel={
-                `${item.nome}. ${item.estoqueAtual} unidades, mínimo ` +
+                `${item.nome}. ${contar(item.estoqueAtual, "unidade", "unidades")}, mínimo ` +
                 `${item.estoqueMinimo}. ${ROTULO_SITUACAO[situacao]}.` +
                 (vencendo && dias !== null ? ` ${textoValidade(dias)}.` : "")
               }

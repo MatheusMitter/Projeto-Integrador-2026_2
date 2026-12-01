@@ -13,6 +13,7 @@ import assert from "node:assert/strict";
 import {
   calcularMargem,
   classificarEstoque,
+  contar,
   nivelDoEstoque,
   avisoPreco,
   descreverMomento,
@@ -666,5 +667,20 @@ describe("R8b — quando notificar e o que dizer", () => {
       "Você tem 1 produto vencendo nos próximos 7 dias.",
     );
     assert.equal(mensagemResumoVencimento(0, 15), null);
+  });
+});
+
+describe("Contagem com a palavra no número certo", () => {
+  test("um é singular; zero e os demais são plural", () => {
+    assert.equal(contar(1, "unidade", "unidades"), "1 unidade");
+    assert.equal(contar(0, "unidade", "unidades"), "0 unidades");
+    assert.equal(contar(12, "produto", "produtos"), "12 produtos");
+  });
+
+  test("o aviso de estoque crítico fala no singular com uma unidade", () => {
+    assert.equal(
+      mensagemEstoqueCritico("Sabonete 90g", 1, 5),
+      "Sabonete 90g ficou com estoque crítico: 1 unidade, mínimo 5.",
+    );
   });
 });

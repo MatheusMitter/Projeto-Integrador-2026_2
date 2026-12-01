@@ -118,7 +118,7 @@ export async function salvarProduto(
     if (texto.includes("UNIQUE")) {
       return {
         sucesso: false,
-        mensagem: "Já existe um produto com este código de barras (RN04).",
+        mensagem: "Já existe um produto com este código de barras.",
       };
     }
     return {

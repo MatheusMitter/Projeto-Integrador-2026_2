@@ -20,6 +20,7 @@ import { buscarProduto, desativarProduto } from "../services/produtoService";
 import {
   calcularMargem,
   classificarEstoque,
+  contar,
   ehEntrada,
   formatarDataHora,
   formatarPercentual,
@@ -201,7 +202,7 @@ export default function ProdutoDetalhesScreen({
                 accessible
                 accessibilityLabel={
                   `${entrada ? "Entrada" : "Saída"}, ${ROTULO_TIPO[m.tipo]}, ` +
-                  `${m.quantidade} unidades, ${formatarDataHora(m.dataHora)}, ` +
+                  `${contar(m.quantidade, "unidade", "unidades")}, ${formatarDataHora(m.dataHora)}, ` +
                   `por ${m.usuarioNome}. Saldo após: ${m.saldoApos}.`
                 }
               >

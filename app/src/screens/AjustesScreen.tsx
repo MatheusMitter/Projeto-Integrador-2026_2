@@ -226,7 +226,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       </Cartao>
       <Text style={e.ajuda}>
         O proprietário tem acesso completo. O operador não vê preço de custo,
-        margem nem valor do estoque (RN01).
+        margem nem valor do estoque.
       </Text>
 
       <Cartao estilo={e.grupo}>
