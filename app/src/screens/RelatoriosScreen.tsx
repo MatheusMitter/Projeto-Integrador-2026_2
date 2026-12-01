@@ -80,7 +80,7 @@ export default function RelatoriosScreen({ navigation }: TelaAba<"Relatórios">)
     linhas.push("", "Baixo giro (sem venda no período):");
     if (dados.giro.length === 0) linhas.push("  nenhum produto parado");
     dados.giro.forEach((g) =>
-      linhas.push(`  ${g.nome} — ${g.estoqueAtual} un, ${g.diasParado} dias parado`),
+      linhas.push(`  ${g.nome} — ${g.estoqueAtual} un, ${contar(g.diasParado, "dia", "dias")} parado`),
     );
     const atual = dados.serie[dados.serie.length - 1];
     if (atual) {
@@ -172,7 +172,10 @@ export default function RelatoriosScreen({ navigation }: TelaAba<"Relatórios">)
                   <Text style={e.itemNome}>{g.nome}</Text>
                   <Text style={e.itemMeta}>Estoque: {g.estoqueAtual} un</Text>
                 </View>
-                <Text style={e.parado}>{g.diasParado} dias{"\n"}parado</Text>
+                <Text style={e.parado}>
+                  {contar(g.diasParado, "dia", "dias")}
+                  {"\n"}parado
+                </Text>
               </Cartao>
             ))}
             <Text style={e.dica}>
