@@ -114,7 +114,7 @@ export default function ProdutosScreen({
       <View style={e.topo}>
         {!!sucesso && <Aviso tipo="sucesso" texto={sucesso} />}
         <Text style={e.total}>
-          {produtos.length} {produtos.length === 1 ? "item" : "itens"}
+          {contar(visiveis.length, "item", "itens")}
         </Text>
         <CampoBusca
           valor={termo}
