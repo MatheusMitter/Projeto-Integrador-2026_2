@@ -33,11 +33,11 @@ A distribuição de responsabilidades por ciclo está no [`06-gestao-do-projeto.
 ### 1.1 O que cada documento diz hoje
 
 - **[`01-documento-de-projeto.md`](01-documento-de-projeto.md), versão 1.3.** Contexto, problema, objetivos, público-alvo e personas, 43 requisitos funcionais, 15 não funcionais e 13 regras de negócio. O objetivo geral é o mesmo da N1: um aplicativo para o pequeno comércio controlar o estoque por entradas e saídas, com alertas de reposição e de vencimento e visão consolidada, funcionando com ou sem internet.
-- **[`02-modelagem-de-dados.md`](02-modelagem-de-dados.md), versão 2.3.** O modelo relacional, com sete tabelas no PostgreSQL da retaguarda e o espelho em SQLite no aparelho, e a justificativa de cada decisão.
+- **[`02-modelagem-de-dados.md`](02-modelagem-de-dados.md), versão 2.3.** O modelo relacional, com sete tabelas no PostgreSQL da retaguarda, e o banco SQLite do aparelho, que implementa seis delas com as colunas de sincronização; traz a justificativa de cada decisão.
 - **[`03-arquitetura.md`](03-arquitetura.md), versão 1.4.** Arquitetura em camadas, com o aparelho como base de trabalho e o servidor como ponto de sincronização, e doze decisões registradas com motivo e custo.
 - **[`04-prototipo.md`](04-prototipo.md), versão 1.2.** O protótipo navegável da N1, com as 11 telas e os fluxos, e o registro de que a identidade visual passou a valer no aplicativo.
 - **[`05-backlog.md`](05-backlog.md), versão 2.5.** Trinta histórias de usuário em dez épicos. Dos critérios de aceite, 139 estão conferidos no aplicativo e 5 seguem abertos, todos das sessões com usuários. O que não entra nesta versão está listado em cada história.
-- **[`06-gestao-do-projeto.md`](06-gestao-do-projeto.md), versão 1.5.** A ficha do Apêndice B, com o registro de cada ciclo, e o quadro do backlog no GitHub Projects.
+- **[`06-gestao-do-projeto.md`](06-gestao-do-projeto.md), versão 1.6.** A ficha do Apêndice B, com o registro de cada ciclo, e o quadro do backlog no GitHub Projects.
 - **[`07-identidade-visual.md`](07-identidade-visual.md).** Logo, cores, letras e medidas, com o contraste de cada par de cores. Está aplicada nas 11 telas desde 10/11/2026.
 
 Dois documentos nasceram nesta entrega: o [`08-testes.md`](08-testes.md), com o roteiro executado e os defeitos, e o [`09-conformidade.md`](09-conformidade.md), com a lista do Apêndice C.
