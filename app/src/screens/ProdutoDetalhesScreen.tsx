@@ -276,7 +276,15 @@ function Bloco({
 }) {
   return (
     <View style={e.bloco} accessible accessibilityLabel={`${rotulo}: ${valor}`}>
-      <Text style={[e.blocoValor, { color: cor }]}>{valor}</Text>
+      {/* com a letra do aparelho grande, o número encolhe em vez de quebrar */}
+      <Text
+        style={[e.blocoValor, { color: cor }]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.6}
+      >
+        {valor}
+      </Text>
       <Text style={e.chave}>{rotulo}</Text>
     </View>
   );

@@ -1,7 +1,7 @@
 // Cadastro e edição de produto.
 
 import { useCallback, useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import {
   Aviso,
   Botao,
@@ -37,6 +37,9 @@ import { cores, espaco, fonte } from "../theme/tema";
 // 6.5 → "6,50": o campo mostra o valor como o comerciante digita
 const paraCampo = (valor: number) => valor.toFixed(2).replace(".", ",");
 
+// acima deste aumento de letra, campos lado a lado cortam o texto
+const LETRA_GRANDE = 1.3;
+
 export default function ProdutoFormScreen({
   route,
   navigation,
@@ -54,6 +57,9 @@ export default function ProdutoFormScreen({
   const [quantidadeInicial, setQuantidadeInicial] = useState("0");
   const [estoqueMinimo, setEstoqueMinimo] = useState("");
   const [dataValidade, setDataValidade] = useState("");
+  // com a letra do aparelho bem acima do normal, "DD/MM/AAAA" não cabe em
+  // meia largura: os dois campos passam a ficar um embaixo do outro
+  const emPilha = useWindowDimensions().fontScale > LETRA_GRANDE;
 
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [fornecedores, setFornecedores] = useState<Fornecedor[]>([]);
@@ -293,8 +299,8 @@ export default function ProdutoFormScreen({
         />
       )}
 
-      <View style={e.linha}>
-        <View style={e.coluna}>
+      <View style={emPilha ? e.pilha : e.linha}>
+        <View style={emPilha ? undefined : e.coluna}>
           <Campo
             rotulo="Estoque mínimo"
             valor={estoqueMinimo}
@@ -304,7 +310,7 @@ export default function ProdutoFormScreen({
             obrigatorio
           />
         </View>
-        <View style={e.coluna}>
+        <View style={emPilha ? undefined : e.coluna}>
           <Campo
             rotulo="Validade"
             valor={dataValidade}
@@ -376,6 +382,7 @@ const e = StyleSheet.create({
   conteudo: estiloTela.conteudo,
   linha: { flexDirection: "row", gap: espaco.sm },
   coluna: { flex: 1 },
+  pilha: { gap: espaco.sm },
   ajuda: {
     fontSize: fonte.legenda - 1,
     color: cores.textoSuave,
