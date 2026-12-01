@@ -176,6 +176,8 @@ Os testes importam `app/src/services/regras.ts` diretamente, e não uma cópia d
 
 Detalhes de organização, camadas e limitações em [`app/README.md`](app/README.md).
 
+O roteiro de testes no aplicativo, com o resultado de cada caso e os defeitos, está em [`docs/08-testes.md`](docs/08-testes.md).
+
 ---
 
 ## Configuração e credenciais
