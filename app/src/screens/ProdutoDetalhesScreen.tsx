@@ -67,7 +67,11 @@ export default function ProdutoDetalhesScreen({
     }, [carregar]),
   );
 
-  if (produto === undefined) {
+  // A tela pode receber outro id sem ser recriada: tocar num produto dos
+  // mais vendidos com os detalhes de outro abertos. Enquanto o novo não
+  // carrega, o anterior não é mostrado, porque os botões já agem no id novo.
+  const deOutroProduto = !!produto && produto.id !== id;
+  if (produto === undefined || deOutroProduto) {
     if (!erro) return <Carregando />;
     return <ErroDeTela texto={erro} onTentar={carregar} />;
   }
