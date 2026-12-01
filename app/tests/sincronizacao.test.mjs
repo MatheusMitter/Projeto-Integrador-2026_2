@@ -262,6 +262,23 @@ test("a tela é avisada do começo só quando a sincronização vai ao servidor,
   assert.equal(passos.length, 3);
 });
 
+test("erro numa tela que ouve a sincronização não a interrompe", async () => {
+  const chamadas = instalarServidorFalso({ "GET /sync/baixar": () => alteracoes() });
+  const pararInicio = aoComecarSincronizacao(() => {
+    throw new Error("tela com defeito");
+  });
+  const pararFim = aoTerminarSincronizacao(() => {
+    throw new Error("tela com defeito");
+  });
+
+  const r = await sincronizar();
+  pararInicio();
+  pararFim();
+
+  assert.equal(r.situacao, "ok");
+  assert.equal(chamadas.filter((c) => c.caminho === "/sync/baixar").length, 1);
+});
+
 test("venda feita aqui durante o download conta como um registro e não perde o saldo", async () => {
   const feijao = await produtoDoServidor("Feijão Preto 1kg");
   const idFeijao = (await linha("SELECT id FROM produto WHERE uuid = ?", [feijao.uuid])).id;

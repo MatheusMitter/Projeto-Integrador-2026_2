@@ -45,13 +45,24 @@ let emAndamento: Promise<ResultadoSincronizacao> | null = null;
 const ouvintes = new Set<(r: ResultadoSincronizacao) => void>();
 const ouvintesDeInicio = new Set<() => void>();
 
+/** Avisa as telas. O erro de uma delas não interrompe a sincronização. */
+function avisar<T extends unknown[]>(ouvintesDaVez: Set<(...dados: T) => void>, ...dados: T): void {
+  for (const ouvinte of ouvintesDaVez) {
+    try {
+      ouvinte(...dados);
+    } catch {
+      // a tela com defeito fica sem o aviso; as outras e a sincronização seguem
+    }
+  }
+}
+
 export function sincronizar(): Promise<ResultadoSincronizacao> {
   if (!emAndamento) {
     const atual = executar();
     emAndamento = atual;
     void atual.then((r) => {
       emAndamento = null;
-      for (const ouvinte of ouvintes) ouvinte(r);
+      avisar(ouvintes, r);
     });
   }
   return emAndamento;
@@ -81,7 +92,7 @@ async function executar(): Promise<ResultadoSincronizacao> {
     const token = await lerToken();
     if (!token) return await guardar(resultado("sem-conta"));
     if (!(await temInternet())) return await guardar(resultado("sem-rede"));
-    for (const ouvinte of ouvintesDeInicio) ouvinte();
+    avisar(ouvintesDeInicio);
 
     let enviados = 0;
     const divergencias = new Map<string, Divergencia>();
