@@ -64,11 +64,11 @@ function iconeDaSincronizacao(estado: EstadoDaSincronizacao | null): NomeIcone {
   return estado.pendentes > 0 ? "cloud-upload-outline" : "cloud-done-outline";
 }
 
-// "Sem internet" já aparece no aviso da situação (US24), logo abaixo do
-// botão: como resultado, repetiria a mesma frase e sobraria na tela quando a
-// rede voltasse.
-function avisoParaMostrar(r: ResultadoSincronizacao): AvisoDeTela | null {
-  return r.situacao === "sem-rede" ? null : avisoDoResultado(r);
+// Com o aviso de sem internet na tela (US24), o resultado "sem internet"
+// repetiria a mesma frase e sobraria quando a rede voltasse. Sem esse aviso,
+// o resultado aparece: é a única resposta ao toque.
+function avisoParaMostrar(r: ResultadoSincronizacao, avisoNaTela: boolean): AvisoDeTela | null {
+  return r.situacao === "sem-rede" && avisoNaTela ? null : avisoDoResultado(r);
 }
 
 function iniciais(nome: string): string {
@@ -94,6 +94,9 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
   }, []);
   const [resultado, setResultado] = useState<AvisoDeTela | null>(null);
   const semInternet = useSemInternet();
+  // o mesmo valor, para os avisos de sincronização lerem o do momento
+  const semInternetAgora = useRef(semInternet);
+  semInternetAgora.current = semInternet;
   // avisos (R8b, US14): null enquanto lê a preferência
   const [notificacoes, setNotificacoes] = useState<boolean | null>(null);
   const [mudandoNotificacoes, setMudandoNotificacoes] = useState(false);
@@ -173,7 +176,9 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       const pararFim = aoTerminarSincronizacao((r) => {
         const mostrou = mostrouAndamento.current;
         marcarAndamento(false);
-        setResultado((atual) => (mostrou || atual ? avisoParaMostrar(r) : null));
+        setResultado((atual) =>
+          mostrou || atual ? avisoParaMostrar(r, semInternetAgora.current) : null,
+        );
         if (mostrou) AccessibilityInfo.announceForAccessibility(avisoDoResultado(r).texto);
         carregarEstado();
       });
@@ -194,7 +199,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
     setResultado(null);
     const r = await sincronizar();
     marcarAndamento(false);
-    setResultado(avisoParaMostrar(r));
+    setResultado(avisoParaMostrar(r, semInternetAgora.current));
   }
 
   function confirmarSaida() {
