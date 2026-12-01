@@ -60,7 +60,7 @@ As credenciais não são exibidas na interface nem pré-preenchidas no formulár
 ```bash
 npm run verificar          # tipos e testes, em sequência
 npm run verificar-tipos    # compilação TypeScript em modo estrito
-npm test                   # 164 testes: 88 das regras, 31 do banco, 39 da sincronização, da rede e do serviço externo, 6 das notificações
+npm test                   # 165 testes: 88 das regras, 31 do banco, 40 da sincronização, da rede e do serviço externo, 6 das notificações
 ```
 
 Os testes rodam em Node 22.18 ou superior, sem emulador.

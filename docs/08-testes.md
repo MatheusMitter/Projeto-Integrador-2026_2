@@ -12,7 +12,7 @@ Atende ao item 3 da composição da N2 (Seção 8.2 do documento norteador) e à
 
 | Item | Valor |
 | --- | --- |
-| Versão testada | Ramo `feat/testes-e-relatorio-final`. CT-01 a CT-23: código do aplicativo no commit `8d86f6c`. CT-24 a CT-39: commit `b9a6172`, que já tem as cinco mudanças do Ciclo 4. CT-40 a CT-50: commit `b0d7c3b`, com as correções do D-13 e do D-14 (seção 4). Retestes e CT-51 a CT-55: commit `cf87949`, com as demais correções |
+| Versão testada | Ramo `feat/testes-e-relatorio-final`. CT-01 a CT-23: código do aplicativo no commit `8d86f6c`. CT-24 a CT-39: commit `b9a6172`, que já tem as cinco mudanças do Ciclo 4. CT-40 a CT-50: commit `b0d7c3b`, com as correções do D-13 e do D-14 (seção 4). Retestes e CT-51 a CT-55: commit `cf87949`, com as demais correções; reteste do D-15: commit `89143e1` |
 | Data da execução | 24/11/2026 (CT-01 a CT-23), 27/11/2026 (CT-24 a CT-50) e 01/12/2026 (retestes e CT-51 a CT-55) |
 | Aparelho | Emulador Android (AVD `Capsula_API37`, Android 17, 1080 × 2400, 420 dpi), com o APK de release |
 | Servidor | Retaguarda publicada em homologação (`api/`, Spring Boot e PostgreSQL) |
@@ -231,13 +231,13 @@ Evidências:
 
 ![Capturas dos casos CT-51 a CT-54: confirmações, toque nos mais vendidos, olho da senha e sincronização em andamento](testes/ciclo4.jpg)
 
-![Capturas do CT-55 e dos retestes de 01/12: sem internet, mensagens corrigidas, contagem com filtro e fonte no máximo](testes/reteste.jpg)
+![Capturas do CT-55 e dos retestes de 01/12: sem internet, mensagens corrigidas, contagem com filtro, fonte no máximo e detalhes do produto certo](testes/reteste.jpg)
 
 ---
 
 ## 4. Defeitos
 
-Catorze defeitos saíram da execução do roteiro: nenhum Bloqueante, nenhum Alto, 2 Médios e 12 Baixos. Dez estão corrigidos e retestados. Quatro estão justificados (D-06, D-08, D-10 e D-12), e um ponto do D-09 também; as justificativas estão embaixo da tabela.
+São 17 defeitos: 14 saíram da execução do roteiro e 3 de uma revisão do código feita em 01/12 (D-15 a D-17). Nenhum é Bloqueante; 1 é Alto, 4 são Médios e 12 são Baixos. Treze estão corrigidos. Quatro estão justificados (D-06, D-08, D-10 e D-12), e um ponto do D-09 também; as justificativas estão embaixo da tabela.
 
 Escala de severidade:
 
@@ -252,7 +252,7 @@ Escala de severidade:
 | --- | --- | --- | --- | --- | --- | --- |
 | D-01 | Baixa | CT-15, CT-26 | Mensagens ao usuário traziam o código interno da regra: "(RN04)" no código de barras repetido, "Regra RN13." ao bloquear a exclusão do fornecedor, "(RN13)" no aviso da tela Fornecedores e "(RN01)" no texto de Ajustes sobre os perfis. | Corrigido | `fix(textos): mensagens sem o codigo da regra e com singular e plural certos` (`4aaa603`) | 01/12: "Já existe um produto com este código de barras."; "Não é possível excluir: 3 produtos ainda estão vinculados a este fornecedor…"; Ajustes e Fornecedores sem código |
 | D-02 | Baixa | CT-47 | Para o leitor de tela, o nome das cinco abas começava por vírgula (", Início"). | Corrigido | `fix(navegacao): nome das abas sem virgula para o leitor de tela` (`eee8780`) | 01/12: "Início", "Produtos", "Movimentar", "Relatórios" e "Ajustes" |
-| D-03 | Baixa | CT-24, CT-26, CT-33, CT-39 | Plural errado com 1: "Novo saldo: 1 unidades", "1 produtos" nos cartões do Início (nome lido pelo leitor de tela), "1 un. vendidas", "há 1 dias"; e "3 produto(s)" na mensagem do fornecedor. | Corrigido | O mesmo commit do D-01 (`4aaa603`), com a função `contar` e teste | 01/12: "1 produto" nos cartões; "Depois: 1 unidade"; "Novo saldo: 1 unidade". O "1 un. vendida" não pôde ser visto: nenhum dos cinco mais vendidos tinha 1 |
+| D-03 | Baixa | CT-24, CT-26, CT-33, CT-39 | Plural errado com 1: "Novo saldo: 1 unidades", "1 produtos" nos cartões do Início (nome lido pelo leitor de tela), "1 un. vendidas", "há 1 dias"; e "3 produto(s)" na mensagem do fornecedor. | Corrigido | O mesmo commit do D-01 (`4aaa603`), com a função `contar` e teste | 01/12: "1 produto" nos cartões; "Depois: 1 unidade"; "Novo saldo: 1 unidade". O "1 un. vendida" não pôde ser visto: nenhum dos cinco mais vendidos tinha 1. A revisão do código achou mais um ponto, "1 dias parado" no baixo giro, corrigido em `89143e1` |
 | D-04 | Baixa | CT-33, CT-44 | Em Produtos, com um filtro escolhido, a linha acima da lista continuava mostrando o total ("8 itens" com 1 produto na lista). | Corrigido | `fix(produtos): a linha de itens acompanha o filtro escolhido` (`94fc4f4`) | 01/12: "1 item" com o filtro Críticos e "8 itens" sem filtro |
 | D-05 | Baixa | CT-30 | Em Movimentar, o aviso de sucesso da movimentação anterior continuava na tela depois de trocar de produto. | Corrigido | `fix(movimentar): a confirmacao anterior sai ao trocar de produto ou de tipo` (`95238ba`) | 01/12: o aviso saiu ao escolher outro produto |
 | D-06 | Baixa | CT-25 | O telefone do fornecedor fica como foi digitado ("6232221111"), sem o formato do exemplo "(62) 3333-4444". | Justificado | Ver a justificativa J1 | — |
@@ -264,6 +264,9 @@ Escala de severidade:
 | D-12 | Baixa | CT-39 | Em Relatórios, Evolução, os valores dos dias passados não contam o produto que foi desativado depois: o ponto de 26/11 mostrou R$ 1.181,20, e o Início mostrava R$ 1.184,20 antes da desativação. A consulta soma só os produtos ativos (`app/src/repositories/relatorioRepository.ts`). | Justificado | Ver a justificativa J5 | — |
 | D-13 | Média | CT-42, 27/11 | Com a rede ligada, o aplicativo pedia uma sincronização a cada aviso de mudança de sinal do Android: com a tela Ajustes parada, pelo menos 6 em 129 segundos. | Corrigido | `fix(sincronizacao): sincroniza quando a internet volta, nao a cada aviso de sinal` (`f37d70c`), com quatro testes novos | 27/11: nenhuma em 50 segundos; CT-40 e CT-41 passaram |
 | D-14 | Baixa | CT-41, 27/11 | O aviso de resultado da sincronização ficava em Ajustes depois de sair da tela e voltar, mesmo com sincronizações mais novas no meio. | Corrigido | `fix(ajustes): o resultado da sincronizacao sai ao sair da tela` (`b0d7c3b`) | 27/11: CT-41 e CT-42 passaram |
+| D-15 | Alta | Revisão do código, 01/12 | Com os detalhes de um produto abertos na aba Produtos, tocar em outro produto nos mais vendidos de Relatórios: a tela recebia o produto novo e seguia mostrando o anterior até a carga terminar, com os botões já agindo no novo. Se a carga falhasse, o anterior ficava na tela. | Corrigido | `fix(produtos): os detalhes nao mostram o produto anterior ao receber outro` (`4c41c6c`) | 01/12: com o Feijão Preto 1kg aberto, o toque no Arroz Tipo 1 5kg mostrou os detalhes do Arroz |
+| D-16 | Média | Revisão do código, 01/12 | Em Ajustes, o resultado "sem internet" de "Sincronizar agora" era sempre dispensado, contando com o aviso de sem internet. Se as duas leituras da rede divergissem, o toque ficaria sem resposta na tela. | Corrigido | `fix(ajustes): Sincronizar agora sempre responde na tela` (`7cf8afd`) | Não reproduzido no emulador (as duas leituras não divergiram); conferido no código. O CT-45 cobre o caso comum |
+| D-17 | Média | Revisão do código, 01/12 | Um erro numa tela que acompanha a sincronização viraria falha de sincronização: o aviso de começo rodava dentro do bloco que trata as falhas do envio. | Corrigido | `fix(sincronizacao): erro de uma tela nao interrompe a sincronizacao` (`55610f0`), com teste | 01/12: teste automatizado novo |
 
 **Justificativas**, registradas em 01/12/2026:
 
@@ -289,13 +292,13 @@ A preencher quando as fichas voltarem.
 
 ## 7. Testes automatizados
 
-Além do roteiro manual, o aplicativo tem testes automatizados que rodam sem emulador. Em 01/12/2026, no commit `cf87949`, `npm test` executou 164 testes, todos passando.
+Além do roteiro manual, o aplicativo tem testes automatizados que rodam sem emulador. Em 01/12/2026, no commit `89143e1`, `npm test` executou 165 testes, todos passando.
 
 | Grupo | Arquivos | Testes |
 | --- | --- | --- |
 | Regras de negócio | `regras.test.mjs` | 88 |
 | Banco local (serviços, repositórios e migrações) | `cadastro`, `estoque`, `migracao`, `produto` e `relatorio` | 31 |
-| Sincronização, rede e serviço externo | `autenticacao-remota`, `sincronizacao`, `rede` e `produto-externo` | 39 |
+| Sincronização, rede e serviço externo | `autenticacao-remota`, `sincronizacao`, `rede` e `produto-externo` | 40 |
 | Notificações | `notificacoes.test.mjs` | 6 |
 
 Eles cobrem as regras e os serviços; as telas são cobertas pelo roteiro da seção 3. Como rodar está no [`app/README`](../app/README.md).
@@ -322,4 +325,4 @@ O roteiro foi executado num emulador, com os toques dados por comando e o result
 | --- | --- | --- | --- |
 | 1.0 | 24/11/2026 | Roteiro de testes funcionais com a cobertura de R1 a R14, antes da execução | Equipe StockEasy |
 | 1.1 | 27/11/2026 | Resultado dos 50 casos, com as capturas; 14 defeitos registrados com severidade, 2 deles corrigidos e retestados; limites da verificação; testes automatizados em 162 | Equipe StockEasy |
-| 1.2 | 01/12/2026 | Dez defeitos corrigidos e retestados e quatro justificados; cinco casos novos, um para cada mudança do Ciclo 4 (CT-51 a CT-55); testes automatizados em 164 | Equipe StockEasy |
+| 1.2 | 01/12/2026 | Treze defeitos corrigidos e quatro justificados, três deles vindos de uma revisão do código; cinco casos novos, um para cada mudança do Ciclo 4 (CT-51 a CT-55); testes automatizados em 165 | Equipe StockEasy |
