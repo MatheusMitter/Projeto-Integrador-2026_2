@@ -149,6 +149,9 @@ export default function FornecedoresScreen() {
             }
             setFormAberto(false);
             await carregar();
+            const texto = "Fornecedor excluído com sucesso";
+            setSucesso(texto);
+            AccessibilityInfo.announceForAccessibility(texto);
           },
         },
       ],
