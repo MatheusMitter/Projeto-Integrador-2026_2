@@ -116,6 +116,9 @@ export const ROTULO_SITUACAO: Record<SituacaoEstoque, string> = {
   EXCESSO: "Estoque em excesso",
 };
 
+/** Filtro da lista de produtos: o que os cartões do Início e as notificações pedem. */
+export type FiltroProdutos = "TODOS" | "CRITICO" | "BAIXO" | "VENCENDO";
+
 /** Versão curta, para o badge. O leitor de tela lê a versão longa. */
 export const ROTULO_SITUACAO_CURTO: Record<SituacaoEstoque, string> = {
   CRITICO: "Crítico",

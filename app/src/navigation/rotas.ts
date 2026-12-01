@@ -7,8 +7,10 @@ import type {
 } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import type { FiltroProdutos } from "../domain/tipos";
 
-export type FiltroProdutos = "TODOS" | "CRITICO" | "BAIXO" | "VENCENDO";
+// o tipo mora no domínio; daqui ele segue disponível para as telas
+export type { FiltroProdutos };
 
 export type RotasProdutos = {
   // `aviso` é a confirmação de quem acabou de salvar (ver avisoDeRetorno.ts)
