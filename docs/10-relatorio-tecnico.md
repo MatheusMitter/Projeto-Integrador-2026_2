@@ -2,7 +2,7 @@
 
 **Projeto Integrador · ADS 2026/2 · PUC Goiás**
 **Equipe:** StockEasy · **Entrega:** N2 — 07 a 11/12/2026
-**Versão:** 1.0 — 01/12/2026
+**Versão:** 1.1 — 02/12/2026
 
 Segue a ordem do Apêndice A.2 do documento norteador. É um documento de síntese: resume o estado do projeto e aponta para os documentos do repositório, onde está o detalhe. Os casos `CT-nn` e os defeitos `D-nn` são os do [`08-testes.md`](08-testes.md).
 
@@ -37,7 +37,7 @@ A distribuição de responsabilidades por ciclo está no [`06-gestao-do-projeto.
 - **[`03-arquitetura.md`](03-arquitetura.md), versão 1.4.** Arquitetura em camadas, com o aparelho como base de trabalho e o servidor como ponto de sincronização, e doze decisões registradas com motivo e custo.
 - **[`04-prototipo.md`](04-prototipo.md), versão 1.2.** O protótipo navegável da N1, com as 11 telas e os fluxos, e o registro de que a identidade visual passou a valer no aplicativo.
 - **[`05-backlog.md`](05-backlog.md), versão 2.5.** Trinta histórias de usuário em dez épicos. Dos critérios de aceite, 139 estão conferidos no aplicativo e 5 seguem abertos, todos das sessões com usuários. O que não entra nesta versão está listado em cada história.
-- **[`06-gestao-do-projeto.md`](06-gestao-do-projeto.md), versão 1.6.** A ficha do Apêndice B, com o registro de cada ciclo, e o quadro do backlog no GitHub Projects.
+- **[`06-gestao-do-projeto.md`](06-gestao-do-projeto.md), versão 1.7.** A ficha do Apêndice B, com o registro de cada ciclo, e o quadro do backlog no GitHub Projects.
 - **[`07-identidade-visual.md`](07-identidade-visual.md).** Logo, cores, letras e medidas, com o contraste de cada par de cores. Está aplicada nas 11 telas desde 10/11/2026.
 
 Dois documentos nasceram nesta entrega: o [`08-testes.md`](08-testes.md), com o roteiro executado e os defeitos, e o [`09-conformidade.md`](09-conformidade.md), com a lista do Apêndice C.
@@ -305,3 +305,4 @@ OPEN FOOD FACTS. _Open Food Facts API Documentation_. Disponível em: https://op
 | Versão | Data | Alterações | Responsável |
 | --- | --- | --- | --- |
 | 1.0 | 01/12/2026 | Versão inicial, para a entrega da N2 | Equipe StockEasy |
+| 1.1 | 02/12/2026 | Seção 1.1: versão do `06-gestao-do-projeto.md` atualizada para 1.7 | Equipe StockEasy |

@@ -2,7 +2,7 @@
 
 **Projeto Integrador · ADS 2026/2 · PUC Goiás**
 **Equipe:** StockEasy · **Entrega:** N1 — 29/09 a 02/10/2026
-**Versão:** 1.6 — 01/12/2026
+**Versão:** 1.7 — 02/12/2026
 
 Atende ao item 5 da composição da N1: backlog priorizado, distribuição de responsabilidades e regularidade do histórico de versionamento.
 
@@ -224,7 +224,7 @@ Requisitos fechados no ciclo, conforme o planejamento: R6, R7 e R8.
 | A hospedagem gratuita dorme sem uso e leva cerca de 1 minuto para acordar                          | Acordar antes da demonstração; login com limite de 8 segundos; reserva com a retaguarda local       |
 | Os identificadores criados no aparelho não estavam no formato UUID do banco do servidor            | Migração 2 do banco do aparelho, com identificadores no formato padrão                              |
 | A senha ficava em texto no banco do aparelho                                                       | Resumo com sal, aplicado pela mesma migração                                                        |
-| Até 05/11, o código entrou no `main` por envio direto ou por pull request sem revisão de outro integrante | A partir de 06/11, a integração no `main` passa por pull request revisado por outro integrante. O dos Ciclos 2 e 3 foi dividido em dois: o #3 foi revisado e aprovado por um colega; o #4 recebeu o merge sem revisão e fica registrado como exceção |
+| Até 05/11, o código entrou no `main` por envio direto ou por pull request sem revisão de outro integrante | A partir de 06/11, a regra é que a integração no `main` passe por pull request revisado por outro integrante. O dos Ciclos 2 e 3 foi dividido em dois: o #3 foi revisado e aprovado por um colega; o #4 recebeu o merge sem revisão e fica registrado como exceção. Os dois seguintes, #5 e #6, também receberam o merge sem revisão (seção 7.3) |
 
 ---
 
@@ -263,7 +263,7 @@ Requisitos fechados no período, conforme o planejamento: R10. R11 e R14 ficaram
 | --- | --- |
 | O Android avisa o aplicativo a cada mudança de sinal, e cada aviso pedia uma sincronização | Corrigido em 27/11: só a volta da internet pede a sincronização (defeito D-13 do `08-testes.md`) |
 | O emulador não lê código de barras de verdade nem espera o horário do resumo diário | Os dois casos ficaram como não executados, com o motivo, na seção 8 do `08-testes.md` |
-| O histórico do ramo principal está concentrado em um integrante (R13) | Registrado como parcial na lista de conformidade; o que foi feito desde 10/11 vai para o ramo principal por pull request, com revisão de outro integrante |
+| O histórico do ramo principal está concentrado em um integrante (R13) | Registrado como parcial na lista de conformidade. O que foi feito desde 10/11 foi para o ramo principal em 02/12, pelos pull requests #5 e #6, que receberam o merge sem revisão de outro integrante e ficam registrados como exceção, como o #4 (seção 7.2) |
 
 ---
 
@@ -339,3 +339,4 @@ Correção dos defeitos priorizados, refinamento de acessibilidade e tratamento 
 | 1.4    | 10/11/2026 | Seção 7.2: registra que o pull request #4 entrou sem revisão de colega | Equipe StockEasy |
 | 1.5    | 10/11/2026 | Seção 6: link do quadro no GitHub Projects, data em que foi montado, regra da coluna e situação das histórias | Equipe StockEasy |
 | 1.6    | 01/12/2026 | Registro da Semana 15 e do Ciclo 4 (seção 7.3); ciclo de referência da identificação (seção 1); situação das histórias no quadro (seção 6) | Equipe StockEasy |
+| 1.7    | 02/12/2026 | Seções 7.2 e 7.3: registra que os pull requests #5 e #6 entraram sem revisão de colega | Equipe StockEasy |
