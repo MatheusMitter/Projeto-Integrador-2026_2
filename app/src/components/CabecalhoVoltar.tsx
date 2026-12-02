@@ -3,7 +3,7 @@
 
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { ALVO_TOQUE, cores, espaco, fonte } from "../theme/tema";
+import { ALVO_TOQUE, cores, espaco, familia, fonte } from "../theme/tema";
 
 export function CabecalhoVoltar({
   titulo,
@@ -45,7 +45,7 @@ const e = StyleSheet.create({
   },
   titulo: {
     fontSize: fonte.tituloVoltar,
-    fontWeight: "800",
+    fontFamily: familia.titulo,
     color: cores.texto,
   },
 });

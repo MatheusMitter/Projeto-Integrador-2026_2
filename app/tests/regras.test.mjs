@@ -13,6 +13,8 @@ import assert from "node:assert/strict";
 import {
   calcularMargem,
   classificarEstoque,
+  contar,
+  nivelDoEstoque,
   avisoPreco,
   descreverMomento,
   deveAvisarCritico,
@@ -78,6 +80,29 @@ describe("RN06 — a saída não pode exceder o estoque disponível", () => {
   test("saldo não muda quando a movimentação é recusada", () => {
     const r = validarMovimentacao("VENDA", 60, 50, 10);
     assert.equal(r.saldoResultante, 50);
+  });
+});
+
+describe("barrinha de nível do estoque", () => {
+  test("no mínimo, a barra fica a um terço", () => {
+    assert.equal(nivelDoEstoque(10, 10), 1 / 3);
+  });
+
+  test("em uma vez e meia o mínimo, a barra fica na metade", () => {
+    assert.equal(nivelDoEstoque(15, 10), 0.5);
+  });
+
+  test("em três vezes o mínimo ou mais, a barra fica cheia", () => {
+    assert.equal(nivelDoEstoque(30, 10), 1);
+    assert.equal(nivelDoEstoque(80, 10), 1);
+  });
+
+  test("sem saldo, a barra fica vazia", () => {
+    assert.equal(nivelDoEstoque(0, 10), 0);
+  });
+
+  test("sem mínimo definido, não há barra", () => {
+    assert.equal(nivelDoEstoque(5, 0), null);
   });
 });
 
@@ -642,5 +667,20 @@ describe("R8b — quando notificar e o que dizer", () => {
       "Você tem 1 produto vencendo nos próximos 7 dias.",
     );
     assert.equal(mensagemResumoVencimento(0, 15), null);
+  });
+});
+
+describe("Contagem com a palavra no número certo", () => {
+  test("um é singular; zero e os demais são plural", () => {
+    assert.equal(contar(1, "unidade", "unidades"), "1 unidade");
+    assert.equal(contar(0, "unidade", "unidades"), "0 unidades");
+    assert.equal(contar(12, "produto", "produtos"), "12 produtos");
+  });
+
+  test("o aviso de estoque crítico fala no singular com uma unidade", () => {
+    assert.equal(
+      mensagemEstoqueCritico("Sabonete 90g", 1, 5),
+      "Sabonete 90g ficou com estoque crítico: 1 unidade, mínimo 5.",
+    );
   });
 });

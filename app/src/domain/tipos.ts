@@ -68,8 +68,8 @@ export const TIPOS_SAIDA = [
   "AJUSTE_SAIDA",
 ] as const;
 
-export type TipoEntrada = (typeof TIPOS_ENTRADA)[number];
-export type TipoSaida = (typeof TIPOS_SAIDA)[number];
+type TipoEntrada = (typeof TIPOS_ENTRADA)[number];
+type TipoSaida = (typeof TIPOS_SAIDA)[number];
 export type TipoMovimentacao = TipoEntrada | TipoSaida;
 
 export interface Movimentacao {
@@ -115,6 +115,9 @@ export const ROTULO_SITUACAO: Record<SituacaoEstoque, string> = {
   NORMAL: "Estoque normal",
   EXCESSO: "Estoque em excesso",
 };
+
+/** Filtro da lista de produtos: o que os cartões do Início e as notificações pedem. */
+export type FiltroProdutos = "TODOS" | "CRITICO" | "BAIXO" | "VENCENDO";
 
 /** Versão curta, para o badge. O leitor de tela lê a versão longa. */
 export const ROTULO_SITUACAO_CURTO: Record<SituacaoEstoque, string> = {

@@ -4,6 +4,8 @@ Protótipo interativo do aplicativo StockEasy — Controle de Estoque Inteligent
 
 **Projeto Integrador ADS 2026/2 — artefato do Checkpoint 1 (11/09/2026), revisado para a entrega N1**
 
+> **Registro da N1.** Este protótipo mostra as telas e a identidade visual provisória (a do Figma) da época da N1 e não acompanha mais o aplicativo. A identidade visual vigente está em [`docs/07-identidade-visual.md`](../docs/07-identidade-visual.md), e as telas atuais estão no aplicativo, em [`app/`](../app/).
+
 ---
 
 ## Sobre o protótipo

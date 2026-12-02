@@ -32,6 +32,15 @@ export function classificarEstoque(
   return "EXCESSO";
 }
 
+// Quanto da barrinha de nível fica preenchido (docs/07). A barra cheia
+// vale três vezes o mínimo, que é o limite do normal na RN07; assim o
+// mínimo cai a um terço e o limite do baixo, na metade. Sem mínimo
+// definido não há escala, e a tela mostra só a palavra.
+export function nivelDoEstoque(saldo: number, minimo: number): number | null {
+  if (minimo <= 0) return null;
+  return Math.min(1, Math.max(0, saldo / (minimo * 3)));
+}
+
 export interface ResultadoValidacao {
   valido: boolean;
   mensagem?: string;
@@ -77,8 +86,8 @@ export function validarMovimentacao(
       saldoResultante === 0
         ? "sem estoque"
         : saldoResultante < estoqueMinimo
-          ? `com ${saldoResultante} unidades, abaixo do estoque mínimo (${estoqueMinimo})`
-          : `com ${saldoResultante} unidades, no limite do estoque mínimo`;
+          ? `com ${contar(saldoResultante, "unidade", "unidades")}, abaixo do estoque mínimo (${estoqueMinimo})`
+          : `com ${contar(saldoResultante, "unidade", "unidades")}, no limite do estoque mínimo`;
     return {
       valido: true,
       aviso: `Atenção: o produto ficará ${nivel}.`,
@@ -155,6 +164,11 @@ export function resumirEstoque(
     produtosVencendo: produtos.filter((p) => estaVencendo(p.dataValidade, hoje, diasAlerta))
       .length,
   };
+}
+
+/** A quantidade com a palavra no número certo: "1 unidade", "2 unidades". */
+export function contar(quantidade: number, singular: string, plural: string): string {
+  return `${quantidade} ${quantidade === 1 ? singular : plural}`;
 }
 
 export function formatarReais(valor: number): string {
@@ -279,8 +293,7 @@ export function deveAvisarCritico(
 }
 
 export function mensagemEstoqueCritico(nome: string, saldo: number, minimo: number): string {
-  const unidades = saldo === 1 ? "1 unidade" : `${saldo} unidades`;
-  return `${nome} ficou com estoque crítico: ${unidades}, mínimo ${minimo}.`;
+  return `${nome} ficou com estoque crítico: ${contar(saldo, "unidade", "unidades")}, mínimo ${minimo}.`;
 }
 
 /** Texto do resumo diário; sem produto dentro do prazo, não há aviso. */

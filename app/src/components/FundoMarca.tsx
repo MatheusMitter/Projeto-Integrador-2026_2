@@ -12,7 +12,7 @@ import { cores } from "../theme/tema";
 // Os dois desenhos do ícone, nas coordenadas 0–100 do arquivo oficial.
 const METADE_DE_CIMA =
   "M-4 -4 H104 V22 H40 A14 14 0 0 0 40 50 H60 A14 14 0 0 1 60 78 H-4 Z";
-const LINHA_S = "M108 22 H40 A14 14 0 0 0 40 50 H60 A14 14 0 0 1 60 78 H-8";
+export const LINHA_S = "M108 22 H40 A14 14 0 0 0 40 50 H60 A14 14 0 0 1 60 78 H-8";
 
 // Posição da forma na tela, em unidades do ícone (o desenho aprovado foi
 // feito numa tela de 360 x 780 com o ícone ampliado 3,6 vezes e deslocado

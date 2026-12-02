@@ -15,7 +15,7 @@ import {
 } from "../components/base";
 import { FundoMarca } from "../components/FundoMarca";
 import { entrar } from "../services/authService";
-import { cores, espaco, fonte } from "../theme/tema";
+import { cores, espaco, familia, fonte, LARGURA_MAXIMA } from "../theme/tema";
 
 interface Props {
   onEntrou: () => void;
@@ -118,7 +118,7 @@ export default function LoginScreen({
             />
             <Botao
               titulo="Entrar"
-              variante="acesso"
+              variante="principal"
               onPress={autenticar}
               carregando={carregando}
             />
@@ -138,7 +138,7 @@ const e = StyleSheet.create({
   conteudo: {
     paddingHorizontal: espaco.md,
     width: "100%",
-    maxWidth: 480,
+    maxWidth: LARGURA_MAXIMA,
     alignSelf: "center",
   },
   marca: { paddingHorizontal: espaco.sm, paddingTop: espaco.xl, height: ALTURA_MARCA - espaco.xl },
@@ -158,7 +158,7 @@ const e = StyleSheet.create({
     shadowRadius: 14,
     shadowOffset: { width: 0, height: -6 },
   },
-  titulo: { fontSize: fonte.titulo, fontWeight: "800", color: cores.texto },
+  titulo: { fontSize: fonte.titulo, fontFamily: familia.titulo, color: cores.texto },
   apoio: {
     fontSize: fonte.rotulo,
     color: cores.textoSuave,

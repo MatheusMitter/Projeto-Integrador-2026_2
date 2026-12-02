@@ -1,7 +1,7 @@
 // Cadastro e edição de produto.
 
 import { useCallback, useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import {
   Aviso,
   Botao,
@@ -9,6 +9,7 @@ import {
   Carregando,
   Chip,
   RolagemDeFormulario,
+  estiloTela,
 } from "../components/base";
 import type { Categoria, Fornecedor } from "../domain/tipos";
 import type { TelaProdutos } from "../navigation/rotas";
@@ -36,6 +37,9 @@ import { cores, espaco, fonte } from "../theme/tema";
 // 6.5 → "6,50": o campo mostra o valor como o comerciante digita
 const paraCampo = (valor: number) => valor.toFixed(2).replace(".", ",");
 
+// acima deste aumento de letra, campos lado a lado cortam o texto
+const LETRA_GRANDE = 1.3;
+
 export default function ProdutoFormScreen({
   route,
   navigation,
@@ -53,6 +57,9 @@ export default function ProdutoFormScreen({
   const [quantidadeInicial, setQuantidadeInicial] = useState("0");
   const [estoqueMinimo, setEstoqueMinimo] = useState("");
   const [dataValidade, setDataValidade] = useState("");
+  // com a letra do aparelho bem acima do normal, "DD/MM/AAAA" não cabe em
+  // meia largura: os dois campos passam a ficar um embaixo do outro
+  const emPilha = useWindowDimensions().fontScale > LETRA_GRANDE;
 
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [fornecedores, setFornecedores] = useState<Fornecedor[]>([]);
@@ -163,8 +170,16 @@ export default function ProdutoFormScreen({
         },
         id,
       );
-      if (r.sucesso) navigation.goBack();
-      else setErro(r.mensagem ?? "Não foi possível salvar o produto.");
+      if (!r.sucesso) {
+        setErro(r.mensagem ?? "Não foi possível salvar o produto.");
+        return;
+      }
+      // a confirmação aparece na tela para onde a pessoa volta
+      if (id === undefined) {
+        navigation.popTo("ProdutosLista", { aviso: "Produto cadastrado com sucesso" });
+      } else {
+        navigation.popTo("ProdutoDetalhes", { id, aviso: "Produto atualizado com sucesso" });
+      }
     } finally {
       setSalvando(false);
     }
@@ -185,8 +200,24 @@ export default function ProdutoFormScreen({
     );
   }
 
+  // botão principal preso no fim; a mensagem de erro fica junto dele
+  const rodape = (
+    <>
+      {/* perto do botão, onde o olho está ao salvar; no topo de um
+          formulário longo a mensagem ficaria fora da tela */}
+      {!!erro && <Aviso texto={erro} tipo="erro" />}
+
+      <Botao
+        titulo={editando ? "Salvar alterações" : "Salvar produto"}
+        onPress={salvar}
+        carregando={salvando}
+      />
+    </>
+  );
+
   return (
     <RolagemDeFormulario
+      rodape={rodape}
       style={e.tela}
       contentContainerStyle={e.conteudo}
     >
@@ -268,8 +299,8 @@ export default function ProdutoFormScreen({
         />
       )}
 
-      <View style={e.linha}>
-        <View style={e.coluna}>
+      <View style={emPilha ? e.pilha : e.linha}>
+        <View style={emPilha ? undefined : e.coluna}>
           <Campo
             rotulo="Estoque mínimo"
             valor={estoqueMinimo}
@@ -279,7 +310,7 @@ export default function ProdutoFormScreen({
             obrigatorio
           />
         </View>
-        <View style={e.coluna}>
+        <View style={emPilha ? undefined : e.coluna}>
           <Campo
             rotulo="Validade"
             valor={dataValidade}
@@ -337,18 +368,9 @@ export default function ProdutoFormScreen({
         ))}
       </View>
 
-      {/* perto do botão, onde o olho está ao salvar; no topo de um
-          formulário longo a mensagem ficaria fora da tela */}
-      {!!erro && <Aviso texto={erro} tipo="erro" />}
-
-      <Botao
-        titulo={editando ? "Salvar alterações" : "Salvar produto"}
-        onPress={salvar}
-        carregando={salvando}
-      />
       <Botao
         titulo="Cancelar"
-        variante="contorno"
+        variante="secundario"
         onPress={() => navigation.goBack()}
       />
     </RolagemDeFormulario>
@@ -356,10 +378,11 @@ export default function ProdutoFormScreen({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   linha: { flexDirection: "row", gap: espaco.sm },
   coluna: { flex: 1 },
+  pilha: { gap: espaco.sm },
   ajuda: {
     fontSize: fonte.legenda - 1,
     color: cores.textoSuave,

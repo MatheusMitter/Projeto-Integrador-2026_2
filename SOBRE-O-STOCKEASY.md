@@ -79,15 +79,15 @@ O StockEasy está em desenvolvimento, e vale ser preciso sobre o que já roda.
 
 Hoje funciona em celular Android: criação de conta, acesso com os dois perfis, cadastro e edição de produtos, cadastro e manutenção de fornecedores, registro de entradas e saídas com todas as validações descritas acima, histórico por produto, busca e filtro por situação na lista, situação de estoque por item, o painel com os indicadores e o ranking de mais vendidos, e os relatórios por período. Tudo isso opera com os dados guardados no próprio aparelho, sem internet.
 
+Com internet, o aplicativo também guarda uma cópia dos dados num servidor e traz de volta o que mudou. Lê o código de barras pela câmera e sugere o nome do produto a partir de uma base pública. E avisa no celular o estoque crítico e os produtos perto do vencimento, com o prazo do aviso escolhido entre 7, 15 e 30 dias.
+
 Está previsto para as próximas etapas, até o fim de 2026:
 
-- **Cópia dos dados em servidor**, para que a troca ou a perda do celular não leve o estoque junto. Hoje os dados existem apenas no aparelho.
-- **Leitura de código de barras pela câmera**, com preenchimento automático do cadastro a partir de uma base pública de produtos. Hoje o código é digitado.
-- **Notificação no celular** para estoque crítico e vencimento próximo, sem precisar abrir o aplicativo.
+- **Recuperar os dados num celular novo** sem passos manuais. A cópia no servidor já existe; falta o aparelho recém-instalado trazer tudo de volta sozinho.
 - **Filtros por categoria e por fornecedor, e ordenação** na lista de produtos. O filtro por situação já existe.
-- **Histórico geral de movimentações**, com filtro por produto, data e responsável.
-- **Ajuste do prazo do aviso de vencimento**, hoje fixo em quinze dias.
-- **Versão instalável**, para o comerciante usar sem o ambiente de desenvolvimento.
+- **Histórico geral de movimentações**, com filtro por produto, data e responsável. Hoje o histórico aparece por produto.
+- **Relatório em PDF**, para enviar ou guardar. Hoje o relatório é compartilhado como texto.
+- **Versão instalável testada num celular de verdade.** O pacote já é gerado; falta a comprovação num aparelho físico.
 
 ---
 

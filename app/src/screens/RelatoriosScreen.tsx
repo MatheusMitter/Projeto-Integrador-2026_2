@@ -1,7 +1,7 @@
 // Relatórios: mais vendidos, baixo giro e evolução do estoque no período.
 
 import { useCallback, useState } from "react";
-import { ScrollView, Share, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import {
   Aviso,
@@ -14,25 +14,29 @@ import {
   Segmentado,
   Selo,
   TituloSecao,
+  ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import { ROTULO_TIPO } from "../domain/tipos";
+import type { TelaAba } from "../navigation/rotas";
 import {
   montarRelatorio,
   type PontoRelatorio,
   type Relatorio,
 } from "../services/relatorioService";
 import {
+  contar,
   ehEntrada,
   formatarDataHora,
   formatarPercentual,
   formatarReais,
 } from "../services/regras";
-import { cores, espaco, fonte, raio } from "../theme/tema";
+import { cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 type Aba = "vendidos" | "giro" | "evolucao";
 const PERIODOS = [7, 30, 90] as const;
 
-export default function RelatoriosScreen() {
+export default function RelatoriosScreen({ navigation }: TelaAba<"Relatórios">) {
   const [aba, setAba] = useState<Aba>("vendidos");
   const [dias, setDias] = useState<number>(30);
   const [dados, setDados] = useState<Relatorio | null>(null);
@@ -55,12 +59,7 @@ export default function RelatoriosScreen() {
 
   if (!dados) {
     if (!erro) return <Carregando texto="Montando o relatório..." />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={() => carregar(dias)} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={() => carregar(dias)} />;
   }
 
   // RN01: para o operador o valor em reais já chega nulo do serviço, e a
@@ -81,7 +80,7 @@ export default function RelatoriosScreen() {
     linhas.push("", "Baixo giro (sem venda no período):");
     if (dados.giro.length === 0) linhas.push("  nenhum produto parado");
     dados.giro.forEach((g) =>
-      linhas.push(`  ${g.nome} — ${g.estoqueAtual} un, ${g.diasParado} dias parado`),
+      linhas.push(`  ${g.nome} — ${g.estoqueAtual} un, ${contar(g.diasParado, "dia", "dias")} parado`),
     );
     const atual = dados.serie[dados.serie.length - 1];
     if (atual) {
@@ -128,18 +127,33 @@ export default function RelatoriosScreen() {
           />
         ) : (
           dados.ranking.map((r, i) => (
-            <Cartao key={r.produtoId} estilo={e.item}>
-              <Miniatura texto={r.nome} />
-              <View style={{ flex: 1 }}>
-                <Text style={e.itemNome}>{r.nome}</Text>
-                <Text style={e.itemMeta}>{r.total} un. vendidas</Text>
-              </View>
-              <Selo
-                texto={`#${i + 1}`}
-                fundo={cores.sucessoTexto}
-                rotuloAcessivel={`${i + 1}º lugar`}
-              />
-            </Cartao>
+            // a linha inteira abre os detalhes do produto (US18)
+            <Pressable
+              key={r.produtoId}
+              onPress={() =>
+                navigation.navigate("Produtos", {
+                  screen: "ProdutoDetalhes",
+                  params: { id: r.produtoId },
+                  // deixa a lista de produtos embaixo, para o voltar ter para onde ir
+                  initial: false,
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`${r.nome}: ${contar(r.total, "unidade vendida", "unidades vendidas")}, ${i + 1}º lugar`}
+              accessibilityHint="Abre os detalhes do produto"
+              style={({ pressed }) => pressed && { opacity: 0.7 }}
+            >
+              <Cartao estilo={e.item}>
+                <Miniatura texto={r.nome} />
+                <View style={{ flex: 1 }}>
+                  <Text style={e.itemNome}>{r.nome}</Text>
+                  <Text style={e.itemMeta}>
+                    {r.total} un. {r.total === 1 ? "vendida" : "vendidas"}
+                  </Text>
+                </View>
+                <Selo texto={`#${i + 1}`} cor={cores.entrada} />
+              </Cartao>
+            </Pressable>
           ))
         ))}
 
@@ -158,7 +172,10 @@ export default function RelatoriosScreen() {
                   <Text style={e.itemNome}>{g.nome}</Text>
                   <Text style={e.itemMeta}>Estoque: {g.estoqueAtual} un</Text>
                 </View>
-                <Text style={e.parado}>{g.diasParado} dias{"\n"}parado</Text>
+                <Text style={e.parado}>
+                  {contar(g.diasParado, "dia", "dias")}
+                  {"\n"}parado
+                </Text>
               </Cartao>
             ))}
             <Text style={e.dica}>
@@ -212,7 +229,7 @@ export default function RelatoriosScreen() {
                     <Text
                       style={[
                         e.movQtd,
-                        { color: entrada ? cores.sucessoTexto : cores.perigo },
+                        { color: entrada ? cores.entrada : cores.saida },
                       ]}
                     >
                       {entrada ? "+" : "−"}
@@ -228,7 +245,7 @@ export default function RelatoriosScreen() {
 
       <Botao
         titulo="Compartilhar relatório"
-        variante="contorno"
+        variante="secundario"
         icone="share-social-outline"
         onPress={compartilhar}
         estilo={{ marginTop: espaco.sm }}
@@ -259,7 +276,7 @@ function Grafico({
 }) {
   const maximo = Math.max(1, ...pontos.map(valor));
   const descricao = pontos
-    .map((p) => `${p.diasAtras === 0 ? "hoje" : `há ${p.diasAtras} dias`}: ${formatar(p)}`)
+    .map((p) => `${p.diasAtras === 0 ? "hoje" : `há ${contar(p.diasAtras, "dia", "dias")}`}: ${formatar(p)}`)
     .join("; ");
 
   return (
@@ -288,30 +305,31 @@ function Grafico({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   periodos: { flexDirection: "row", gap: espaco.sm, marginBottom: espaco.md },
   item: { flexDirection: "row", alignItems: "center", gap: espaco.md - 4 },
   itemNome: { fontSize: fonte.corpo, fontWeight: "700", color: cores.texto },
   itemMeta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   parado: {
     fontSize: fonte.legenda,
-    color: cores.perigoTexto,
+    color: cores.saida,
     fontWeight: "700",
     textAlign: "right",
   },
   dica: { fontSize: fonte.legenda, color: cores.textoSuave, marginVertical: espaco.sm },
+  // resumo em destaque, como o do Início, sem a marca ao fundo
   destaque: {
-    backgroundColor: cores.primaria,
-    borderRadius: raio.padrao,
+    backgroundColor: cores.azulNoite,
+    borderRadius: raio.grande,
     padding: espaco.lg,
     marginBottom: espaco.sm,
   },
-  destaqueRotulo: { color: cores.sobrePrimaria, fontSize: fonte.legenda },
+  destaqueRotulo: { color: cores.azulBruma, fontSize: fonte.legenda },
   destaqueValor: {
-    color: cores.sobrePrimaria,
+    color: cores.whiteLilac,
     fontSize: fonte.destaque,
-    fontWeight: "800",
+    fontFamily: familia.titulo,
     marginVertical: 2,
   },
   grafico: {
@@ -319,13 +337,13 @@ const e = StyleSheet.create({
     flexDirection: "row",
     alignItems: "flex-end",
     gap: 6,
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.fundo,
     borderRadius: raio.padrao,
     padding: espaco.sm,
   },
   colunaGrafico: { flex: 1, height: "100%", justifyContent: "flex-end" },
   barraGrafico: {
-    backgroundColor: cores.primaria,
+    backgroundColor: cores.azulProfundo,
     borderTopLeftRadius: 4,
     borderTopRightRadius: 4,
   },
@@ -344,5 +362,5 @@ const e = StyleSheet.create({
     borderBottomColor: cores.borda,
   },
   movTipo: { fontSize: fonte.corpo - 1, fontWeight: "600", color: cores.texto },
-  movQtd: { fontSize: fonte.corpo, fontWeight: "800", marginLeft: espaco.sm },
+  movQtd: { fontSize: fonte.corpo, fontFamily: familia.numero, marginLeft: espaco.sm },
 });

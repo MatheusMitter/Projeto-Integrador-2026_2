@@ -4,7 +4,7 @@
 // Com o interruptor de Ajustes desligado, nada sai.
 
 import * as Notifications from "expo-notifications";
-import type { FiltroProdutos } from "../navigation/rotas";
+import type { FiltroProdutos } from "../domain/tipos";
 import * as produtoRepo from "../repositories/produtoRepository";
 import {
   gravarNotificacoes,

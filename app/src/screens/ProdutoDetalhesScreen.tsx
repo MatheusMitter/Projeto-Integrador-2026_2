@@ -8,7 +8,10 @@ import {
   Carregando,
   EtiquetaSituacao,
   TituloSecao,
+  ErroDeTela,
+  estiloTela,
 } from "../components/base";
+import { useAvisoDeRetorno } from "../navigation/avisoDeRetorno";
 import { type Movimentacao, type ProdutoVisivel, ROTULO_TIPO } from "../domain/tipos";
 import type { TelaProdutos } from "../navigation/rotas";
 import { sessaoAtual } from "../services/authService";
@@ -17,6 +20,7 @@ import { buscarProduto, desativarProduto } from "../services/produtoService";
 import {
   calcularMargem,
   classificarEstoque,
+  contar,
   ehEntrada,
   formatarDataHora,
   formatarPercentual,
@@ -24,7 +28,7 @@ import {
   paraDataBr,
   podeGerenciarCadastros,
 } from "../services/regras";
-import { cores, CORES_SITUACAO, espaco, fonte, raio } from "../theme/tema";
+import { cores, espaco, familia, fonte, raio } from "../theme/tema";
 
 export default function ProdutoDetalhesScreen({
   route,
@@ -35,6 +39,9 @@ export default function ProdutoDetalhesScreen({
   const [produto, setProduto] = useState<ProdutoVisivel | null | undefined>(undefined);
   const [historico, setHistorico] = useState<Movimentacao[]>([]);
   const [erro, setErro] = useState<string | null>(null);
+  const sucesso = useAvisoDeRetorno(route.params.aviso, () =>
+    navigation.setParams({ aviso: undefined }),
+  );
 
   const podeDesativar = podeGerenciarCadastros(
     sessaoAtual()?.tipoPerfil ?? "OPERADOR",
@@ -60,14 +67,13 @@ export default function ProdutoDetalhesScreen({
     }, [carregar]),
   );
 
-  if (produto === undefined) {
+  // A tela pode receber outro id sem ser recriada: tocar num produto dos
+  // mais vendidos com os detalhes de outro abertos. Enquanto o novo não
+  // carrega, o anterior não é mostrado, porque os botões já agem no id novo.
+  const deOutroProduto = !!produto && produto.id !== id;
+  if (produto === undefined || deOutroProduto) {
     if (!erro) return <Carregando />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erro} />
-        <Botao titulo="Tentar novamente" onPress={carregar} />
-      </View>
-    );
+    return <ErroDeTela texto={erro} onTentar={carregar} />;
   }
 
   if (produto === null) {
@@ -107,7 +113,7 @@ export default function ProdutoDetalhesScreen({
               Alert.alert("Não foi possível desativar", r.mensagem ?? "");
               return;
             }
-            navigation.goBack();
+            navigation.popTo("ProdutosLista", { aviso: "Produto desativado com sucesso" });
           },
         },
       ],
@@ -118,8 +124,8 @@ export default function ProdutoDetalhesScreen({
     situacao === "NORMAL" || situacao === "EXCESSO"
       ? cores.texto
       : situacao === "BAIXO"
-        ? cores.aviso
-        : CORES_SITUACAO.CRITICO.fundo;
+        ? cores.textoBaixo
+        : cores.saida;
 
   function movimentar(entrada: boolean) {
     navigation.navigate("Movimentar", { produtoId: id, entrada });
@@ -127,6 +133,7 @@ export default function ProdutoDetalhesScreen({
 
   return (
     <ScrollView style={e.tela} contentContainerStyle={e.conteudo}>
+      {!!sucesso && <Aviso tipo="sucesso" texto={sucesso} />}
       {!!erro && <Aviso tipo="erro" texto={erro} />}
 
       <Cartao estilo={e.cabecalho}>
@@ -199,7 +206,7 @@ export default function ProdutoDetalhesScreen({
                 accessible
                 accessibilityLabel={
                   `${entrada ? "Entrada" : "Saída"}, ${ROTULO_TIPO[m.tipo]}, ` +
-                  `${m.quantidade} unidades, ${formatarDataHora(m.dataHora)}, ` +
+                  `${contar(m.quantidade, "unidade", "unidades")}, ${formatarDataHora(m.dataHora)}, ` +
                   `por ${m.usuarioNome}. Saldo após: ${m.saldoApos}.`
                 }
               >
@@ -216,7 +223,7 @@ export default function ProdutoDetalhesScreen({
                   <Text
                     style={[
                       e.movQtd,
-                      { color: entrada ? cores.sucessoTexto : cores.perigo },
+                      { color: entrada ? cores.entrada : cores.saida },
                     ]}
                   >
                     {entrada ? "+" : "−"}
@@ -233,7 +240,7 @@ export default function ProdutoDetalhesScreen({
       <View style={e.acoes}>
         <Botao
           titulo="Entrada"
-          variante="contorno"
+          variante="secundario"
           icone="arrow-down"
           onPress={() => movimentar(true)}
           estilo={{ flex: 1 }}
@@ -247,14 +254,14 @@ export default function ProdutoDetalhesScreen({
       </View>
       <Botao
         titulo="Editar produto"
-        variante="suave"
+        variante="texto"
         icone="create-outline"
         onPress={() => navigation.navigate("ProdutoForm", { id })}
       />
       {podeDesativar && (
         <Botao
           titulo="Desativar produto"
-          variante="perigoContorno"
+          variante="perigo"
           onPress={confirmarDesativacao}
         />
       )}
@@ -273,32 +280,42 @@ function Bloco({
 }) {
   return (
     <View style={e.bloco} accessible accessibilityLabel={`${rotulo}: ${valor}`}>
-      <Text style={[e.blocoValor, { color: cor }]}>{valor}</Text>
+      {/* com a letra do aparelho grande, o número encolhe em vez de quebrar */}
+      <Text
+        style={[e.blocoValor, { color: cor }]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.6}
+      >
+        {valor}
+      </Text>
       <Text style={e.chave}>{rotulo}</Text>
     </View>
   );
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   cabecalho: { flexDirection: "row", alignItems: "flex-start", gap: espaco.sm },
-  nome: { fontSize: fonte.tituloVoltar, fontWeight: "800", color: cores.texto },
+  nome: { fontSize: fonte.tituloVoltar, fontFamily: familia.titulo, color: cores.texto },
   meta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   blocos: { flexDirection: "row", gap: 6, marginBottom: espaco.sm },
   bloco: {
     flex: 1,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     borderWidth: 1,
     borderColor: cores.borda,
     padding: espaco.md - 2,
   },
-  blocoValor: { fontSize: fonte.kpi, fontWeight: "700" },
+  blocoValor: { fontSize: fonte.kpi, fontFamily: familia.titulo },
   linhaCartao: { flexDirection: "row", justifyContent: "space-between" },
   linha: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "space-between",
+    columnGap: espaco.sm,
     marginBottom: espaco.xs,
   },
   linhaTotal: {
@@ -311,7 +328,7 @@ const e = StyleSheet.create({
   chaveDestaque: {
     fontSize: fonte.corpo,
     fontWeight: "700",
-    color: cores.sucessoTexto,
+    color: cores.entrada,
   },
   valor: { fontSize: fonte.corpo, color: cores.texto, fontWeight: "600" },
   mov: {
@@ -321,6 +338,6 @@ const e = StyleSheet.create({
     borderBottomColor: cores.borda,
   },
   movTipo: { fontSize: fonte.corpo - 1, fontWeight: "600", color: cores.texto },
-  movQtd: { fontSize: fonte.corpo, fontWeight: "800" },
+  movQtd: { fontSize: fonte.corpo, fontFamily: familia.numero },
   acoes: { flexDirection: "row", gap: espaco.sm, marginTop: espaco.sm },
 });

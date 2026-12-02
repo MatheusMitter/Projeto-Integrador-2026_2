@@ -19,7 +19,7 @@ import { apagarToken, lerToken } from "./sessaoRemota";
 // o plano gratuito da hospedagem dorme e leva perto de 1 minuto para acordar
 const TEMPO_LIMITE_MS = 75000;
 
-export type Situacao = "ok" | "sem-conta" | "sem-rede" | "sessao-expirada" | "recusado" | "falha";
+type Situacao = "ok" | "sem-conta" | "sem-rede" | "sessao-expirada" | "recusado" | "falha";
 
 export interface ResultadoSincronizacao extends ResultadoGuardado {
   situacao: Situacao;
@@ -43,6 +43,18 @@ function resultado(situacao: Exclude<Situacao, "recusado">, enviados = 0): Resul
 
 let emAndamento: Promise<ResultadoSincronizacao> | null = null;
 const ouvintes = new Set<(r: ResultadoSincronizacao) => void>();
+const ouvintesDeInicio = new Set<() => void>();
+
+/** Avisa as telas. O erro de uma delas não interrompe a sincronização. */
+function avisar<T extends unknown[]>(ouvintesDaVez: Set<(...dados: T) => void>, ...dados: T): void {
+  for (const ouvinte of ouvintesDaVez) {
+    try {
+      ouvinte(...dados);
+    } catch {
+      // a tela com defeito fica sem o aviso; as outras e a sincronização seguem
+    }
+  }
+}
 
 export function sincronizar(): Promise<ResultadoSincronizacao> {
   if (!emAndamento) {
@@ -50,10 +62,21 @@ export function sincronizar(): Promise<ResultadoSincronizacao> {
     emAndamento = atual;
     void atual.then((r) => {
       emAndamento = null;
-      for (const ouvinte of ouvintes) ouvinte(r);
+      avisar(ouvintes, r);
     });
   }
   return emAndamento;
+}
+
+/**
+ * Avisa a tela quando uma sincronização começa a falar com o servidor, mesmo
+ * a disparada sozinha. Sem conta ou sem rede não avisa: nada é enviado.
+ */
+export function aoComecarSincronizacao(ouvinte: () => void): () => void {
+  ouvintesDeInicio.add(ouvinte);
+  return () => {
+    ouvintesDeInicio.delete(ouvinte);
+  };
 }
 
 /** Avisa a tela quando uma sincronização termina, mesmo a disparada sozinha. */
@@ -69,6 +92,7 @@ async function executar(): Promise<ResultadoSincronizacao> {
     const token = await lerToken();
     if (!token) return await guardar(resultado("sem-conta"));
     if (!(await temInternet())) return await guardar(resultado("sem-rede"));
+    avisar(ouvintesDeInicio);
 
     let enviados = 0;
     const divergencias = new Map<string, Divergencia>();
@@ -238,6 +262,19 @@ export function avisoDoResultado(r: ResultadoSincronizacao): AvisoDeTela {
   }
   if (r.situacao === "sem-rede" || r.situacao === "sem-conta") return { tipo: "info", texto: r.mensagem };
   return { tipo: "erro", texto: r.mensagem };
+}
+
+/**
+ * O aviso de sem internet, no Início e em Ajustes (US24, desenho aprovado em
+ * 27/11). Sem conta no servidor nada é enviado, então a frase não promete.
+ */
+export function avisoSemInternet(temConta: boolean): AvisoDeTela {
+  return {
+    tipo: "info",
+    texto: temConta
+      ? "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar."
+      : "Sem internet. O que você registrar fica salvo no aparelho.",
+  };
 }
 
 /**

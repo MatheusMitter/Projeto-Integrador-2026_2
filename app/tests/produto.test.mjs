@@ -92,7 +92,7 @@ test("código de barras repetido é recusado sem deixar produto nem entrada (RN0
   const r = await salvarProduto(formulario({ nome: "Outro café" }));
 
   assert.equal(r.sucesso, false);
-  assert.match(r.mensagem, /RN04/);
+  assert.equal(r.mensagem, "Já existe um produto com este código de barras.");
   const iguais = await linha(
     "SELECT COUNT(*) AS total FROM produto WHERE codigo_barras = ?",
     ["7890000000017"],

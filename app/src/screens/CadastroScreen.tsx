@@ -7,10 +7,11 @@ import {
   Campo,
   Link,
   RolagemDeFormulario,
+  estiloTela,
 } from "../components/base";
 import { CabecalhoVoltar } from "../components/CabecalhoVoltar";
 import { cadastrar } from "../services/authService";
-import { cores, espaco } from "../theme/tema";
+import { espaco, LARGURA_MAXIMA } from "../theme/tema";
 
 interface Props {
   onCadastrou: () => void;
@@ -88,7 +89,12 @@ export default function CadastroScreen({ onCadastrou, voltar }: Props) {
         />
 
         {!!erro && <Aviso texto={erro} tipo="erro" />}
-        <Botao titulo="Criar conta" onPress={criar} carregando={carregando} />
+        <Botao
+          titulo="Criar conta"
+          onPress={criar}
+          variante="principal"
+          carregando={carregando}
+        />
         <Link titulo="Já tenho conta" onPress={voltar} />
       </RolagemDeFormulario>
     </SafeAreaView>
@@ -96,12 +102,12 @@ export default function CadastroScreen({ onCadastrou, voltar }: Props) {
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
+  tela: estiloTela.tela,
   conteudo: {
     padding: espaco.lg,
     paddingTop: espaco.sm,
     width: "100%",
-    maxWidth: 480,
+    maxWidth: LARGURA_MAXIMA,
     alignSelf: "center",
   },
 });

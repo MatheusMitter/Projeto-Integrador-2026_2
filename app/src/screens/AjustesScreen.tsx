@@ -3,14 +3,31 @@
 // botão fica no cartão do estado que ele muda, e "Sair" fica sozinho no fim.
 // O cartão "Avisos" segue o desenho da Fase 5 (item 01), aprovado em 05/11.
 
-import { useCallback, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { useCallback, useRef, useState } from "react";
+import {
+  AccessibilityInfo,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
-import { Aviso, Botao, Cartao, Segmentado, type NomeIcone } from "../components/base";
+import {
+  Aviso,
+  Botao,
+  Cartao,
+  estiloTela,
+  type NomeIcone,
+  Segmentado,
+} from "../components/base";
 import type { TelaAjustes } from "../navigation/rotas";
 import { useSessao } from "../navigation/sessao";
 import { sessaoAtual } from "../services/authService";
+import { useSemInternet } from "../services/rede";
 import {
   atualizarResumoDiario,
   desligarNotificacoes,
@@ -28,13 +45,16 @@ import {
   type PrazoVencimento,
 } from "../services/regras";
 import {
+  aoComecarSincronizacao,
   aoTerminarSincronizacao,
   avisoDoResultado,
+  avisoSemInternet,
   descricaoDaSincronizacao,
   estadoDaSincronizacao,
   sincronizar,
   type AvisoDeTela,
   type EstadoDaSincronizacao,
+  type ResultadoSincronizacao,
 } from "../services/sincronizacaoService";
 import { ALVO_TOQUE, cores, espaco, fonte } from "../theme/tema";
 import appConfig from "../../app.json";
@@ -42,6 +62,13 @@ import appConfig from "../../app.json";
 function iconeDaSincronizacao(estado: EstadoDaSincronizacao | null): NomeIcone {
   if (!estado || !estado.temConta) return "cloud-offline-outline";
   return estado.pendentes > 0 ? "cloud-upload-outline" : "cloud-done-outline";
+}
+
+// Com o aviso de sem internet na tela (US24), o resultado "sem internet"
+// repetiria a mesma frase e sobraria quando a rede voltasse. Sem esse aviso,
+// o resultado aparece: é a única resposta ao toque.
+function avisoParaMostrar(r: ResultadoSincronizacao, avisoNaTela: boolean): AvisoDeTela | null {
+  return r.situacao === "sem-rede" && avisoNaTela ? null : avisoDoResultado(r);
 }
 
 function iniciais(nome: string): string {
@@ -56,8 +83,20 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
   const usuario = sessaoAtual();
   const [estado, setEstado] = useState<EstadoDaSincronizacao | null>(null);
   const [falhaEstado, setFalhaEstado] = useState(false);
+  // "Sincronizando..." no botão: vale para o toque e para a sincronização
+  // que o app dispara sozinho (US25). A referência guarda o mesmo valor para
+  // o aviso de fim saber se a tela mostrou o começo.
   const [sincronizando, setSincronizando] = useState(false);
+  const mostrouAndamento = useRef(false);
+  const marcarAndamento = useCallback((valor: boolean) => {
+    mostrouAndamento.current = valor;
+    setSincronizando(valor);
+  }, []);
   const [resultado, setResultado] = useState<AvisoDeTela | null>(null);
+  const semInternet = useSemInternet();
+  // o mesmo valor, para os avisos de sincronização lerem o do momento
+  const semInternetAgora = useRef(semInternet);
+  semInternetAgora.current = semInternet;
   // avisos (R8b, US14): null enquanto lê a preferência
   const [notificacoes, setNotificacoes] = useState<boolean | null>(null);
   const [mudandoNotificacoes, setMudandoNotificacoes] = useState(false);
@@ -69,6 +108,9 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       .then((e) => {
         setEstado(e);
         setFalhaEstado(false);
+        // a tela pode abrir com uma sincronização já rodando; sem conta no
+        // servidor não há botão nem envio para mostrar
+        marcarAndamento(e.emAndamento && e.temConta);
       })
       .catch(() => setFalhaEstado(true));
     Promise.all([notificacoesLigadas(), prazoVencimento()])
@@ -77,7 +119,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
         setPrazo(dias);
       })
       .catch(() => setNotificacoes(false));
-  }, []);
+  }, [marcarAndamento]);
 
   // Ligar pede a permissão do Android na primeira vez; negada, o
   // interruptor volta e o aviso explica onde liberar.
@@ -117,29 +159,47 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
     }
   }
 
-  // recarrega ao abrir a aba e quando uma sincronização termina, inclusive a
-  // disparada sozinha em segundo plano. Se houver aviso na tela, ele passa a
-  // mostrar o resultado mais novo, senão "Sem internet agora" ficaria ao
-  // lado de "Tudo enviado".
+  // recarrega ao abrir a aba e acompanha o começo e o fim de cada
+  // sincronização, inclusive a disparada sozinha. O resultado aparece quando
+  // a tela mostrou "Sincronizando..." ou quando já havia um aviso, que passa
+  // a mostrar o mais novo: senão "Sem internet agora" ficaria ao lado de
+  // "Tudo enviado". O leitor de tela ouve o começo e o fim.
   useFocusEffect(
     useCallback(() => {
       carregarEstado();
-      return aoTerminarSincronizacao((r) => {
-        setResultado((atual) => (atual ? avisoDoResultado(r) : null));
+      const pararInicio = aoComecarSincronizacao(() => {
+        marcarAndamento(true);
+        // o resultado anterior sai: o novo chega no fim
+        setResultado(null);
+        AccessibilityInfo.announceForAccessibility("Sincronizando");
+      });
+      const pararFim = aoTerminarSincronizacao((r) => {
+        const mostrou = mostrouAndamento.current;
+        marcarAndamento(false);
+        setResultado((atual) =>
+          mostrou || atual ? avisoParaMostrar(r, semInternetAgora.current) : null,
+        );
+        if (mostrou) AccessibilityInfo.announceForAccessibility(avisoDoResultado(r).texto);
         carregarEstado();
       });
-    }, [carregarEstado]),
+      return () => {
+        pararInicio();
+        pararFim();
+        // ao sair da tela o resultado sai junto; na volta vale a frase do
+        // cartão, que é sempre a do momento
+        setResultado(null);
+      };
+    }, [carregarEstado, marcarAndamento]),
   );
 
+  // o botão muda na hora do toque. O fim também é gravado aqui, para valer
+  // mesmo se a pessoa saiu da aba e a tela deixou de acompanhar.
   async function sincronizarAgora() {
-    setSincronizando(true);
+    marcarAndamento(true);
     setResultado(null);
-    try {
-      setResultado(avisoDoResultado(await sincronizar()));
-    } finally {
-      setSincronizando(false);
-      carregarEstado();
-    }
+    const r = await sincronizar();
+    marcarAndamento(false);
+    setResultado(avisoParaMostrar(r, semInternetAgora.current));
   }
 
   function confirmarSaida() {
@@ -171,7 +231,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       </Cartao>
       <Text style={e.ajuda}>
         O proprietário tem acesso completo. O operador não vê preço de custo,
-        margem nem valor do estoque (RN01).
+        margem nem valor do estoque.
       </Text>
 
       <Cartao estilo={e.grupo}>
@@ -201,7 +261,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
           <Botao
             titulo="Sincronizar agora"
             textoCarregando="Sincronizando..."
-            variante="suave"
+            variante="texto"
             icone="sync-outline"
             carregando={sincronizando}
             onPress={sincronizarAgora}
@@ -209,7 +269,13 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
           />
         )}
       </Cartao>
-      {resultado && <Aviso tipo={resultado.tipo} texto={resultado.texto} />}
+      {/* sem internet, o aviso da situação toma o lugar do resultado: os
+          dois juntos diriam a mesma coisa */}
+      {semInternet ? (
+        <Aviso tipo="info" texto={avisoSemInternet(estado?.temConta === true).texto} />
+      ) : (
+        resultado && <Aviso tipo={resultado.tipo} texto={resultado.texto} />
+      )}
 
       <Cartao estilo={e.grupo}>
         {/* a linha inteira liga e desliga, com área de toque de 48 dp */}
@@ -228,7 +294,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
           <Ionicons
             name={notificacoes ? "notifications-outline" : "notifications-off-outline"}
             size={22}
-            color={cores.primaria}
+            color={cores.azulProfundo}
           />
           <View style={{ flex: 1 }}>
             <Text style={e.linhaTitulo}>Notificações</Text>
@@ -241,7 +307,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
             value={notificacoes === true}
             onValueChange={alternarNotificacoes}
             disabled={notificacoes === null || mudandoNotificacoes}
-            trackColor={{ false: cores.bordaCampo, true: cores.primaria }}
+            trackColor={{ false: cores.bordaCampo, true: cores.azulProfundo }}
             thumbColor={cores.fundo}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
@@ -268,7 +334,7 @@ export default function AjustesScreen({ navigation }: TelaAjustes<"AjustesInicio
       {/* sozinho no fim, com espaço, para ninguém sair da conta sem querer */}
       <Botao
         titulo="Sair"
-        variante="perigoContorno"
+        variante="perigo"
         icone="log-out-outline"
         onPress={confirmarSaida}
         estilo={{ marginTop: espaco.xl }}
@@ -292,7 +358,7 @@ function Linha({
 }) {
   const conteudo = (
     <>
-      <Ionicons name={icone} size={22} color={cores.primaria} />
+      <Ionicons name={icone} size={22} color={cores.azulProfundo} />
       <View style={{ flex: 1 }}>
         <Text style={e.linhaTitulo}>{titulo}</Text>
         {!!descricao && <Text style={e.meta}>{descricao}</Text>}
@@ -324,18 +390,18 @@ function Linha({
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { padding: espaco.md, paddingTop: espaco.xs, paddingBottom: espaco.xl },
+  tela: estiloTela.tela,
+  conteudo: estiloTela.conteudo,
   perfil: { flexDirection: "row", alignItems: "center", gap: espaco.md - 2 },
   avatar: {
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.fundo,
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarTexto: { color: cores.primaria, fontWeight: "800", fontSize: 16 },
+  avatarTexto: { color: cores.azulProfundo, fontWeight: "800", fontSize: 16 },
   nome: { fontSize: fonte.corpo + 1, fontWeight: "700", color: cores.texto },
   meta: { fontSize: fonte.legenda, color: cores.textoSuave, marginTop: 2 },
   ajuda: {

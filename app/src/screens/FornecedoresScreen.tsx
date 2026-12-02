@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import {
+  AccessibilityInfo,
   Alert,
   BackHandler,
   Pressable,
@@ -21,8 +22,9 @@ import {
   ListaVazia,
   Miniatura,
   RolagemDeFormulario,
-  Selo,
   TituloSecao,
+  ErroDeTela,
+  estiloTela,
 } from "../components/base";
 import type { Fornecedor } from "../domain/tipos";
 import { sessaoAtual } from "../services/authService";
@@ -45,6 +47,7 @@ export default function FornecedoresScreen() {
   const [telefone, setTelefone] = useState("");
   const [email, setEmail] = useState("");
   const [erro, setErro] = useState<string | null>(null);
+  const [sucesso, setSucesso] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
 
   // RN01: manter fornecedor é operação do proprietário; o serviço confere
@@ -67,6 +70,8 @@ export default function FornecedoresScreen() {
   useFocusEffect(
     useCallback(() => {
       carregar();
+      // a confirmação de quem acabou de salvar some ao sair da tela
+      return () => setSucesso(null);
     }, [carregar]),
   );
 
@@ -89,6 +94,7 @@ export default function FornecedoresScreen() {
     setTelefone("");
     setEmail("");
     setErro(null);
+    setSucesso(null);
     setFormAberto(true);
   }
 
@@ -98,6 +104,7 @@ export default function FornecedoresScreen() {
     setTelefone(f.telefone ?? "");
     setEmail(f.email ?? "");
     setErro(null);
+    setSucesso(null);
     setFormAberto(true);
   }
 
@@ -110,8 +117,14 @@ export default function FornecedoresScreen() {
         setErro(r.mensagem ?? "Não foi possível salvar o fornecedor.");
         return;
       }
+      const texto =
+        editandoId === null
+          ? "Fornecedor cadastrado com sucesso"
+          : "Fornecedor atualizado com sucesso";
       setFormAberto(false);
       await carregar();
+      setSucesso(texto);
+      AccessibilityInfo.announceForAccessibility(texto);
     } finally {
       setSalvando(false);
     }
@@ -136,6 +149,9 @@ export default function FornecedoresScreen() {
             }
             setFormAberto(false);
             await carregar();
+            const texto = "Fornecedor excluído com sucesso";
+            setSucesso(texto);
+            AccessibilityInfo.announceForAccessibility(texto);
           },
         },
       ],
@@ -144,18 +160,19 @@ export default function FornecedoresScreen() {
 
   if (!lista) {
     if (!erroLista) return <Carregando texto="Carregando fornecedores..." />;
-    return (
-      <View style={[e.tela, e.conteudo]}>
-        <Aviso tipo="erro" texto={erroLista} />
-        <Botao titulo="Tentar novamente" onPress={carregar} />
-      </View>
-    );
+    return <ErroDeTela texto={erroLista} onTentar={carregar} />;
   }
 
   if (formAberto) {
     const vinculados = editandoId === null ? 0 : (contagens[editandoId] ?? 0);
     return (
       <RolagemDeFormulario
+        rodape={
+          <>
+            {!!erro && <Aviso texto={erro} tipo="erro" />}
+            <Botao titulo="Salvar" onPress={salvar} carregando={salvando} />
+          </>
+        }
         style={e.tela}
         contentContainerStyle={e.conteudo}
       >
@@ -176,25 +193,23 @@ export default function FornecedoresScreen() {
           tipoTeclado="email-address"
           placeholder="contato@fornecedor.com.br"
         />
-        {!!erro && <Aviso texto={erro} tipo="erro" />}
-        <Botao titulo="Salvar" onPress={salvar} carregando={salvando} />
         <Botao
           titulo="Cancelar"
-          variante="contorno"
+          variante="secundario"
           onPress={() => setFormAberto(false)}
         />
         {editandoId !== null && (
           <>
             <Botao
               titulo="Excluir fornecedor"
-              variante="perigoContorno"
+              variante="perigo"
               onPress={confirmarExclusao}
             />
             {vinculados > 0 && (
               <Text style={e.ajuda}>
                 {vinculados} produto{vinculados === 1 ? "" : "s"} vinculado
-                {vinculados === 1 ? "" : "s"}: a exclusão será recusada até
-                que eles mudem de fornecedor (RN13).
+                {vinculados === 1 ? "" : "s"}: a exclusão será recusada
+                enquanto houver produto vinculado.
               </Text>
             )}
           </>
@@ -211,6 +226,7 @@ export default function FornecedoresScreen() {
   return (
     <View style={e.tela}>
       <ScrollView contentContainerStyle={[e.conteudo, { paddingBottom: 96 }]}>
+        {!!sucesso && <Aviso tipo="sucesso" texto={sucesso} />}
         <View style={{ marginBottom: espaco.sm }}>
           <CampoBusca
             valor={busca}
@@ -256,14 +272,13 @@ export default function FornecedoresScreen() {
                   {vinculados} produto{vinculados === 1 ? "" : "s"}
                 </Text>
               </View>
-              <Selo texto={String(vinculados)} fundo={cores.sucessoTexto} />
             </Pressable>
           );
         })}
 
         <Aviso
           tipo="info"
-          texto="Um fornecedor só pode ser excluído quando não há produtos vinculados a ele (RN13)."
+          texto="Um fornecedor só pode ser excluído quando não há produtos vinculados a ele."
         />
       </ScrollView>
 
@@ -275,13 +290,13 @@ export default function FornecedoresScreen() {
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
+  tela: estiloTela.tela,
   conteudo: { padding: espaco.md, paddingTop: espaco.xs },
   item: {
     flexDirection: "row",
     alignItems: "center",
     gap: espaco.md - 4,
-    backgroundColor: cores.superficie,
+    backgroundColor: cores.whiteLilac,
     borderRadius: raio.padrao,
     borderWidth: 1,
     borderColor: cores.borda,

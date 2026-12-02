@@ -13,8 +13,11 @@ import { emTransacao, obterBanco } from "../src/database/conexao.ts";
 import { aplicarMovimentacao } from "../src/services/estoqueService.ts";
 import { guardarToken, lerToken } from "../src/services/sessaoRemota.ts";
 import {
+  aoComecarSincronizacao,
+  aoTerminarSincronizacao,
   avisoDoPainel,
   avisoDoResultado,
+  avisoSemInternet,
   descricaoDaSincronizacao,
   estadoDaSincronizacao,
   registrosNaoSincronizados,
@@ -237,6 +240,45 @@ test("duas sincronizações pedidas juntas viram uma só, e a alteração penden
   assert.equal(await registrosNaoSincronizados(), 0);
 });
 
+test("a tela é avisada do começo só quando a sincronização vai ao servidor, e sempre do fim", async () => {
+  instalarServidorFalso({ "GET /sync/baixar": () => alteracoes() });
+  const passos = [];
+  const pararInicio = aoComecarSincronizacao(() => passos.push("começo"));
+  const pararFim = aoTerminarSincronizacao((r) => passos.push(`fim: ${r.situacao}`));
+
+  await sincronizar();
+  assert.deepEqual(passos, ["começo", "fim: ok"]);
+
+  // sem rede nada é enviado: não há começo para mostrar
+  definirRedeParaTeste(false);
+  await sincronizar();
+  definirRedeParaTeste(true);
+  assert.deepEqual(passos, ["começo", "fim: ok", "fim: sem-rede"]);
+
+  // quem parou de ouvir não é mais chamado
+  pararInicio();
+  pararFim();
+  await sincronizar();
+  assert.equal(passos.length, 3);
+});
+
+test("erro numa tela que ouve a sincronização não a interrompe", async () => {
+  const chamadas = instalarServidorFalso({ "GET /sync/baixar": () => alteracoes() });
+  const pararInicio = aoComecarSincronizacao(() => {
+    throw new Error("tela com defeito");
+  });
+  const pararFim = aoTerminarSincronizacao(() => {
+    throw new Error("tela com defeito");
+  });
+
+  const r = await sincronizar();
+  pararInicio();
+  pararFim();
+
+  assert.equal(r.situacao, "ok");
+  assert.equal(chamadas.filter((c) => c.caminho === "/sync/baixar").length, 1);
+});
+
 test("venda feita aqui durante o download conta como um registro e não perde o saldo", async () => {
   const feijao = await produtoDoServidor("Feijão Preto 1kg");
   const idFeijao = (await linha("SELECT id FROM produto WHERE uuid = ?", [feijao.uuid])).id;
@@ -429,4 +471,12 @@ test("aviso do botão Sincronizar agora", () => {
   assert.equal(avisoDoResultado(resultado()).texto, "Sincronização concluída. Tudo já estava em dia.");
   assert.equal(avisoDoResultado(resultado({ situacao: "sem-rede", mensagem: "Sem internet." })).tipo, "info");
   assert.equal(avisoDoResultado(resultado({ situacao: "falha", mensagem: "Falhou." })).tipo, "erro");
+});
+
+test("aviso de sem internet só promete o envio quando há conta no servidor", () => {
+  assert.deepEqual(avisoSemInternet(true), {
+    tipo: "info",
+    texto: "Sem internet. O que você registrar fica salvo no aparelho e é enviado quando a conexão voltar.",
+  });
+  assert.equal(avisoSemInternet(false).texto, "Sem internet. O que você registrar fica salvo no aparelho.");
 });

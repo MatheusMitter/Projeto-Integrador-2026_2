@@ -182,7 +182,7 @@ Para fundos suaves foram criadas variações claras — `#E8F5E9`, `#E3F2FD`, `#
 
 Em outubro de 2026 o protótipo e o aplicativo adotaram a paleta desenhada no Figma da equipe, com navegação inferior de cinco destinos (Início, Produtos, Movimentar, Relatórios, Ajustes). O fluxo e as funções continuaram os do protótipo.
 
-Em 19/10/2026 a identidade visual foi redefinida: logo novo, azuis em tons de aço e ciano, fundo White Lilac e cards em tom próprio. A identidade vigente está em [`07-identidade-visual.md`](07-identidade-visual.md) e está em aplicação nas telas. As medições abaixo registram as correções de contraste feitas sobre a paleta do Figma.
+Em 19/10/2026 a identidade visual foi redefinida, com o logo novo e os azuis em tons de aço. Em 10/11/2026 foi definida a linguagem das telas: fundo azul-acinzentado claro com cards em White Lilac, a letra do logo (Sora) em títulos e números e a barrinha de nível para a situação do estoque. A identidade vigente está em [`07-identidade-visual.md`](07-identidade-visual.md) e está aplicada nas telas do aplicativo; o protótipo navegável ainda mostra o visual anterior. As medições abaixo registram as correções de contraste feitas sobre a paleta do Figma.
 
 A paleta do Figma foi medida antes de entrar, pelo mesmo critério da revisão anterior. Quatro combinações não passavam e foram ajustadas:
 
@@ -303,3 +303,4 @@ Os valores de cor, espaçamento e área de toque são transportados sem alteraç
 | ------ | ---------- | ----------------------------------- | ---------------- |
 | 1.0    | 28/09/2026 | Versão inicial para a entrega da N1 | Equipe StockEasy |
 | 1.1    | 19/10/2026 | Seção 4.1.1: a identidade visual do Figma registrada como segunda revisão, com as tabelas de contraste; o parágrafo sobre o logotipo passa a referir o logo definido em [`07-identidade-visual.md`](07-identidade-visual.md) | Equipe StockEasy |
+| 1.2    | 10/11/2026 | Seção 4.1.1: registra a linguagem das telas definida em 10/11/2026 e que a identidade está aplicada no aplicativo | Equipe StockEasy |

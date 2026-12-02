@@ -5,7 +5,7 @@ import React from "react";
 import { NavigationContainer, useNavigationContainerRef } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -18,7 +18,8 @@ import RelatoriosScreen from "../screens/RelatoriosScreen";
 import AjustesScreen from "../screens/AjustesScreen";
 import FornecedoresScreen from "../screens/FornecedoresScreen";
 import type { NomeIcone } from "../components/base";
-import { cores, fonte } from "../theme/tema";
+import { useSemInternet } from "../services/rede";
+import { cores, familia, fonte, raio } from "../theme/tema";
 import type { FiltroProdutos, RotasAbas, RotasAjustes, RotasProdutos } from "./rotas";
 
 /** Pedido para abrir a lista de produtos filtrada, vindo de uma notificação. */
@@ -33,7 +34,7 @@ const PilhaProdutosNav = createNativeStackNavigator<RotasProdutos>();
 const PilhaAjustesNav = createNativeStackNavigator<RotasAjustes>();
 const Abas = createBottomTabNavigator<RotasAbas>();
 
-// Cabeçalho no estilo do Figma: mesmo fundo da tela, sem sombra, título
+// Cabeçalho de docs/07: mesmo fundo da tela, sem sombra, título em Sora
 // alinhado à esquerda.
 const cabecalho = {
   headerStyle: { backgroundColor: cores.fundo },
@@ -42,16 +43,32 @@ const cabecalho = {
   headerTitleAlign: "left" as const,
   headerTitleStyle: {
     fontSize: fonte.tituloVoltar,
-    fontWeight: "800" as const,
+    fontFamily: familia.titulo,
     color: cores.texto,
   },
   contentStyle: { backgroundColor: cores.fundo },
 };
 
+// Sem internet, uma nuvem cortada no canto do cabeçalho das cinco abas (US24).
+// Não é botão: só informa, e some quando a rede volta.
+function IconeSemInternet() {
+  if (!useSemInternet()) return null;
+  return (
+    <View accessible accessibilityRole="image" accessibilityLabel="Sem internet" style={e.semInternet}>
+      <Ionicons name="cloud-offline-outline" size={22} color={cores.texto} />
+    </View>
+  );
+}
+
 const cabecalhoRaiz = {
   ...cabecalho,
   headerTitleStyle: { ...cabecalho.headerTitleStyle, fontSize: fonte.titulo },
+  headerRight: () => <IconeSemInternet />,
 };
+
+// O cabeçalho das pilhas (Produtos e Ajustes) já recua 16 do canto, que é o
+// padrão do Android; o das abas não recua, então recebe o mesmo valor.
+const RECUO_DO_CABECALHO = 16;
 
 function PilhaProdutos() {
   return (
@@ -94,21 +111,27 @@ function PilhaAjustes() {
   );
 }
 
-// ícone preenchido na aba ativa, contorno nas outras: a diferença não
-// fica só na cor
+// Na aba ativa o ícone fica preenchido, claro, sobre uma base Azul-noite;
+// nas outras, só o contorno: a diferença não fica só na cor.
 function abaIcone(nome: string) {
-  return ({ color, focused }: { color: string; focused: boolean }) => (
-    <Ionicons
-      name={(focused ? nome : `${nome}-outline`) as NomeIcone}
-      size={22}
-      color={color}
-    />
+  return ({ focused }: { focused: boolean }) => (
+    <View style={[e.abaBase, focused && e.abaBaseAtiva]}>
+      <Ionicons
+        name={(focused ? nome : `${nome}-outline`) as NomeIcone}
+        size={20}
+        color={focused ? cores.whiteLilac : cores.textoSuave}
+      />
+    </View>
   );
 }
 
 function abaRotulo(texto: string) {
   return ({ color, focused }: { color: string; focused: boolean }) => (
+    // A barra divide a largura em cinco: com a fonte do aparelho no máximo
+    // "Movimentar" não cabe. O aumento para em 1,15 vez, numa linha só.
     <Text
+      numberOfLines={1}
+      maxFontSizeMultiplier={1.15}
       style={{
         color,
         fontSize: fonte.aba,
@@ -149,7 +172,8 @@ export default function Navegacao({
         <Abas.Navigator
           screenOptions={{
             ...cabecalhoRaiz,
-            tabBarActiveTintColor: cores.primaria,
+            headerRightContainerStyle: { paddingRight: RECUO_DO_CABECALHO },
+            tabBarActiveTintColor: cores.azulNoite,
             // com o teclado aberto a barra só tomaria espaço do formulário
             tabBarHideOnKeyboard: true,
             tabBarInactiveTintColor: cores.textoSuave,
@@ -159,7 +183,7 @@ export default function Navegacao({
               height: 64 + bottom,
               paddingBottom: 8 + bottom,
               paddingTop: 6,
-              backgroundColor: cores.superficie,
+              backgroundColor: cores.whiteLilac,
               borderTopColor: cores.borda,
             },
           }}
@@ -171,6 +195,8 @@ export default function Navegacao({
               title: "Início",
               tabBarIcon: abaIcone("home"),
               tabBarLabel: abaRotulo("Início"),
+              // sem isto o leitor de tela recebe ", Início"
+              tabBarAccessibilityLabel: "Início",
             }}
           />
           <Abas.Screen
@@ -180,6 +206,8 @@ export default function Navegacao({
               headerShown: false,
               tabBarIcon: abaIcone("grid"),
               tabBarLabel: abaRotulo("Produtos"),
+              // sem isto o leitor de tela recebe ", Produtos"
+              tabBarAccessibilityLabel: "Produtos",
             }}
           />
           <Abas.Screen
@@ -189,6 +217,8 @@ export default function Navegacao({
               title: "Movimentar",
               tabBarIcon: abaIcone("swap-horizontal"),
               tabBarLabel: abaRotulo("Movimentar"),
+              // sem isto o leitor de tela recebe ", Movimentar"
+              tabBarAccessibilityLabel: "Movimentar",
             }}
           />
           <Abas.Screen
@@ -198,6 +228,8 @@ export default function Navegacao({
               title: "Relatórios",
               tabBarIcon: abaIcone("bar-chart"),
               tabBarLabel: abaRotulo("Relatórios"),
+              // sem isto o leitor de tela recebe ", Relatórios"
+              tabBarAccessibilityLabel: "Relatórios",
             }}
           />
           <Abas.Screen
@@ -207,6 +239,8 @@ export default function Navegacao({
               headerShown: false,
               tabBarIcon: abaIcone("settings"),
               tabBarLabel: abaRotulo("Ajustes"),
+              // sem isto o leitor de tela recebe ", Ajustes"
+              tabBarAccessibilityLabel: "Ajustes",
             }}
           />
         </Abas.Navigator>
@@ -214,3 +248,15 @@ export default function Navegacao({
     </ContextoSessao.Provider>
   );
 }
+
+const e = StyleSheet.create({
+  abaBase: {
+    width: 44,
+    height: 30,
+    borderRadius: raio.pequeno,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  abaBaseAtiva: { backgroundColor: cores.azulNoite },
+  semInternet: { alignItems: "center", justifyContent: "center" },
+});

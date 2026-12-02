@@ -410,3 +410,38 @@ Verificação:
 - 151 testes no aplicativo e 6 na retaguarda, passando; tipos sem erro.
 - `expo-doctor` 21/21.
 - APK de release gerado do zero e conferido no emulador, com o roteiro da demonstração executado de ponta a ponta numa instalação limpa.
+
+## 15. Ciclo 4 e entrega da N2 (10/11 a 01/12/2026)
+
+O que mudou depois do Checkpoint 2 e como cada parte foi conferida. O detalhe dos testes está no [`08-testes.md`](08-testes.md).
+
+| Mudança | Como foi verificado |
+| --- | --- |
+| Identidade visual aplicada nas 11 telas (10/11) | No emulador, tela por tela: contraste, área de toque de 48 dp e textos com a fonte do aparelho no máximo |
+| Confirmação depois de salvar produto e fornecedor (27/11) | Caso CT-51: "Produto cadastrado com sucesso", "atualizado", "desativado", e o mesmo para o fornecedor |
+| Toque no produto dos mais vendidos abre os detalhes (27/11) | Caso CT-52 |
+| Mostrar e ocultar a senha, em Entrar e em Criar conta (27/11) | Caso CT-53; nome para o leitor de tela e área de toque conferidos |
+| "Sincronizando..." também quando o aplicativo sincroniza sozinho (27/11) | Caso CT-54 e 2 testes do aviso de começo |
+| Aviso de sem internet no cabeçalho, no Início e em Ajustes (27/11) | Caso CT-55; a leitura da rede usa a `expo-network`, que o projeto já tinha |
+| Roteiro de testes funcionais, com 55 casos (24/11 a 01/12) | Executado em emulador com o APK de release; capturas em `docs/testes/` |
+
+Achados durante os testes e a revisão do código, corrigidos antes da entrega:
+
+| Achado | Correção |
+| --- | --- |
+| Com a rede ligada, o aplicativo pedia uma sincronização a cada mudança de sinal do Android (D-13) | Só a volta da internet pede a sincronização; 4 testes novos |
+| Mensagens ao usuário com o código interno da regra, como "RN13" (D-01) | Código retirado das frases |
+| Plural errado com 1: "1 unidades", "1 produtos" (D-03) | Função `contar`, com teste |
+| Com filtro, a linha de itens da lista de produtos mostrava o total (D-04) | A linha acompanha o filtro |
+| Com a fonte do aparelho no máximo, o preço quebrava em duas linhas e o campo Validade cortava a data (D-09) | O número encolhe para caber, e os dois campos ficam um embaixo do outro |
+| Para o leitor de tela, o nome das abas começava por vírgula (D-02) | Nome próprio em cada aba |
+| Um serviço importava um tipo da navegação (D-11) | O tipo foi para `domain/tipos.ts` |
+| Com os detalhes de um produto abertos, tocar em outro nos mais vendidos mostrava por um instante o anterior (D-15) | A tela mostra o carregamento até o produto novo chegar |
+| Um erro de tela podia virar falha de sincronização (D-17) | Os avisos às telas ficaram protegidos, com teste |
+
+Verificação:
+- 165 testes no aplicativo, passando; tipos sem erro.
+- `expo-doctor` 20 de 21: a conferência que falha pede a atualização de seis pacotes do Expo para a correção mais nova. A atualização ficou para depois da entrega, para não trocar dependência sem um novo ciclo de testes.
+- APK de release assinado, gerado do commit `89143e1`, com criar conta, cadastrar produto e registrar saída executados numa instalação limpa, no emulador.
+- Não verificado: celular físico, leitura de código de barras de verdade, resumo das 9h e leitor de tela ligado. As sessões com usuários não foram realizadas até 01/12.
+

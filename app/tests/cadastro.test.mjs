@@ -51,7 +51,8 @@ test("fornecedor com produtos vinculados não é excluído (RN13)", async () => 
   const r = await excluirFornecedor(ABC);
 
   assert.equal(r.sucesso, false);
-  assert.match(r.mensagem, /3 produto\(s\)/);
+  assert.match(r.mensagem, /3 produtos ainda estão vinculados/);
+  assert.doesNotMatch(r.mensagem, /RN\d\d/);
   const { vinculados } = await listarFornecedores();
   assert.equal(vinculados[ABC], 3);
 });

@@ -2,7 +2,7 @@
 
 **Projeto Integrador · ADS 2026/2 · PUC Goiás**
 **Equipe:** StockEasy · **Entrega:** N1 — 29/09 a 02/10/2026
-**Versão:** 1.0 — 28/09/2026
+**Versão:** 1.6 — 01/12/2026
 
 Atende ao item 5 da composição da N1: backlog priorizado, distribuição de responsabilidades e regularidade do histórico de versionamento.
 
@@ -16,7 +16,7 @@ Atende ao item 5 da composição da N1: backlog priorizado, distribuição de re
 | Domínio do problema     | Gestão e produtividade — controle de estoque e inventário para pequenos comércios |
 | Pilha adotada           | React Native com Expo · SQLite · Spring Boot · PostgreSQL · Open Food Facts       |
 | Endereço do repositório | https://github.com/MatheusMitter/Projeto-Integrador-2026_2                        |
-| Ciclo de referência     | Ciclo 3 — semanas 13 e 14, de 26/10 a 06/11/2026                                  |
+| Ciclo de referência     | Ciclo 4 — semanas 16 e 17, de 16 a 27/11/2026                                     |
 
 ---
 
@@ -101,9 +101,9 @@ Tipos em uso: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 
 ## 6. Quadro de tarefas
 
-O backlog é mantido em GitHub Projects, acessível ao docente, no formato de quadro com as colunas Backlog, A fazer, Em andamento, Em revisão e Concluído.
+O backlog é mantido em GitHub Projects, em <https://github.com/users/MatheusMitter/projects/1>, aberto ao docente, no formato de quadro com as colunas Backlog, A fazer, Em andamento, Em revisão e Concluído. O quadro foi montado em 10/11/2026 a partir do [`05-backlog.md`](05-backlog.md); até essa data, o backlog existia só nesse documento.
 
-Cada história do backlog corresponde a uma issue, com responsável, ciclo e critérios de aceite transcritos. O backlog completo está em [`05-backlog.md`](05-backlog.md).
+Cada história do backlog é um cartão, com responsável, ciclo, prioridade, estimativa e os critérios de aceite transcritos. A coluna segue os critérios conferidos no aplicativo: a história só vai para Concluído quando todos estão atendidos. Por isso uma história pode constar como entregue no registro de um ciclo (seção 7) e seguir Em andamento, por um critério que ficou para o Ciclo 4. A coluna Backlog guarda as histórias que ficaram fora desta versão.
 
 | Indicador                        | Valor                                      |
 | -------------------------------- | ------------------------------------------ |
@@ -112,6 +112,7 @@ Cada história do backlog corresponde a uma issue, com responsável, ciclo e cri
 | Prioridade MÉDIA                 | 10                                         |
 | Prioridade BAIXA                 | 3                                          |
 | Histórias no Ciclo 1             | 8                                          |
+| Situação em 01/12/2026           | 25 concluídas, 1 a fazer, 4 fora desta versão                  |
 | Requisitos obrigatórios cobertos | 14 de 14, com ciclo de fechamento definido |
 
 ---
@@ -223,7 +224,46 @@ Requisitos fechados no ciclo, conforme o planejamento: R6, R7 e R8.
 | A hospedagem gratuita dorme sem uso e leva cerca de 1 minuto para acordar                          | Acordar antes da demonstração; login com limite de 8 segundos; reserva com a retaguarda local       |
 | Os identificadores criados no aparelho não estavam no formato UUID do banco do servidor            | Migração 2 do banco do aparelho, com identificadores no formato padrão                              |
 | A senha ficava em texto no banco do aparelho                                                       | Resumo com sal, aplicado pela mesma migração                                                        |
-| Até 05/11, o código entrou no `main` por envio direto ou por pull request sem revisão de outro integrante | A partir de 06/11, toda integração no `main` passa por pull request revisado por outro integrante, a começar pelo dos Ciclos 2 e 3 |
+| Até 05/11, o código entrou no `main` por envio direto ou por pull request sem revisão de outro integrante | A partir de 06/11, a integração no `main` passa por pull request revisado por outro integrante. O dos Ciclos 2 e 3 foi dividido em dois: o #3 foi revisado e aprovado por um colega; o #4 recebeu o merge sem revisão e fica registrado como exceção |
+
+---
+
+## 7.3 Registro da Semana 15 e do Ciclo 4 (09 a 27/11)
+
+Registro feito em 01/12/2026, a partir do histórico do repositório, do [`08-testes.md`](08-testes.md) e de [`99-historico-de-revisao.md`](99-historico-de-revisao.md), seção 15. Inclui o que foi fechado entre o congelamento e esta data.
+
+### Concluído no período
+
+| Entrega | Situação |
+| --- | --- |
+| Identidade visual nas 11 telas | Concluído em 10/11 — cores, letras e medidas do [`07-identidade-visual.md`](07-identidade-visual.md) aplicadas, com contraste, área de toque e fonte no máximo conferidos |
+| Backlog conferido e quadro no GitHub Projects | Concluído em 10 e 11/11 — cada critério de aceite conferido no aplicativo; 30 cartões no quadro |
+| Roteiro de testes funcionais (US28) | Concluído — 55 casos, executados em emulador em 24/11, 27/11 e 01/12; resultados e capturas no `08-testes.md` |
+| Mudanças do Ciclo 4 | Concluído em 27/11 — confirmação depois de salvar, toque nos mais vendidos, mostrar e ocultar a senha, indicador de sincronização e aviso de sem internet |
+| Correção de defeitos | Concluído — 17 defeitos registrados com severidade; 13 corrigidos e 4 justificados |
+| Pacote instalável (R14) | Concluído em parte — APK de release assinado, testado em emulador; falta o celular físico |
+| Lista de conformidade e relatório técnico | Concluído — [`09-conformidade.md`](09-conformidade.md) e [`10-relatorio-tecnico.md`](10-relatorio-tecnico.md) |
+| Material das sessões de usabilidade e da verificação com leitor de tela | Concluído em 24/11 — convite, termo, tarefas, ficha e questionário |
+
+Requisitos fechados no período, conforme o planejamento: R10. R11 e R14 ficaram parciais, como a lista de conformidade registra.
+
+### Replanejado no período
+
+| Item | De | Para | Motivo |
+| --- | --- | --- | --- |
+| Execução do roteiro de testes (US28) | Semana 15 | 24/11 a 01/12 | O roteiro foi escrito e executado depois do redesenho das telas e da conferência do backlog |
+| Sessões de usabilidade com usuários (US29) | Semana 15 | A realizar | A semana passou sem sessão marcada; o material ficou pronto em 24/11, e as sessões não aconteceram até 01/12 |
+| Teste com o leitor de tela ligado (R11) | Ciclo 4 | A realizar | Depende de uma pessoa com o aparelho; o roteiro da verificação está pronto |
+| Comprovação em aparelho físico (R14) | Ciclo 4 | A realizar | Não foi feita até 01/12; o pacote foi testado em emulador |
+| Recuperar os dados da loja num celular novo | Ciclo 4 | Fora desta versão | A correção apaga dados do aparelho e pedia um ciclo próprio de testes |
+
+### Impedimentos identificados
+
+| Impedimento | Encaminhamento |
+| --- | --- |
+| O Android avisa o aplicativo a cada mudança de sinal, e cada aviso pedia uma sincronização | Corrigido em 27/11: só a volta da internet pede a sincronização (defeito D-13 do `08-testes.md`) |
+| O emulador não lê código de barras de verdade nem espera o horário do resumo diário | Os dois casos ficaram como não executados, com o motivo, na seção 8 do `08-testes.md` |
+| O histórico do ramo principal está concentrado em um integrante (R13) | Registrado como parcial na lista de conformidade; o que foi feito desde 10/11 vai para o ramo principal por pull request, com revisão de outro integrante |
 
 ---
 
@@ -296,3 +336,6 @@ Correção dos defeitos priorizados, refinamento de acessibilidade e tratamento 
 | 1.1    | 02/11/2026 | Registro do Ciclo 2 (seção 7.1), a partir do histórico do repositório e do `99` | Equipe StockEasy |
 | 1.2    | 05/11/2026 | Registro do Ciclo 3 (seção 7.2), na véspera do Checkpoint 2 | Equipe StockEasy |
 | 1.3    | 05/11/2026 | Ciclo de referência da identificação (seção 1) e impedimento da integração sem revisão (seção 7.2) | Equipe StockEasy |
+| 1.4    | 10/11/2026 | Seção 7.2: registra que o pull request #4 entrou sem revisão de colega | Equipe StockEasy |
+| 1.5    | 10/11/2026 | Seção 6: link do quadro no GitHub Projects, data em que foi montado, regra da coluna e situação das histórias | Equipe StockEasy |
+| 1.6    | 01/12/2026 | Registro da Semana 15 e do Ciclo 4 (seção 7.3); ciclo de referência da identificação (seção 1); situação das histórias no quadro (seção 6) | Equipe StockEasy |

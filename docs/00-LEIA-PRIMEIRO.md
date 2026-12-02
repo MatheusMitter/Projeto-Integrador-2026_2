@@ -1,6 +1,6 @@
 # Documentação do projeto StockEasy
 
-Índice da documentação técnica. Oito documentos, na ordem em que fazem sentido ser lidos. Cada um cobre um assunto e não repete o dos outros.
+Índice da documentação técnica. Onze documentos, na ordem em que fazem sentido ser lidos. Cada um cobre um assunto e não repete o dos outros.
 
 ---
 
@@ -15,6 +15,9 @@
 | [`05-backlog.md`](05-backlog.md)                           | A lista de tarefas, com responsável e prazo                        | Para saber o que fazer em seguida                      |
 | [`06-gestao-do-projeto.md`](06-gestao-do-projeto.md)       | Cronograma, divisão de trabalho e regras de versionamento          | Ao planejar um ciclo                                   |
 | [`07-identidade-visual.md`](07-identidade-visual.md)       | Logo, cores, botões, letras e contraste                            | Ao desenhar ou alterar qualquer tela                   |
+| [`08-testes.md`](08-testes.md)                             | O roteiro de testes, o resultado de cada caso e os defeitos        | Para saber o que foi verificado e como                 |
+| [`09-conformidade.md`](09-conformidade.md)                 | Os 14 requisitos do norteador, com a situação e onde conferir      | Para conferir se um requisito está atendido            |
+| [`10-relatorio-tecnico.md`](10-relatorio-tecnico.md)       | O relatório final da N2: resumo do projeto, testes e instalação    | Para ter a visão geral da entrega                      |
 | [`99-historico-de-revisao.md`](99-historico-de-revisao.md) | O que foi corrigido na revisão e por quê                           | Para entender por que algo mudou                       |
 
 ---
@@ -29,6 +32,7 @@ O StockEasy é um aplicativo de celular para controle de estoque em comércio de
 
 ```
 app/          o aplicativo em React Native
+api/          a retaguarda em Spring Boot, que o aplicativo chama para sincronizar
 banco/        os scripts SQL do banco remoto
 prototipo/    as telas desenhadas em HTML, navegáveis
 docs/         estes documentos

@@ -74,7 +74,7 @@ export function LeitorCodigo({ aberto, onLer, onCancelar }: Props) {
         )}
 
         <View style={e.rodape}>
-          <Botao titulo="Cancelar" variante="contorno" onPress={onCancelar} />
+          <Botao titulo="Cancelar" variante="secundario" onPress={onCancelar} />
         </View>
       </View>
     </Modal>
@@ -100,14 +100,14 @@ const e = StyleSheet.create({
     aspectRatio: 1.6,
     borderWidth: 3,
     borderColor: cores.fundo,
-    borderRadius: raio.grande,
+    borderRadius: raio.pequeno,
   },
-  molduraLida: { borderColor: cores.sucesso, borderWidth: 5 },
+  molduraLida: { borderColor: cores.ok, borderWidth: 5 },
   dica: {
     color: cores.fundo,
     fontSize: fonte.corpo,
     fontWeight: "700",
-    backgroundColor: "rgba(17, 26, 46, 0.6)",
+    backgroundColor: cores.veu,
     paddingHorizontal: espaco.md,
     paddingVertical: espaco.xs,
     borderRadius: raio.padrao,

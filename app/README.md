@@ -15,7 +15,7 @@ npm install
 
 **No emulador ou no celular Android (recomendado).** `npm run android` (o mesmo que `npx expo run:android`) gera a build de desenvolvimento do próprio StockEasy, instala no emulador aberto ou no celular conectado e sobe o servidor do JavaScript. É o caminho que não depende da versão do Expo Go.
 
-**Pelo Expo Go.** `npx expo start` e leia o QR code. Só funciona enquanto o SDK 57 for o mais recente: o Expo Go das lojas acompanha apenas a última versão do Expo, e o projeto deixa de abrir nele quando sair a próxima.
+**Pelo Expo Go: não funciona mais.** O Expo Go das lojas acompanha apenas a última versão do Expo, que em 10/11/2026 já é a 58, e o projeto está no SDK 57. Use a build de desenvolvimento, acima.
 
 **No Android Studio (forma usada na apresentação).** A pasta `android/` é o projeto nativo gerado pelo `npx expo prebuild --platform android` e abre direto no Android Studio.
 
@@ -60,7 +60,7 @@ As credenciais não são exibidas na interface nem pré-preenchidas no formulár
 ```bash
 npm run verificar          # tipos e testes, em sequência
 npm run verificar-tipos    # compilação TypeScript em modo estrito
-npm test                   # 151 testes: 81 das regras, 31 do banco, 33 da sincronização e do serviço externo, 6 das notificações
+npm test                   # 165 testes: 88 das regras, 31 do banco, 40 da sincronização, da rede e do serviço externo, 6 das notificações
 ```
 
 Os testes rodam em Node 22.18 ou superior, sem emulador.
@@ -83,7 +83,7 @@ O hook em `tests/resolucao-ts.mjs` faz as duas coisas: completa a extensão `.ts
 | Pilha de Produtos    | Novo/Editar produto, Detalhes do produto                                  |
 | Pilha de Ajustes     | Fornecedores                                                              |
 
-O fluxo e as funções vêm do protótipo navegável (`prototipo/`). A identidade visual (paleta, raios, espaçamentos e desenho dos componentes) segue o Figma da equipe e está concentrada em `src/theme/tema.ts`. Três desvios do Figma, todos por acessibilidade: a escala de fonte foi ampliada (o corpo do Figma tem 12px); verde, âmbar e vermelho ganharam um tom escuro para texto e badge, porque os originais não chegam a 4,5:1; e a borda dos campos de texto é mais escura que a dos cards, para atingir 3:1.
+O fluxo e as funções vêm do protótipo navegável (`prototipo/`), que fica como registro da N1. A identidade visual (cores, letras, cantos, componentes e regras de tela) segue o [`docs/07-identidade-visual.md`](../docs/07-identidade-visual.md) e está concentrada em `src/theme/tema.ts` e `src/components/base.tsx`. Títulos e números usam a Sora, a letra do logo, carregada de `assets/fonts/` (licença em `assets/fonts/OFL.txt`).
 
 Recuperar senha valida o e-mail e responde de forma neutra, mas o envio do link ainda não existe, porque a retaguarda não envia e-mail. A tela diz isso em vez de simular um envio.
 
@@ -195,7 +195,9 @@ Ainda não comprovado: o pacote instalável em aparelho físico (R14), previsto 
 
 **Um aparelho guarda uma loja só.** A loja do aparelho se liga à do servidor na primeira conta criada ou confirmada com internet, e conta de outra loja é recusada. Uma conta criada depois, num aparelho já ligado, fica só nele, como operador, até a administração de usuários na retaguarda. Por isso, no servidor, a movimentação feita por uma conta que só existe no aparelho fica no nome da conta que ligou o aparelho.
 
-**Recuperar os dados num celular novo ainda não é automático.** O que foi sincronizado fica guardado no servidor. Mas um celular recém-instalado já vem com a carga de exemplo, pendente de envio. Ao entrar com uma conta cuja loja já tem dados no servidor, esses exemplos colidem com os cadastros da loja (mesmo nome de categoria e mesmo código de barras), o servidor recusa o envio e a sincronização para antes de baixar os dados da loja. A correção prevista para o Ciclo 4: quando um aparelho novo se liga a uma loja que já tem dados no servidor, os dados do aparelho dão lugar aos da loja.
+**Recuperar os dados num celular novo ainda não é automático.** O que foi sincronizado fica guardado no servidor. Mas um celular recém-instalado já vem com a carga de exemplo, pendente de envio. Ao entrar com uma conta cuja loja já tem dados no servidor, esses exemplos colidem com os cadastros da loja (mesmo nome de categoria e mesmo código de barras), o servidor recusa o envio e a sincronização para antes de baixar os dados da loja. A correção desenhada (no primeiro acesso de um aparelho novo, os dados do aparelho dão lugar aos da loja) ficou fora desta versão: ela apaga dados do aparelho e pedia um ciclo próprio de testes. Os dados da loja seguem guardados no servidor.
+
+**A evolução do estoque considera os produtos ativos de hoje.** Em Relatórios, a série dos dias passados é calculada a partir dos produtos que estão ativos agora. Depois de desativar um produto que tinha saldo, os pontos antigos ficam menores do que eram; o valor de hoje está certo. Contar os desativados pediria guardar o valor do estoque dia a dia.
 
 **As contas da carga inicial não sincronizam.** Elas só existem no aparelho: entram sem rede, mas sincronizar pede uma conta criada com internet.
 

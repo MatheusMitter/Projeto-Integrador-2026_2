@@ -15,7 +15,7 @@ export interface ProdutoExterno {
 
 const URL_BASE = "https://world.openfoodfacts.org/api/v2/product/";
 const CAMPOS = "product_name,product_name_pt,categories_tags,image_front_url";
-export const TEMPO_LIMITE_MS = 5000;
+const TEMPO_LIMITE_MS = 5000;
 
 // o Open Food Facts pede um identificador do cliente nas requisições
 const CABECALHOS = { "User-Agent": "StockEasy/0.1 (projeto academico PUC Goias)" };

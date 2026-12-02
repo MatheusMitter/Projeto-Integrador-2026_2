@@ -1,6 +1,6 @@
-// Recuperação de senha. O envio do e-mail depende do servidor, que ainda
-// não existe; a tela já valida o endereço e diz isso com clareza, em vez de
-// fingir que mandou um link.
+// Recuperação de senha. O envio do e-mail depende de um serviço de e-mail
+// na retaguarda, que ainda não existe (US03); a tela já valida o endereço e
+// diz isso com clareza, em vez de fingir que mandou um link.
 
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -13,10 +13,11 @@ import {
   Link,
   Miniatura,
   RolagemDeFormulario,
+  estiloTela,
 } from "../components/base";
 import { CabecalhoVoltar } from "../components/CabecalhoVoltar";
 import { emailValido } from "../services/regras";
-import { cores, espaco, fonte } from "../theme/tema";
+import { cores, espaco, familia, fonte, LARGURA_MAXIMA } from "../theme/tema";
 
 export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void }) {
   const [email, setEmail] = useState("");
@@ -65,13 +66,13 @@ export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void })
           <Aviso
             tipo="info"
             texto={
-              "O envio do link depende do servidor, que ainda não está ligado " +
-              "a esta versão do aplicativo. Nenhum e-mail foi enviado."
+              "O envio do link por e-mail ainda não existe nesta versão do " +
+              "aplicativo. Nenhum e-mail foi enviado."
             }
           />
         )}
 
-        <Botao titulo="Enviar link" onPress={enviar} />
+        <Botao titulo="Enviar link" onPress={enviar} variante="principal" />
         <View style={{ alignItems: "center" }}>
           <Link titulo="Voltar ao login" onPress={voltar} />
         </View>
@@ -81,12 +82,12 @@ export default function RecuperarSenhaScreen({ voltar }: { voltar: () => void })
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
+  tela: estiloTela.tela,
   conteudo: {
     padding: espaco.lg,
     paddingTop: espaco.sm,
     width: "100%",
-    maxWidth: 480,
+    maxWidth: LARGURA_MAXIMA,
     alignSelf: "center",
   },
   explicacao: {
@@ -96,7 +97,7 @@ const e = StyleSheet.create({
   },
   explicacaoTitulo: {
     fontSize: fonte.corpo + 1,
-    fontWeight: "800",
+    fontFamily: familia.numero,
     color: cores.texto,
     marginTop: espaco.md,
   },

@@ -5,7 +5,7 @@ import type { Categoria, Fornecedor } from "../domain/tipos";
 import * as cadastroRepo from "../repositories/cadastroRepository";
 import { sessaoAtual } from "./authService";
 import type { ResultadoOperacao } from "./produtoService";
-import { podeGerenciarCadastros, validarFornecedor } from "./regras";
+import { contar, podeGerenciarCadastros, validarFornecedor } from "./regras";
 import { pedirSincronizacao } from "./sincronizacaoService";
 
 const SEM_PERMISSAO: ResultadoOperacao = {
@@ -69,9 +69,10 @@ export async function excluirFornecedor(id: number): Promise<ResultadoOperacao> 
       return {
         sucesso: false,
         mensagem:
-          `Não é possível excluir: ${vinculados} produto(s) ainda estão ` +
-          `vinculados a este fornecedor. Reatribua ou desative esses ` +
-          `produtos antes de excluí-lo. Regra RN13.`,
+          `Não é possível excluir: ` +
+          contar(vinculados, "produto ainda está vinculado", "produtos ainda estão vinculados") +
+          ` a este fornecedor. Reatribua ou desative ` +
+          `${vinculados === 1 ? "esse produto" : "esses produtos"} antes de excluí-lo.`,
       };
     }
     // RN12: sai das listas, mas o registro continua para o histórico
